@@ -28,7 +28,7 @@ def executable(method):
     if method not in METHODS:
         raise ValueError(f"unknown method: {method}")
     sources = ([HERE/"kreach/mixed.cpp", HERE/"kreach/kreach.cpp"] if method == "kreach"
-               else [HERE/"cover/labels.cpp"])
+               else [HERE/"cover/labels.cpp", HERE/"cover/label_row.hpp"])
     sources.append(HERE.parent/"benchmark_metrics.hpp")
     compiler = subprocess.check_output(["g++", "-dumpfullversion"], text=True).strip()
     hashes = {str(p.relative_to(ROOT)): digest(p) for p in sources}

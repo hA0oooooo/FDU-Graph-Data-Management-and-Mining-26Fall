@@ -24,7 +24,7 @@ K-Reach、Scalable K-Reach、VCRea 本次未取得作者程序，采用独立实
 
 BFSI-B 与 MultiIndex 面向 DAG，用作 DAG 专项比较；普通可达性的 SCC 缩点会丢失原图跳数。WCF、Highway Cover 与 Landmark Hub Labeling 主要研究无向距离或路网。WKRI 研究权值区间和跳数联合约束，主体实验使用无向带权图。EVE 求解路径子图，标签约束可达性还要求路径标签满足相应约束。[WKRI](https://arxiv.org/abs/2403.13181) · [EVE](https://arxiv.org/abs/2304.12656)
 
-Peng 等的有向标签约束 K-reach 可用单一允许边标签退化到本任务。作者公开的早期仓库说明覆盖标签约束可达性，尚未验证为含跳数上限的期刊版本。WKRI 提到有向入出标签扩展，主体实验采用无向带权图。这两项均列为相关工作，九类方法的排名限定于已通过同一原图真值核验的实现。[Peng 等期刊论文](https://doi.org/10.1007/s00778-021-00695-0) · [作者代码](https://github.com/unswpy/Answering-BillionScale-LabelConstrained-Reachability-Queries-within-Microsecond) · [WKRI](https://arxiv.org/html/2403.13181v2)
+Peng 等的 ULKR 同时限制边标签和跳数，统一标签且允许该标签时可精确求解本任务。我们按期刊版从头实现了带路径上界与距离下界的搜索。WKRI 按预印本的有向入、出标签扩展实现，同一权值下保留原图方向。全根 WKRI 与同根序有向 PLL 给出相同的二跳距离标签，另行构建并计时的覆盖变体为 GWKRI 和 LWKRI。下表之外的补充对照与独立正确性检查分别见 [ULKR](ulkr.md)、[WKRI 系列](wkri.md)。实测数据见 [ULKR 逐图表](../../output/baselines/ulkr/main.tsv) 和 [WKRI 系列逐图表](../../output/baselines/wkri/main.tsv)
 
 ##### 实现参数与正确性
 

@@ -154,7 +154,8 @@ def main():
     cap = args.memory_mib * 1024 ** 2
     src = HERE/"labels.cpp"
     flags = ["-O3", "-std=c++17"]
-    report = dict(source_sha256=hash_file(src), compiler=subprocess.check_output(
+    sources = {p.name: hash_file(p) for p in (src, HERE/"label_row.hpp", ROOT/"src/benchmark_metrics.hpp")}
+    report = dict(source_sha256=hash_file(src), sources=sources, compiler=subprocess.check_output(
         ["g++","-dumpfullversion"],text=True).strip(), flags=flags,
         child_address_cap_bytes=cap, wall_timeout_s=args.timeout, degree_threshold=1)
     with tempfile.TemporaryDirectory() as folder:

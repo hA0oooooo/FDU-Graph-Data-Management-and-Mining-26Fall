@@ -35,7 +35,7 @@ def main():
     workloads = ROOT / "dataset/workloads"
     graphs = args.graphs or sorted(p.parent.name for p in workloads.glob("*/manifest.json"))
     src = HERE / ("packed_labels.cpp" if args.builder=="packed" else "labels.cpp")
-    sources=[src,ROOT/"src/benchmark_metrics.hpp"]
+    sources=[src,HERE/"label_row.hpp",ROOT/"src/benchmark_metrics.hpp"]
     flags=["-O3","-std=c++17"]
     if args.builder=="packed":
         sources.extend((HERE/"capacity.cpp",HERE/"labels.cpp"))

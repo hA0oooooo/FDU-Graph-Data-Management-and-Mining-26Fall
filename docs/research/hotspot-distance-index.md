@@ -164,6 +164,6 @@ python3 src/radius/hotspot.py --study demand-profile --output output/adaptive-ra
 
 ##### 全图配对对照
 
-每顶点 4 个辅助字节的同框架实验覆盖全部 15 张冻结图，比较按需构建、统一半径与双向 BFS。每图五对，225 次部署共核验 4,656,915 个答案。七张图复用原先相同预算、相同图与查询指纹的实测，八张图按原协议补测。每行保留输入、构建配置与查询回执的摘要。ER-2048-dense 和 GO-sub 上按需构建均选出空表，双向 BFS 在全部五对中构建和查询都更省时。[全图配对实测](../../output/adaptive-radius/coverage/main.tsv)
+每顶点 4 个辅助字节的同框架实验覆盖全部 15 张冻结图，比较按需构建、统一半径与双向 BFS。每图五对，225 次部署共核验 4,656,915 个答案。七张图复用原先相同预算、相同图与查询指纹的实测，八张图按原协议补测。每行保留输入、构建配置与查询回执的摘要。ER-2048-dense 五次都选空表；GO-sub 三次选空表、两次各保留 3,032 字节。双向 BFS 在两张图各自的五对中构建和查询都更省时。[全图配对实测](../../output/adaptive-radius/coverage/main.tsv)
 
 Scalable K-Reach 的三档固定阈值索引在一个进程共同驻留，实际按冻结顺序接受混合查询。15 图完成全部三档同驻测试，两张压力图也补测原生支持混合阈值的 gen-k-reach。17 次部署共核验 357,242 个查询，峰值不超过 30.96 GiB。两张压力图还以相同的预热、重复和 48 GiB 限制补测 ESTI，LiveJournal 使用扩大边数组的版本。[Scalable K-Reach 与 gen-k-reach](../../output/baselines/scalable/mixed.tsv) · [ESTI 大图实测](../../output/baselines/esti/mixed.tsv)
