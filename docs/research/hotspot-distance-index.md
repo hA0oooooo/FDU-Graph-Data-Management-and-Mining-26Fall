@@ -161,3 +161,9 @@ python3 src/radius/hotspot.py --study demand-profile --output output/adaptive-ra
 上述七图基线运行用于新环境的最终方法复现。已经完成的正式数据直接使用 tests/check_demand_profile.py 核验。若需重测，独立输出到按用途命名的新目录，保护既有冻结配置和结果
 
 配对、等候选数、四档预算和新源点实验的公开表可使用 `python3 tests/check_radius_benchmark.py` 复核。具备原图与过程回执时，加 `--receipts` 检验逐条答案、源点隔离、候选与索引哈希。复现测量使用 `python3 src/radius/radius_benchmark.py --output output/adaptive-radius/replication`，完成后以 `python3 src/radius/benchmark_summary.py output/adaptive-radius/replication` 重新汇总。旧数据的历史固定配置和真值轨迹须先按上方入口生成或取得
+
+##### 全图配对对照
+
+每顶点 4 个辅助字节的同框架实验覆盖全部 15 张冻结图，比较按需构建、统一半径与双向 BFS。每图五对，225 次部署共核验 4,656,915 个答案。七张图复用原先相同预算、相同图与查询指纹的实测，八张图按原协议补测。每行保留输入、构建配置与查询回执的摘要。ER-2048-dense 和 GO-sub 上按需构建均选出空表，双向 BFS 在全部五对中构建和查询都更省时。[全图配对实测](../../output/adaptive-radius/coverage/main.tsv)
+
+Scalable K-Reach 的三档固定阈值索引在一个进程共同驻留，实际按冻结顺序接受混合查询。15 图完成全部三档同驻测试，两张压力图也补测原生支持混合阈值的 gen-k-reach。17 次部署共核验 357,242 个查询，峰值不超过 30.96 GiB。两张压力图还以相同的预热、重复和 48 GiB 限制补测 ESTI，LiveJournal 使用扩大边数组的版本。[Scalable K-Reach 与 gen-k-reach](../../output/baselines/scalable/mixed.tsv) · [ESTI 大图实测](../../output/baselines/esti/mixed.tsv)

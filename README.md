@@ -18,6 +18,6 @@ python3 tests/check_radius_benchmark.py
 python3 src/run_baselines.py wiki-Vote
 ```
 
-已在 15 张图上验证 193 项基线配置，其余两项 K-Reach 配置有容量证明。正式方法完成七图对照、构建消融和新源点确认。公开结果和冻结查询可直接复核。重新构建索引需要按数据说明准备原图。正式结果可直接查看[基线覆盖](output/baselines/coverage.tsv)、[九类方法排名](output/baselines/ranking/metrics.tsv)和[按需构建结果](output/adaptive-radius/demand-profile/summary.tsv)及[不同预算与查询量的对比](output/adaptive-radius/benchmark/comparison.tsv)。原始图、编译缓存与机器专用回执保留本地
+已在 15 张图上验证 193 项基线配置，其余两项 K-Reach 配置有容量证明。自适应、统一半径与双向 BFS 已在全部 15 张图完成五对部署，构建消融与新源点另按各自图集评估。公开结果和冻结查询可直接复核。重新构建索引需要按数据说明准备原图。正式结果可直接查看[基线覆盖](output/baselines/coverage.tsv)、[九类方法排名](output/baselines/ranking/metrics.tsv)和[15 图配对实测](output/adaptive-radius/coverage/main.tsv)、[Scalable K-Reach 混合查询](output/baselines/scalable/mixed.tsv)及[不同预算与查询量的对比](output/adaptive-radius/benchmark/comparison.tsv)。原始图、编译缓存与机器专用回执保留本地
 
 [最终方法与结果](docs/research/hotspot-distance-index.md) · [目录与运行入口](docs/workflow/layout.md) · [数据集](docs/workflow/datasets.md) · [九类基线](docs/baselines/overview.md) · [评测标准](docs/workflow/evaluation.md) · [前期方法](docs/research/adaptive-radius.md)

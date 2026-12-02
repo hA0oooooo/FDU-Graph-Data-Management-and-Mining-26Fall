@@ -28,7 +28,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--answers-dir", type=Path)
     parser.add_argument("--b", type=int, default=1000)
-    parser.add_argument("--d2-cap", type=int, default=32)
+    parser.add_argument("--d2-cap", type=int, default=128)
     parser.add_argument("--timeout", type=int, help="optional wall seconds per configuration")
     parser.add_argument("--memory-gib", type=int, default=48)
     args = parser.parse_args()
