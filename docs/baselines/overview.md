@@ -24,6 +24,8 @@ K-Reach、Scalable K-Reach、VCRea 本次未取得作者程序，采用独立实
 
 BFSI-B 与 MultiIndex 面向 DAG，用作 DAG 专项比较；普通可达性的 SCC 缩点会丢失原图跳数。WCF、Highway Cover 与 Landmark Hub Labeling 主要研究无向距离或路网。WKRI 研究权值区间和跳数联合约束，主体实验使用无向带权图。EVE 求解路径子图，标签约束可达性还要求路径标签满足相应约束。[WKRI](https://arxiv.org/abs/2403.13181) · [EVE](https://arxiv.org/abs/2304.12656)
 
+Peng 等的有向标签约束 K-reach 可用单一允许边标签退化到本任务。作者公开的早期仓库说明覆盖标签约束可达性，尚未验证为含跳数上限的期刊版本。WKRI 提到有向入出标签扩展，主体实验采用无向带权图。这两项均列为相关工作，九类方法的排名限定于已通过同一原图真值核验的实现。[Peng 等期刊论文](https://doi.org/10.1007/s00778-021-00695-0) · [作者代码](https://github.com/unswpy/Answering-BillionScale-LabelConstrained-Reachability-Queries-within-Microsecond) · [WKRI](https://arxiv.org/html/2403.13181v2)
+
 ##### 实现参数与正确性
 
 - K-Reach 每个 $k=2,4,6$ 分别建立完整索引，排序稀疏行及两位密集行表示三种距离档位及不可达四态
@@ -197,4 +199,4 @@ LiveJournal 的 K-Reach 四跳和六跳的严格索引负载下界分别为 586.
 
 十五张图的 196 条配置记录中，193 项已通过，共 2,778,373 次判定，错答为零；其余为两个已证物理容量不足的 K-Reach 配置和一个由扩容版本替代的原版 ESTI 配置。九个高内存补跑或容量核验项目均有终态，其中七项实际完成构建与查询，另外两项具备严格容量证据。正式 13 图的单线程统一协议排名保持独立，六图自适应初试及消融结果另见 [方法设计](../research/adaptive-radius.md)
 
-原始图、索引构建及查询回执、全部结果表和逐条答案（正式组及压力补跑组）保存在实验机器本地，不将不同硬件资源组或不同计时协议的结果合并排名，也不生成图表。通过 coverage.tsv 可直接读取每个配置的构建时间、查询延迟、空间、实际资源和证据路径。最终核心算法回归测试回执保存在 output/validation/baselines/core-checks.tsv 和 core-cover-fixtures.json
+[基线覆盖表](../../output/baselines/coverage.tsv) 记录每个配置的状态、构建时间、查询时延、实际索引容量和内存限制，表中的回执和答案路径供有原始数据的开发环境复查。[共同协议排名](../../output/baselines/ranking/metrics.tsv) 按图和方法列出成本指标，压力组使用独立的资源口径。原图、进程日志与逐条查询答案保存在运行环境。核心算法回归结果见 [正确性检查](../../output/validation/baselines/core-checks.tsv)

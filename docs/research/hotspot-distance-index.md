@@ -103,13 +103,48 @@ BerkStan 与 wiki-Vote 的混合负载上，自适应按需相对于裸搜索的
 
 独立审计复核 543 个子进程回执与文件哈希，主表 3,806,800 个方法查询判断及新源点 30,275 个方法查询判断全部与冻结真值一致。三个源点批次是一次预定迁移实证，进一步推广仍取决于真实业务的查询分布和索引预算。在这些数据上主要贡献是消除冗余构建层，查询时延及部署收益受热点复用、方向余量和查询量共同影响
 
+##### 同样的字节预算下，哪部分收益来自半径选择
+
+在 4 字节/点的辅助空间上限下，每种方法独立拟合五次。完整调优允许统一法比较不同的公共半径。等候选数对照对两法都保留空表，再按训练集扫边收益、所需字节选至多两张非空候选表。验证数据、查询内核与计时方式相同。下表为按需方法的百万次总成本相对改善，逐次配对后取中位数，负值表示参照更便宜
+
+| 图 | 对裸 BiBFS | 对完整调优的统一半径 | 均限 3 个候选时对统一半径 |
+| --- | ---: | ---: | ---: |
+| web-BerkStan | +20.16% | +1.32% | −0.47% |
+| wiki-Talk | −16.35% | +5.71% | +3.26% |
+| p2p-Gnutella31 | +4.63% | +2.71% | +1.36% |
+| wiki-Vote | +14.29% | −3.06% | −4.14% |
+
+BerkStan 的统一法从 8 个候选减到 3 个，五次都选出和完整调优一样的表，验证中位时间从 43.31 ms 降至 20.58 ms。在完整调优对照里，按需方法以较少的验证开销取得部分部署收益。控制候选数之后，四图均未达到预设的 5% 改善门槛。在固定配置下，六图的 18 组构建重新得到了原来的候选、索引、预处理扫边数与逐条查询轨迹。由训练余量提前结束探测的构建收益可以独立复查。[配对结果](../../output/adaptive-radius/benchmark/comparison.tsv) · [固定配置复查](../../output/adaptive-radius/benchmark/fixed-construction.tsv)
+
+同一运行环境内，在其他预算运行后重新启动独立构建和查询进程。wiki-Talk 的百万次成本比 BiBFS 高 15.53%，两个测量区块给出的回本量中位数约为 319 万、310 万条。P2P 第二个区块比 BiBFS 低 4.08%，两次都未达到 5% 的实践门槛。本次结果由 290 条主实验部署产生，其中包括十条外部方法锚点。[逐次构建、时延与就绪内存](../../output/adaptive-radius/benchmark/main.tsv)
+
+##### 空间限制和服务量共同决定部署选择
+
+wiki-Vote 上按相同的混合请求顺序测 K-Reach 和 VCRea+。K-Reach 的 2、4、6 跳索引同时驻留，每条请求按自身的 $k$ 选择索引。K-Reach 共用 7,580,451 个辅助字节，查询中位均时 0.032 µs/条。VCRea+ 使用 1,524,096 字节，约 0.119 µs/条。按需方法使用 28,204 字节，约 0.242 µs/条
+
+允许各法使用原生空间时，五组配对都在十万次服务量选出按需表，百万次都选出 VCRea+，约 465 万至 474 万次之后 K-Reach 在各自配对中取得最低成本。每点 4 字节的限制排除了这两个重型索引。模型假设后续请求与测试批次同分布，任意 $Q$ 的结果都是同一冻结配置的成本外推。[整数服务量区间](../../output/adaptive-radius/benchmark/service-intervals.tsv) · [方法两两交点](../../output/adaptive-radius/benchmark/crossovers.tsv)
+
+完整方向表释放训练与重建的临时距离数组后，测量就绪进程 RSS。以 wiki-Talk 的按需方法为例，最终表为 9.08 MiB，查询就绪 RSS 中位数约 117.4 MiB，裸搜索约 79.4 MiB。后两者包含原图、工作缓冲和分配器保留的内存。BerkStan 的首组正式查询有 1,911 次有效查表，其中 487 次直接证真、1,376 次关闭当前分支、48 次继续搜索。各层扫边数与证真、剪枝分母见 [机制明细](../../output/adaptive-radius/benchmark/mechanism.tsv) 和 [分层扫边差](../../output/adaptive-radius/benchmark/group-effects.tsv)
+
+##### 四档预算在未见源点上的表现
+
+对每点 1、2、4、8 字节分别拟合冻结，在三批源点上直接使用所选索引。web-BerkStan 新增 84 个互斥源点、1,280 条请求，wiki-Talk 新增 24 个源点、319 条请求。email-EuAll 复用此前冻结的 84 个源点、1,211 条请求。正例、可达但超跳和全局不可达三类均按原图单源距离核验。每个配对先用三批实际请求数加权得到平均时延，构建成本只计一次
+
+| 图 | 每点 1 字节 | 每点 2 字节 | 每点 4 字节 | 每点 8 字节 |
+| --- | ---: | ---: | ---: | ---: |
+| web-BerkStan | +16.41% / +5.90% | +16.82% / +6.51% | +21.41% / +2.28% | +21.77% / −1.09% |
+| wiki-Talk | −10.96% / +3.62% | −13.08% / +5.05% | −12.98% / +7.10% | −13.17% / +6.18% |
+| email-EuAll | +6.81% / +3.17% | +6.04% / +2.10% | +8.97% / +4.68% | +9.86% / −5.78% |
+
+每格依次为按需方法相对裸搜索、完整调优统一半径的百万次配对改善。BerkStan 在 1、2 字节两档对两个参照的收益都超过 5%，且五对同向。wiki-Talk 四档均由裸搜索取得较低的百万次成本。email-EuAll 到 8 字节时统一法反超。三图收益方向不同，事前选择预算仍需使用训练或验证负载。每图的新源点数量与人工分层限制了对线上请求分布的推断。[合并源点结果](../../output/adaptive-radius/benchmark/budget-transfer.tsv) · [逐批实测](../../output/adaptive-radius/benchmark/transfer.tsv)
+
 ##### 正式结果复查
 
 ~~~sh
 python3 tests/check_demand_profile.py
 ~~~
 
-本机正式数据目录为 output/adaptive-radius/demand-profile/，包含 construction.tsv、main.tsv、transfer.tsv、summary.tsv、paired.tsv、transfer-combined.tsv、historical.tsv、protocol.json、frozen.json 及逐方法回执。训练与查询分别在独立进程执行，建表已得到的同一索引不重复计入常驻部署成本，重新加载半径后重建所需的实测时间另计入 restore_s 与 cold_cost_1m_s。构建及查询峰值 RSS 均记录进程实际高水位。此复查入口校验已完成实验的每个回执，无需重新训练
+原固定构建与部署数据位于 output/adaptive-radius/demand-profile/，包含 construction.tsv、main.tsv、transfer.tsv、summary.tsv、paired.tsv、transfer-combined.tsv、historical.tsv、protocol.json、frozen.json 及逐方法回执。训练与查询分别在独立进程执行，建表已得到的同一索引不重复计入常驻部署成本，重新加载半径后重建所需的实测时间另计入 restore_s 与 cold_cost_1m_s。构建及查询峰值 RSS 均记录进程实际高水位。此复查入口校验已完成实验的每个回执，无需重新训练
 
 ##### 复现条件
 
@@ -124,3 +159,5 @@ python3 src/radius/hotspot.py --study demand-profile --output output/adaptive-ra
 ```
 
 上述七图基线运行用于新环境的最终方法复现。已经完成的正式数据直接使用 tests/check_demand_profile.py 核验。若需重测，独立输出到按用途命名的新目录，保护既有冻结配置和结果
+
+配对、等候选数、四档预算和新源点实验的公开表可使用 `python3 tests/check_radius_benchmark.py` 复核。具备原图与过程回执时，加 `--receipts` 检验逐条答案、源点隔离、候选与索引哈希。复现测量使用 `python3 src/radius/radius_benchmark.py --output output/adaptive-radius/replication`，完成后以 `python3 src/radius/benchmark_summary.py output/adaptive-radius/replication` 重新汇总。旧数据的历史固定配置和真值轨迹须先按上方入口生成或取得

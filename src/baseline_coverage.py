@@ -67,8 +67,8 @@ def combine(root):
         metrics={field:row.get(field) or "" for field in (
             "build_s","mean_us","batch_s","first_batch_s","query_repeats",
             "index_payload_bytes","index_allocated_bytes","ready_rss_kib","process_peak_kib",
-            "comparison_budget_gib","build_threads","solver_threads","cpu_affinity",
-            "builder","packed_percent","graph_sha256","query_sha256","physical_memory_bytes")}
+            "comparison_budget_gib","build_threads","solver_threads",
+            "builder","packed_percent","graph_sha256","query_sha256")}
         result.append(dict(graph=key[0],method=key[1],status=status,source_table=source,
                            receipt=receipt,answers=answers,original_status=prior["status"],
                            expected=row.get("expected") or prior.get("expected"),

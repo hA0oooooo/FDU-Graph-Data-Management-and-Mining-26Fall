@@ -1,0 +1,7 @@
+test	result
+tests/kreach.cpp	69120 K-Reach comparisons and parallel row checks passed
+tests/packed_labels.cpp	1587 full index byte comparisons passed
+tests/cover_capacity.cpp	564 graphs: exact canonical label counts agree with all three constructors
+tests/radius.cpp	115200 index/config/query combinations verified against Floyd-Warshall
+src/baselines/scalable/selfcheck.cpp	{"exhaustive_graphs":512,"random_graphs":128,"designed_graphs":1,"oracle_comparisons":582786,"d2_lowered":2,"d2_inserted":13,"errors":0}
+esti	536 ESTI graphs, 37872 exact comparisons passed

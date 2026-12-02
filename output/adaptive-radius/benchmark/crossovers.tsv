@@ -1,0 +1,633 @@
+session	graph	budget_bpv	pair	method_a	method_b	lower_near_zero	lower_at_large_q	positive_crossing_queries	first_integer_strictly_after	identical
+original	wiki-Vote	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	91737.24700939264	91738	0
+original	wiki-Vote	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	453774.15616006986	453775	0
+original	wiki-Vote	4	1	bibfs	uniform-global	bibfs	uniform-global	173743.99396595202	173744	0
+original	wiki-Vote	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	86087.1613049458	86088	0
+original	wiki-Vote	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	953575.6999999952	953576	0
+original	wiki-Vote	4	2	bibfs	uniform-global	bibfs	uniform-global	186143.93303018433	186144	0
+original	wiki-Vote	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	90799.07764021268	90800	0
+original	wiki-Vote	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	396463.4196388408	396464	0
+original	wiki-Vote	4	3	bibfs	uniform-global	bibfs	uniform-global	166155.45649558518	166156	0
+original	wiki-Vote	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	92777.35302325651	92778	0
+original	wiki-Vote	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	351981.2417900864	351982	0
+original	wiki-Vote	4	4	bibfs	uniform-global	bibfs	uniform-global	163157.52098295232	163158	0
+original	wiki-Vote	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	96885.83947239805	96886	0
+original	wiki-Vote	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	347367.72648081795	347368	0
+original	wiki-Vote	4	5	bibfs	uniform-global	bibfs	uniform-global	170660.7314016712	170661	0
+original	web-BerkStan	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	91036.507176364	91037	0
+original	web-BerkStan	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2303465.5829317323	2303466	0
+original	web-BerkStan	4	1	bibfs	uniform-global	bibfs	uniform-global	161708.8578516408	161709	0
+original	web-BerkStan	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	87886.10039530309	87887	0
+original	web-BerkStan	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	7617260.447703857	7617261	0
+original	web-BerkStan	4	2	bibfs	uniform-global	bibfs	uniform-global	159434.13197053954	159435	0
+original	web-BerkStan	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	89536.0188595344	89537	0
+original	web-BerkStan	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	3077094.7042334117	3077095	0
+original	web-BerkStan	4	3	bibfs	uniform-global	bibfs	uniform-global	159568.45240830246	159569	0
+original	web-BerkStan	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	95296.3729605302	95297	0
+original	web-BerkStan	4	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	web-BerkStan	4	4	bibfs	uniform-global	bibfs	uniform-global	214253.049296334	214254	0
+original	web-BerkStan	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	89952.1306508524	89953	0
+original	web-BerkStan	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2962871.711031525	2962872	0
+original	web-BerkStan	4	5	bibfs	uniform-global	bibfs	uniform-global	159315.558080899	159316	0
+original	web-Google	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	1368307.8116870176	1368308	0
+original	web-Google	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	1976884.368164083	1976885	0
+original	web-Google	4	1	bibfs	uniform-global	bibfs	uniform-global	1578308.0155178308	1578309	0
+original	web-Google	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	903333.2209421565	903334	0
+original	web-Google	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	201623836.7832841	201623837	0
+original	web-Google	4	2	bibfs	uniform-global	bibfs	uniform-global	1594071.5843243715	1594072	0
+original	web-Google	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	314351.90399021044	314352	0
+original	web-Google	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2441119.049047459	2441120	0
+original	web-Google	4	3	bibfs	uniform-global	bibfs	uniform-global	503921.3393857449	503922	0
+original	web-Google	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	475842.6403733245	475843	0
+original	web-Google	4	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	web-Google	4	4	bibfs	uniform-global	bibfs	uniform-global	946380.1862192205	946381	0
+original	web-Google	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	532795.3085296775	532796	0
+original	web-Google	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	4809481.850350171	4809482	0
+original	web-Google	4	5	bibfs	uniform-global	bibfs	uniform-global	913868.8838494243	913869	0
+original	wiki-Talk	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	3267868.8363123103	3267869	0
+original	wiki-Talk	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	53762951.81062469	53762952	0
+original	wiki-Talk	4	1	bibfs	uniform-global	bibfs	uniform-global	4150972.278024968	4150973	0
+original	wiki-Talk	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	3473662.6905552456	3473663	0
+original	wiki-Talk	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	14537538.636540094	14537539	0
+original	wiki-Talk	4	2	bibfs	uniform-global	bibfs	uniform-global	4457650.554706342	4457651	0
+original	wiki-Talk	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	3005590.9094022037	3005591	0
+original	wiki-Talk	4	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	wiki-Talk	4	3	bibfs	uniform-global	bibfs	uniform-global	4352503.712795208	4352504	0
+original	wiki-Talk	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	3287169.9236933156	3287170	0
+original	wiki-Talk	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	58874415.01480449	58874416	0
+original	wiki-Talk	4	4	bibfs	uniform-global	bibfs	uniform-global	4176930.662600326	4176931	0
+original	wiki-Talk	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	3268461.2764396816	3268462	0
+original	wiki-Talk	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	33201629.707868535	33201630	0
+original	wiki-Talk	4	5	bibfs	uniform-global	bibfs	uniform-global	4106586.2926229383	4106587	0
+original	p2p-Gnutella31	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	377061.3942400939	377062	0
+original	p2p-Gnutella31	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	p2p-Gnutella31	4	1	bibfs	uniform-global	bibfs	uniform-global	1107336.4001151992	1107337	0
+original	p2p-Gnutella31	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	543330.4511803314	543331	0
+original	p2p-Gnutella31	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	8059812.550098798	8059813	0
+original	p2p-Gnutella31	4	2	bibfs	uniform-global	bibfs	uniform-global	1094947.6017133459	1094948	0
+original	p2p-Gnutella31	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	580077.2271333762	580078	0
+original	p2p-Gnutella31	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	1369812.0126048208	1369813	0
+original	p2p-Gnutella31	4	3	bibfs	uniform-global	bibfs	uniform-global	837673.5477432576	837674	0
+original	p2p-Gnutella31	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	652099.9256037324	652100	0
+original	p2p-Gnutella31	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	8141326.9655388305	8141327	0
+original	p2p-Gnutella31	4	4	bibfs	uniform-global	bibfs	uniform-global	1277638.773325132	1277639	0
+original	p2p-Gnutella31	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	385743.9656916342	385744	0
+original	p2p-Gnutella31	4	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	p2p-Gnutella31	4	5	bibfs	uniform-global	bibfs	uniform-global	1068302.9635072346	1068303	0
+original	ER-2048-dense	4	1	adaptive-demand	bibfs	bibfs	bibfs			0
+original	ER-2048-dense	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	ER-2048-dense	4	1	bibfs	uniform-global	bibfs	bibfs			0
+original	ER-2048-dense	4	2	adaptive-demand	bibfs	bibfs	bibfs			0
+original	ER-2048-dense	4	2	adaptive-demand	uniform-global	uniform-global	adaptive-demand	167910.37536108945	167911	0
+original	ER-2048-dense	4	2	bibfs	uniform-global	bibfs	bibfs			0
+original	ER-2048-dense	4	3	adaptive-demand	bibfs	bibfs	bibfs			0
+original	ER-2048-dense	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	464.7950941002427	465	0
+original	ER-2048-dense	4	3	bibfs	uniform-global	bibfs	bibfs			0
+original	ER-2048-dense	4	4	adaptive-demand	bibfs	bibfs	bibfs			0
+original	ER-2048-dense	4	4	adaptive-demand	uniform-global	uniform-global	uniform-global			0
+original	ER-2048-dense	4	4	bibfs	uniform-global	bibfs	bibfs			0
+original	ER-2048-dense	4	5	adaptive-demand	bibfs	bibfs	bibfs			0
+original	ER-2048-dense	4	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	ER-2048-dense	4	5	bibfs	uniform-global	bibfs	bibfs			0
+original	email-EuAll	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	625878.9799516757	625879	0
+original	email-EuAll	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	email-EuAll	4	1	bibfs	uniform-global	bibfs	uniform-global	1501891.9515288975	1501892	0
+original	email-EuAll	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	669079.429273315	669080	0
+original	email-EuAll	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	email-EuAll	4	2	bibfs	uniform-global	bibfs	uniform-global	1345572.2097546542	1345573	0
+original	email-EuAll	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	516757.2808050037	516758	0
+original	email-EuAll	4	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	email-EuAll	4	3	bibfs	uniform-global	bibfs	uniform-global	947391.9844681722	947392	0
+original	email-EuAll	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	708522.0655983726	708523	0
+original	email-EuAll	4	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+original	email-EuAll	4	4	bibfs	uniform-global	bibfs	uniform-global	1378838.3892292606	1378839	0
+original	email-EuAll	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	659309.935505374	659310	0
+original	email-EuAll	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	773959.7550338373	773960	0
+original	email-EuAll	4	5	bibfs	uniform-global	bibfs	uniform-global	693200.1314462128	693201	0
+historical-baselines	wiki-Vote	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	wiki-Vote	4		bfs	esti	bfs	esti	830.7460506962842	831	0
+historical-baselines	wiki-Vote	4		bfs	gen-k-reach	bfs	bfs			0
+historical-baselines	wiki-Vote	4		bfs	kreach	bfs	kreach	56070.61828698532	56071	0
+historical-baselines	wiki-Vote	4		bfs	pll	bfs	pll	10827.332773553891	10828	0
+historical-baselines	wiki-Vote	4		bfs	scalable	bfs	scalable	127408.29384123175	127409	0
+historical-baselines	wiki-Vote	4		bfs	vcrea	bfs	vcrea	9997.569956107262	9998	0
+historical-baselines	wiki-Vote	4		bfs	vcrea-plus	bfs	vcrea-plus	11236.699322639979	11237	0
+historical-baselines	wiki-Vote	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	wiki-Vote	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	wiki-Vote	4		bibfs	kreach	bibfs	kreach	2193523.88808167	2193524	0
+historical-baselines	wiki-Vote	4		bibfs	pll	bibfs	pll	887290.664198619	887291	0
+historical-baselines	wiki-Vote	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	wiki-Vote	4		bibfs	vcrea	bibfs	bibfs			0
+historical-baselines	wiki-Vote	4		bibfs	vcrea-plus	bibfs	vcrea-plus	690116.4855563513	690117	0
+historical-baselines	wiki-Vote	4		esti	gen-k-reach	esti	esti			0
+historical-baselines	wiki-Vote	4		esti	kreach	esti	kreach	662682.1026203281	662683	0
+historical-baselines	wiki-Vote	4		esti	pll	esti	pll	141831.78826822943	141832	0
+historical-baselines	wiki-Vote	4		esti	scalable	esti	esti			0
+historical-baselines	wiki-Vote	4		esti	vcrea	esti	vcrea	166958.1078835413	166959	0
+historical-baselines	wiki-Vote	4		esti	vcrea-plus	esti	vcrea-plus	140069.73903324	140070	0
+historical-baselines	wiki-Vote	4		gen-k-reach	kreach	gen-k-reach	kreach	16709.10089160654	16710	0
+historical-baselines	wiki-Vote	4		gen-k-reach	pll	pll	pll			0
+historical-baselines	wiki-Vote	4		gen-k-reach	scalable	gen-k-reach	scalable	35645.26502872837	35646	0
+historical-baselines	wiki-Vote	4		gen-k-reach	vcrea	vcrea	vcrea			0
+historical-baselines	wiki-Vote	4		gen-k-reach	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	wiki-Vote	4		kreach	pll	pll	kreach	3356176.772047502	3356177	0
+historical-baselines	wiki-Vote	4		kreach	scalable	kreach	kreach			0
+historical-baselines	wiki-Vote	4		kreach	vcrea	vcrea	kreach	1549102.7721741844	1549103	0
+historical-baselines	wiki-Vote	4		kreach	vcrea-plus	vcrea-plus	kreach	4764035.295545941	4764036	0
+historical-baselines	wiki-Vote	4		pll	scalable	pll	pll			0
+historical-baselines	wiki-Vote	4		pll	vcrea	vcrea	pll	59875.98518879897	59876	0
+historical-baselines	wiki-Vote	4		pll	vcrea-plus	pll	vcrea-plus	109946.83430047783	109947	0
+historical-baselines	wiki-Vote	4		scalable	vcrea	vcrea	vcrea			0
+historical-baselines	wiki-Vote	4		scalable	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	wiki-Vote	4		vcrea	vcrea-plus	vcrea	vcrea-plus	69867.47137770799	69868	0
+historical-baselines	web-BerkStan	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	web-BerkStan	4		bfs	esti	bfs	bfs			0
+historical-baselines	web-BerkStan	4		bfs	gen-k-reach	bfs	gen-k-reach	92752.8627103971	92753	0
+historical-baselines	web-BerkStan	4		bfs	kreach	bfs	kreach	2607496.1864528703	2607497	0
+historical-baselines	web-BerkStan	4		bfs	pll	bfs	pll	710234.5429084272	710235	0
+historical-baselines	web-BerkStan	4		bfs	scalable	bfs	scalable	29056.194058083212	29057	0
+historical-baselines	web-BerkStan	4		bfs	vcrea	bfs	vcrea	489111.8750800237	489112	0
+historical-baselines	web-BerkStan	4		bfs	vcrea-plus	bfs	vcrea-plus	634743.5696082525	634744	0
+historical-baselines	web-BerkStan	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	web-BerkStan	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	web-BerkStan	4		bibfs	kreach	bibfs	kreach	146971697.9120281	146971698	0
+historical-baselines	web-BerkStan	4		bibfs	pll	bibfs	pll	46500580.925972104	46500581	0
+historical-baselines	web-BerkStan	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	web-BerkStan	4		bibfs	vcrea	bibfs	vcrea	73335843.94645813	73335844	0
+historical-baselines	web-BerkStan	4		bibfs	vcrea-plus	bibfs	vcrea-plus	45032421.581710696	45032422	0
+historical-baselines	web-BerkStan	4		esti	gen-k-reach	esti	gen-k-reach	26276.626893875688	26277	0
+historical-baselines	web-BerkStan	4		esti	kreach	esti	kreach	829298.602307493	829299	0
+historical-baselines	web-BerkStan	4		esti	pll	esti	pll	224459.32563561556	224460	0
+historical-baselines	web-BerkStan	4		esti	scalable	esti	scalable	7348.890395294521	7349	0
+historical-baselines	web-BerkStan	4		esti	vcrea	esti	vcrea	153206.53274622385	153207	0
+historical-baselines	web-BerkStan	4		esti	vcrea-plus	esti	vcrea-plus	200284.48803553398	200285	0
+historical-baselines	web-BerkStan	4		gen-k-reach	kreach	gen-k-reach	kreach	28941688.420009486	28941689	0
+historical-baselines	web-BerkStan	4		gen-k-reach	pll	gen-k-reach	pll	7367858.229554351	7367859	0
+historical-baselines	web-BerkStan	4		gen-k-reach	scalable	scalable	scalable			0
+historical-baselines	web-BerkStan	4		gen-k-reach	vcrea	gen-k-reach	vcrea	5248310.705342447	5248311	0
+historical-baselines	web-BerkStan	4		gen-k-reach	vcrea-plus	gen-k-reach	vcrea-plus	6561900.183930989	6561901	0
+historical-baselines	web-BerkStan	4		kreach	pll	pll	kreach	757770093.1592304	757770094	0
+historical-baselines	web-BerkStan	4		kreach	scalable	scalable	kreach	37127877.83365995	37127878	0
+historical-baselines	web-BerkStan	4		kreach	vcrea	vcrea	kreach	190541012.63972634	190541013	0
+historical-baselines	web-BerkStan	4		kreach	vcrea-plus	vcrea-plus	kreach	534047981.15312743	534047982	0
+historical-baselines	web-BerkStan	4		pll	scalable	scalable	pll	10171047.020991782	10171048	0
+historical-baselines	web-BerkStan	4		pll	vcrea	vcrea	pll	26017123.508102324	26017124	0
+historical-baselines	web-BerkStan	4		pll	vcrea-plus	vcrea-plus	pll	63793337.31643297	63793338	0
+historical-baselines	web-BerkStan	4		scalable	vcrea	scalable	vcrea	7824842.855495117	7824843	0
+historical-baselines	web-BerkStan	4		scalable	vcrea-plus	scalable	vcrea-plus	9199489.186477385	9199490	0
+historical-baselines	web-BerkStan	4		vcrea	vcrea-plus	vcrea	vcrea-plus	19969953.067046367	19969954	0
+historical-baselines	web-Google	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	web-Google	4		bfs	esti	bfs	bfs			0
+historical-baselines	web-Google	4		bfs	gen-k-reach	bfs	gen-k-reach	1231175.51640742	1231176	0
+historical-baselines	web-Google	4		bfs	kreach	bfs	kreach	4125285.0295911953	4125286	0
+historical-baselines	web-Google	4		bfs	pll	bfs	pll	2648313.834110881	2648314	0
+historical-baselines	web-Google	4		bfs	scalable	bfs	scalable	89306.04058515238	89307	0
+historical-baselines	web-Google	4		bfs	vcrea	bfs	vcrea	1818339.6925448324	1818340	0
+historical-baselines	web-Google	4		bfs	vcrea-plus	bfs	vcrea-plus	2290155.505086088	2290156	0
+historical-baselines	web-Google	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	web-Google	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	web-Google	4		bibfs	kreach	bibfs	kreach	175976823.56952876	175976824	0
+historical-baselines	web-Google	4		bibfs	pll	bibfs	pll	213103689.6551327	213103690	0
+historical-baselines	web-Google	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	web-Google	4		bibfs	vcrea	bibfs	bibfs			0
+historical-baselines	web-Google	4		bibfs	vcrea-plus	bibfs	vcrea-plus	173206129.19011176	173206130	0
+historical-baselines	web-Google	4		esti	gen-k-reach	esti	gen-k-reach	803996.4984422292	803997	0
+historical-baselines	web-Google	4		esti	kreach	esti	kreach	3133136.453149547	3133137	0
+historical-baselines	web-Google	4		esti	pll	esti	pll	2002229.322511791	2002230	0
+historical-baselines	web-Google	4		esti	scalable	esti	scalable	55380.708706656085	55381	0
+historical-baselines	web-Google	4		esti	vcrea	esti	vcrea	1366795.7283214596	1366796	0
+historical-baselines	web-Google	4		esti	vcrea-plus	esti	vcrea-plus	1730394.6969607451	1730395	0
+historical-baselines	web-Google	4		gen-k-reach	kreach	gen-k-reach	kreach	8834430.983484667	8834431	0
+historical-baselines	web-Google	4		gen-k-reach	pll	gen-k-reach	pll	5023814.803248394	5023815	0
+historical-baselines	web-Google	4		gen-k-reach	scalable	scalable	scalable			0
+historical-baselines	web-Google	4		gen-k-reach	vcrea	gen-k-reach	vcrea	2840090.596868498	2840091	0
+historical-baselines	web-Google	4		gen-k-reach	vcrea-plus	gen-k-reach	vcrea-plus	4061469.6019581007	4061470	0
+historical-baselines	web-Google	4		kreach	pll	pll	kreach	135070935.66415298	135070936	0
+historical-baselines	web-Google	4		kreach	scalable	scalable	kreach	42891369.16481708	42891370	0
+historical-baselines	web-Google	4		kreach	vcrea	vcrea	kreach	95152745.5390246	95152746	0
+historical-baselines	web-Google	4		kreach	vcrea-plus	vcrea-plus	kreach	179477359.38527417	179477360	0
+historical-baselines	web-Google	4		pll	scalable	scalable	pll	30525303.673478566	30525304	0
+historical-baselines	web-Google	4		pll	vcrea	vcrea	pll	62327481.81880914	62327482	0
+historical-baselines	web-Google	4		pll	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	web-Google	4		scalable	vcrea	scalable	vcrea	24325707.97496232	24325708	0
+historical-baselines	web-Google	4		scalable	vcrea-plus	scalable	vcrea-plus	26037990.544459946	26037991	0
+historical-baselines	web-Google	4		vcrea	vcrea-plus	vcrea	vcrea-plus	34334351.09054416	34334352	0
+historical-baselines	wiki-Talk	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	wiki-Talk	4		bfs	esti	bfs	esti	67.07198331383731	68	0
+historical-baselines	wiki-Talk	4		bfs	gen-k-reach	bfs	gen-k-reach	4400.6637512951775	4401	0
+historical-baselines	wiki-Talk	4		bfs	kreach	bfs	kreach	540674.7325988875	540675	0
+historical-baselines	wiki-Talk	4		bfs	pll	bfs	pll	10909.199682180477	10910	0
+historical-baselines	wiki-Talk	4		bfs	scalable	bfs	scalable	8214.28707100344	8215	0
+historical-baselines	wiki-Talk	4		bfs	vcrea	bfs	vcrea	4382.3686967795065	4383	0
+historical-baselines	wiki-Talk	4		bfs	vcrea-plus	bfs	vcrea-plus	8337.269732611981	8338	0
+historical-baselines	wiki-Talk	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	wiki-Talk	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	wiki-Talk	4		bibfs	kreach	bibfs	kreach	6345643324.220751	6345643325	0
+historical-baselines	wiki-Talk	4		bibfs	pll	bibfs	pll	246880160.90869385	246880161	0
+historical-baselines	wiki-Talk	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	wiki-Talk	4		bibfs	vcrea	bibfs	vcrea	73136249.63698594	73136250	0
+historical-baselines	wiki-Talk	4		bibfs	vcrea-plus	bibfs	vcrea-plus	128905776.58102535	128905777	0
+historical-baselines	wiki-Talk	4		esti	gen-k-reach	esti	esti			0
+historical-baselines	wiki-Talk	4		esti	kreach	esti	kreach	3254754781.2965007	3254754782	0
+historical-baselines	wiki-Talk	4		esti	pll	esti	pll	86677945.09801087	86677946	0
+historical-baselines	wiki-Talk	4		esti	scalable	esti	esti			0
+historical-baselines	wiki-Talk	4		esti	vcrea	esti	vcrea	30644913.98195714	30644914	0
+historical-baselines	wiki-Talk	4		esti	vcrea-plus	esti	vcrea-plus	56811553.621750474	56811554	0
+historical-baselines	wiki-Talk	4		gen-k-reach	kreach	gen-k-reach	kreach	27049514.23322256	27049515	0
+historical-baselines	wiki-Talk	4		gen-k-reach	pll	gen-k-reach	pll	333302.88699772407	333303	0
+historical-baselines	wiki-Talk	4		gen-k-reach	scalable	gen-k-reach	scalable	4077299.6790964673	4077300	0
+historical-baselines	wiki-Talk	4		gen-k-reach	vcrea	gen-k-reach	vcrea	3476.8617746104255	3477	0
+historical-baselines	wiki-Talk	4		gen-k-reach	vcrea-plus	gen-k-reach	vcrea-plus	203131.3298821993	203132	0
+historical-baselines	wiki-Talk	4		kreach	pll	pll	kreach	12915558996.66505	12915558997	0
+historical-baselines	wiki-Talk	4		kreach	scalable	scalable	kreach	28165474.692149043	28165475	0
+historical-baselines	wiki-Talk	4		kreach	vcrea	vcrea	kreach	21209914509.001163	21209914510	0
+historical-baselines	wiki-Talk	4		kreach	vcrea-plus	vcrea-plus	kreach	25932050579.126793	25932050580	0
+historical-baselines	wiki-Talk	4		pll	scalable	scalable	pll	151029.00213231813	151030	0
+historical-baselines	wiki-Talk	4		pll	vcrea	vcrea	vcrea			0
+historical-baselines	wiki-Talk	4		pll	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	wiki-Talk	4		scalable	vcrea	vcrea	vcrea			0
+historical-baselines	wiki-Talk	4		scalable	vcrea-plus	scalable	vcrea-plus	14724.717867806157	14725	0
+historical-baselines	wiki-Talk	4		vcrea	vcrea-plus	vcrea	vcrea-plus	831404947.4881567	831404948	0
+historical-baselines	p2p-Gnutella31	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bfs	esti	bfs	esti	2903.0964621974226	2904	0
+historical-baselines	p2p-Gnutella31	4		bfs	gen-k-reach	bfs	bfs			0
+historical-baselines	p2p-Gnutella31	4		bfs	kreach	bfs	kreach	230388.3525038627	230389	0
+historical-baselines	p2p-Gnutella31	4		bfs	pll	bfs	pll	4057802.674742074	4057803	0
+historical-baselines	p2p-Gnutella31	4		bfs	scalable	bfs	scalable	68357.68120956069	68358	0
+historical-baselines	p2p-Gnutella31	4		bfs	vcrea	bfs	vcrea	2930611.430191863	2930612	0
+historical-baselines	p2p-Gnutella31	4		bfs	vcrea-plus	bfs	vcrea-plus	3261578.2176294476	3261579	0
+historical-baselines	p2p-Gnutella31	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bibfs	kreach	bibfs	kreach	9102761.597465081	9102762	0
+historical-baselines	p2p-Gnutella31	4		bibfs	pll	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bibfs	vcrea	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		bibfs	vcrea-plus	bibfs	bibfs			0
+historical-baselines	p2p-Gnutella31	4		esti	gen-k-reach	esti	esti			0
+historical-baselines	p2p-Gnutella31	4		esti	kreach	esti	kreach	1048467.5096194977	1048468	0
+historical-baselines	p2p-Gnutella31	4		esti	pll	esti	esti			0
+historical-baselines	p2p-Gnutella31	4		esti	scalable	esti	scalable	479715.1896595223	479716	0
+historical-baselines	p2p-Gnutella31	4		esti	vcrea	esti	esti			0
+historical-baselines	p2p-Gnutella31	4		esti	vcrea-plus	esti	vcrea-plus	96417147.65453017	96417148	0
+historical-baselines	p2p-Gnutella31	4		gen-k-reach	kreach	kreach	kreach			0
+historical-baselines	p2p-Gnutella31	4		gen-k-reach	pll	gen-k-reach	pll	721714.7347156418	721715	0
+historical-baselines	p2p-Gnutella31	4		gen-k-reach	scalable	scalable	scalable			0
+historical-baselines	p2p-Gnutella31	4		gen-k-reach	vcrea	gen-k-reach	vcrea	401752.98587569915	401753	0
+historical-baselines	p2p-Gnutella31	4		gen-k-reach	vcrea-plus	gen-k-reach	vcrea-plus	589433.6621459227	589434	0
+historical-baselines	p2p-Gnutella31	4		kreach	pll	kreach	kreach			0
+historical-baselines	p2p-Gnutella31	4		kreach	scalable	scalable	kreach	1809257.8667052132	1809258	0
+historical-baselines	p2p-Gnutella31	4		kreach	vcrea	kreach	kreach			0
+historical-baselines	p2p-Gnutella31	4		kreach	vcrea-plus	kreach	kreach			0
+historical-baselines	p2p-Gnutella31	4		pll	scalable	scalable	scalable			0
+historical-baselines	p2p-Gnutella31	4		pll	vcrea	vcrea	pll	8219734.392541754	8219735	0
+historical-baselines	p2p-Gnutella31	4		pll	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	p2p-Gnutella31	4		scalable	vcrea	scalable	scalable			0
+historical-baselines	p2p-Gnutella31	4		scalable	vcrea-plus	scalable	scalable			0
+historical-baselines	p2p-Gnutella31	4		vcrea	vcrea-plus	vcrea	vcrea-plus	4289706.918200431	4289707	0
+historical-baselines	ER-2048-dense	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	ER-2048-dense	4		bfs	esti	bfs	esti	2516.382144299967	2517	0
+historical-baselines	ER-2048-dense	4		bfs	gen-k-reach	bfs	gen-k-reach	248464.32250316	248465	0
+historical-baselines	ER-2048-dense	4		bfs	kreach	bfs	kreach	153558.6551185193	153559	0
+historical-baselines	ER-2048-dense	4		bfs	pll	bfs	pll	121583.38086495473	121584	0
+historical-baselines	ER-2048-dense	4		bfs	scalable	bfs	scalable	429639.53410365054	429640	0
+historical-baselines	ER-2048-dense	4		bfs	vcrea	bfs	vcrea	132283.80493017597	132284	0
+historical-baselines	ER-2048-dense	4		bfs	vcrea-plus	bfs	vcrea-plus	130984.82317880208	130985	0
+historical-baselines	ER-2048-dense	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	ER-2048-dense	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	ER-2048-dense	4		bibfs	kreach	bibfs	kreach	2384719.54010802	2384720	0
+historical-baselines	ER-2048-dense	4		bibfs	pll	bibfs	pll	2363907.365788423	2363908	0
+historical-baselines	ER-2048-dense	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	ER-2048-dense	4		bibfs	vcrea	bibfs	vcrea	3070275.178139252	3070276	0
+historical-baselines	ER-2048-dense	4		bibfs	vcrea-plus	bibfs	vcrea-plus	2683314.5345535716	2683315	0
+historical-baselines	ER-2048-dense	4		esti	gen-k-reach	esti	gen-k-reach	16126688.289315535	16126689	0
+historical-baselines	ER-2048-dense	4		esti	kreach	esti	kreach	1228160.0308519166	1228161	0
+historical-baselines	ER-2048-dense	4		esti	pll	esti	pll	1074317.3346262504	1074318	0
+historical-baselines	ER-2048-dense	4		esti	scalable	esti	scalable	12684964.89427652	12684965	0
+historical-baselines	ER-2048-dense	4		esti	vcrea	esti	vcrea	1259128.2364544496	1259129	0
+historical-baselines	ER-2048-dense	4		esti	vcrea-plus	esti	vcrea-plus	1185068.299331048	1185069	0
+historical-baselines	ER-2048-dense	4		gen-k-reach	kreach	kreach	kreach			0
+historical-baselines	ER-2048-dense	4		gen-k-reach	pll	pll	pll			0
+historical-baselines	ER-2048-dense	4		gen-k-reach	scalable	gen-k-reach	scalable	9931637.331316002	9931638	0
+historical-baselines	ER-2048-dense	4		gen-k-reach	vcrea	vcrea	vcrea			0
+historical-baselines	ER-2048-dense	4		gen-k-reach	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	ER-2048-dense	4		kreach	pll	pll	kreach	2461999.279146882	2462000	0
+historical-baselines	ER-2048-dense	4		kreach	scalable	kreach	kreach			0
+historical-baselines	ER-2048-dense	4		kreach	vcrea	vcrea	kreach	1087735.4507991427	1087736	0
+historical-baselines	ER-2048-dense	4		kreach	vcrea-plus	vcrea-plus	kreach	1509315.6348872213	1509316	0
+historical-baselines	ER-2048-dense	4		pll	scalable	pll	pll			0
+historical-baselines	ER-2048-dense	4		pll	vcrea	pll	pll			0
+historical-baselines	ER-2048-dense	4		pll	vcrea-plus	pll	pll			0
+historical-baselines	ER-2048-dense	4		scalable	vcrea	vcrea	vcrea			0
+historical-baselines	ER-2048-dense	4		scalable	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	ER-2048-dense	4		vcrea	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	email-EuAll	4		bfs	bibfs	bibfs	bibfs			0
+historical-baselines	email-EuAll	4		bfs	esti	bfs	esti	554.2759296730245	555	0
+historical-baselines	email-EuAll	4		bfs	gen-k-reach	bfs	gen-k-reach	21010.29025523604	21011	0
+historical-baselines	email-EuAll	4		bfs	kreach	bfs	kreach	48930.99824763041	48931	0
+historical-baselines	email-EuAll	4		bfs	pll	bfs	pll	23738.939463635	23739	0
+historical-baselines	email-EuAll	4		bfs	scalable	bfs	scalable	36200.40293660274	36201	0
+historical-baselines	email-EuAll	4		bfs	vcrea	bfs	vcrea	3294.844458546136	3295	0
+historical-baselines	email-EuAll	4		bfs	vcrea-plus	bfs	vcrea-plus	13238.168981377094	13239	0
+historical-baselines	email-EuAll	4		bibfs	esti	bibfs	bibfs			0
+historical-baselines	email-EuAll	4		bibfs	gen-k-reach	bibfs	bibfs			0
+historical-baselines	email-EuAll	4		bibfs	kreach	bibfs	kreach	23618613.499178056	23618614	0
+historical-baselines	email-EuAll	4		bibfs	pll	bibfs	pll	17973745.736303657	17973746	0
+historical-baselines	email-EuAll	4		bibfs	scalable	bibfs	bibfs			0
+historical-baselines	email-EuAll	4		bibfs	vcrea	bibfs	vcrea	2615872.5637516677	2615873	0
+historical-baselines	email-EuAll	4		bibfs	vcrea-plus	bibfs	vcrea-plus	7990054.938742405	7990055	0
+historical-baselines	email-EuAll	4		esti	gen-k-reach	esti	esti			0
+historical-baselines	email-EuAll	4		esti	kreach	esti	kreach	1694968.8525326776	1694969	0
+historical-baselines	email-EuAll	4		esti	pll	esti	pll	833945.3430415933	833946	0
+historical-baselines	email-EuAll	4		esti	scalable	esti	esti			0
+historical-baselines	email-EuAll	4		esti	vcrea	esti	vcrea	99277.5889971667	99278	0
+historical-baselines	email-EuAll	4		esti	vcrea-plus	esti	vcrea-plus	451187.4343590364	451188	0
+historical-baselines	email-EuAll	4		gen-k-reach	kreach	gen-k-reach	kreach	471842.69010521786	471843	0
+historical-baselines	email-EuAll	4		gen-k-reach	pll	gen-k-reach	pll	65577.45794263216	65578	0
+historical-baselines	email-EuAll	4		gen-k-reach	scalable	gen-k-reach	scalable	690623.1870503344	690624	0
+historical-baselines	email-EuAll	4		gen-k-reach	vcrea	vcrea	vcrea			0
+historical-baselines	email-EuAll	4		gen-k-reach	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	email-EuAll	4		kreach	pll	pll	kreach	33526037.343211025	33526038	0
+historical-baselines	email-EuAll	4		kreach	scalable	scalable	kreach	353216.9411561034	353217	0
+historical-baselines	email-EuAll	4		kreach	vcrea	vcrea	kreach	56123956.80462299	56123957	0
+historical-baselines	email-EuAll	4		kreach	vcrea-plus	vcrea-plus	kreach	85901849.09981863	85901850	0
+historical-baselines	email-EuAll	4		pll	scalable	pll	pll			0
+historical-baselines	email-EuAll	4		pll	vcrea	vcrea	pll	333647765.2583623	333647766	0
+historical-baselines	email-EuAll	4		pll	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	email-EuAll	4		scalable	vcrea	vcrea	vcrea			0
+historical-baselines	email-EuAll	4		scalable	vcrea-plus	vcrea-plus	vcrea-plus			0
+historical-baselines	email-EuAll	4		vcrea	vcrea-plus	vcrea	vcrea-plus	25000759.1377118	25000760	0
+main	web-BerkStan	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	85512.32342919041	85513	0
+main	web-BerkStan	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2991086.366396116	2991087	0
+main	web-BerkStan	4	1	bibfs	uniform-global	bibfs	uniform-global	153554.58884979525	153555	0
+main	web-BerkStan	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	80479.48356966837	80480	0
+main	web-BerkStan	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	4	2	bibfs	uniform-global	bibfs	uniform-global	151563.17312673508	151564	0
+main	web-BerkStan	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	80868.5746651387	80869	0
+main	web-BerkStan	4	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	4	3	bibfs	uniform-global	bibfs	uniform-global	147953.64217487985	147954	0
+main	web-BerkStan	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	83884.00604114693	83885	0
+main	web-BerkStan	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	3452940.9005968627	3452941	0
+main	web-BerkStan	4	4	bibfs	uniform-global	bibfs	uniform-global	150765.8656316885	150766	0
+main	web-BerkStan	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	82343.340329369	82344	0
+main	web-BerkStan	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2197823.910943292	2197824	0
+main	web-BerkStan	4	5	bibfs	uniform-global	bibfs	uniform-global	146376.714226273	146377	0
+main	wiki-Talk	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	3197371.612460511	3197372	0
+main	wiki-Talk	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	48967482.31816903	48967483	0
+main	wiki-Talk	4	1	bibfs	uniform-global	bibfs	uniform-global	4083545.5599892368	4083546	0
+main	wiki-Talk	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	3144290.7232042276	3144291	0
+main	wiki-Talk	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	4	2	bibfs	uniform-global	bibfs	uniform-global	4482240.8577337675	4482241	0
+main	wiki-Talk	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	3188331.879888449	3188332	0
+main	wiki-Talk	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	96375650.99660447	96375651	0
+main	wiki-Talk	4	3	bibfs	uniform-global	bibfs	uniform-global	4113176.3744270685	4113177	0
+main	wiki-Talk	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	3243944.2516119815	3243945	0
+main	wiki-Talk	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	55404970.95150262	55404971	0
+main	wiki-Talk	4	4	bibfs	uniform-global	bibfs	uniform-global	4115386.2075784067	4115387	0
+main	wiki-Talk	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	2919240.1338151875	2919241	0
+main	wiki-Talk	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	13532954.448139211	13532955	0
+main	wiki-Talk	4	5	bibfs	uniform-global	bibfs	uniform-global	3551501.9309137873	3551502	0
+main	p2p-Gnutella31	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	279379.1758158155	279380	0
+main	p2p-Gnutella31	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	8343354.545570599	8343355	0
+main	p2p-Gnutella31	4	1	bibfs	uniform-global	bibfs	uniform-global	692366.9439730452	692367	0
+main	p2p-Gnutella31	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	307499.8037291663	307500	0
+main	p2p-Gnutella31	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	p2p-Gnutella31	4	2	bibfs	uniform-global	bibfs	uniform-global	739080.5844503458	739081	0
+main	p2p-Gnutella31	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	266709.5587477118	266710	0
+main	p2p-Gnutella31	4	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	p2p-Gnutella31	4	3	bibfs	uniform-global	bibfs	uniform-global	595391.624485936	595392	0
+main	p2p-Gnutella31	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	359064.12032697606	359065	0
+main	p2p-Gnutella31	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	32970896.957973648	32970897	0
+main	p2p-Gnutella31	4	4	bibfs	uniform-global	bibfs	uniform-global	754522.7626624608	754523	0
+main	p2p-Gnutella31	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	310444.27560460224	310445	0
+main	p2p-Gnutella31	4	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	p2p-Gnutella31	4	5	bibfs	uniform-global	bibfs	uniform-global	695077.7285415279	695078	0
+main	wiki-Vote	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	76080.20766916653	76081	0
+main	wiki-Vote	4	1	adaptive-demand	kreach	adaptive-demand	kreach	2397138.8104045326	2397139	0
+main	wiki-Vote	4	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	359576.09083493723	359577	0
+main	wiki-Vote	4	1	adaptive-demand	vcrea-plus	adaptive-demand	vcrea-plus	786896.9503649881	786897	0
+main	wiki-Vote	4	1	bibfs	kreach	bibfs	kreach	1995290.7871603384	1995291	0
+main	wiki-Vote	4	1	bibfs	uniform-global	bibfs	uniform-global	141964.55353153104	141965	0
+main	wiki-Vote	4	1	bibfs	vcrea-plus	bibfs	vcrea-plus	601185.7020640629	601186	0
+main	wiki-Vote	4	1	kreach	uniform-global	uniform-global	kreach	2535047.9329054393	2535048	0
+main	wiki-Vote	4	1	kreach	vcrea-plus	vcrea-plus	kreach	4733909.121208924	4733910	0
+main	wiki-Vote	4	1	uniform-global	vcrea-plus	uniform-global	vcrea-plus	838139.5960795482	838140	0
+main	wiki-Vote	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	81691.22958443669	81692	0
+main	wiki-Vote	4	2	adaptive-demand	kreach	adaptive-demand	kreach	2395275.6161309187	2395276	0
+main	wiki-Vote	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	1398882.832071545	1398883	0
+main	wiki-Vote	4	2	adaptive-demand	vcrea-plus	adaptive-demand	vcrea-plus	794590.5535680595	794591	0
+main	wiki-Vote	4	2	bibfs	kreach	bibfs	kreach	2018655.6800333604	2018656	0
+main	wiki-Vote	4	2	bibfs	uniform-global	bibfs	uniform-global	182682.54148955605	182683	0
+main	wiki-Vote	4	2	bibfs	vcrea-plus	bibfs	vcrea-plus	617415.4836554568	617416	0
+main	wiki-Vote	4	2	kreach	uniform-global	uniform-global	kreach	2411627.2220687396	2411628	0
+main	wiki-Vote	4	2	kreach	vcrea-plus	vcrea-plus	kreach	4679021.232783604	4679022	0
+main	wiki-Vote	4	2	uniform-global	vcrea-plus	uniform-global	vcrea-plus	777526.5509994609	777527	0
+main	wiki-Vote	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	76955.71654834184	76956	0
+main	wiki-Vote	4	3	adaptive-demand	kreach	adaptive-demand	kreach	2418650.5939175277	2418651	0
+main	wiki-Vote	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	388194.69196558674	388195	0
+main	wiki-Vote	4	3	adaptive-demand	vcrea-plus	adaptive-demand	vcrea-plus	810573.6126725932	810574	0
+main	wiki-Vote	4	3	bibfs	kreach	bibfs	kreach	2010510.070572236	2010511	0
+main	wiki-Vote	4	3	bibfs	uniform-global	bibfs	uniform-global	143696.11166548182	143697	0
+main	wiki-Vote	4	3	bibfs	vcrea-plus	bibfs	vcrea-plus	615428.462092313	615429	0
+main	wiki-Vote	4	3	kreach	uniform-global	uniform-global	kreach	2542796.615619887	2542797	0
+main	wiki-Vote	4	3	kreach	vcrea-plus	vcrea-plus	kreach	4661801.767842406	4661802	0
+main	wiki-Vote	4	3	uniform-global	vcrea-plus	uniform-global	vcrea-plus	856944.7565388511	856945	0
+main	wiki-Vote	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	71601.53285603334	71602	0
+main	wiki-Vote	4	4	adaptive-demand	kreach	adaptive-demand	kreach	2411781.897917256	2411782	0
+main	wiki-Vote	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	3376506.0003516204	3376507	0
+main	wiki-Vote	4	4	adaptive-demand	vcrea-plus	adaptive-demand	vcrea-plus	807879.8705604883	807880	0
+main	wiki-Vote	4	4	bibfs	kreach	bibfs	kreach	1988379.1289810347	1988380	0
+main	wiki-Vote	4	4	bibfs	uniform-global	bibfs	uniform-global	171731.05579743892	171732	0
+main	wiki-Vote	4	4	bibfs	vcrea-plus	bibfs	vcrea-plus	605873.1426489973	605874	0
+main	wiki-Vote	4	4	kreach	uniform-global	uniform-global	kreach	2405077.536714386	2405078	0
+main	wiki-Vote	4	4	kreach	vcrea-plus	vcrea-plus	kreach	4665476.269271401	4665477	0
+main	wiki-Vote	4	4	uniform-global	vcrea-plus	uniform-global	vcrea-plus	777173.3785371529	777174	0
+main	wiki-Vote	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	75035.866322521	75036	0
+main	wiki-Vote	4	5	adaptive-demand	kreach	adaptive-demand	kreach	2395151.9622853133	2395152	0
+main	wiki-Vote	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	397671.3370763904	397672	0
+main	wiki-Vote	4	5	adaptive-demand	vcrea-plus	adaptive-demand	vcrea-plus	798229.8811799783	798230	0
+main	wiki-Vote	4	5	bibfs	kreach	bibfs	kreach	1990879.322049778	1990880	0
+main	wiki-Vote	4	5	bibfs	uniform-global	bibfs	uniform-global	144124.71443669137	144125	0
+main	wiki-Vote	4	5	bibfs	vcrea-plus	bibfs	vcrea-plus	606732.6546603348	606733	0
+main	wiki-Vote	4	5	kreach	uniform-global	uniform-global	kreach	2517013.1657358967	2517014	0
+main	wiki-Vote	4	5	kreach	vcrea-plus	vcrea-plus	kreach	4654502.392590695	4654503	0
+main	wiki-Vote	4	5	uniform-global	vcrea-plus	uniform-global	vcrea-plus	841818.7624052102	841819	0
+main	web-BerkStan	1	1	adaptive-demand	bibfs	bibfs	adaptive-demand	112460.42308883816	112461	0
+main	web-BerkStan	1	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	1	1	bibfs	uniform-global	bibfs	uniform-global	206156.39887401444	206157	0
+main	web-BerkStan	1	2	adaptive-demand	bibfs	bibfs	adaptive-demand	102217.30025119711	102218	0
+main	web-BerkStan	1	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	1	2	bibfs	uniform-global	bibfs	uniform-global	208655.86798074274	208656	0
+main	web-BerkStan	1	3	adaptive-demand	bibfs	bibfs	adaptive-demand	100590.1020874098	100591	0
+main	web-BerkStan	1	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	1	3	bibfs	uniform-global	bibfs	uniform-global	203651.96706625845	203652	0
+main	web-BerkStan	1	4	adaptive-demand	bibfs	bibfs	adaptive-demand	105344.49533024765	105345	0
+main	web-BerkStan	1	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	1	4	bibfs	uniform-global	bibfs	uniform-global	204622.64024638807	204623	0
+main	web-BerkStan	1	5	adaptive-demand	bibfs	bibfs	adaptive-demand	103749.97338649535	103750	0
+main	web-BerkStan	1	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	1	5	bibfs	uniform-global	bibfs	uniform-global	209661.2381781511	209662	0
+main	web-BerkStan	2	1	adaptive-demand	bibfs	bibfs	adaptive-demand	106668.64865109409	106669	0
+main	web-BerkStan	2	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	2	1	bibfs	uniform-global	bibfs	uniform-global	204376.7244884033	204377	0
+main	web-BerkStan	2	2	adaptive-demand	bibfs	bibfs	adaptive-demand	111953.37239584193	111954	0
+main	web-BerkStan	2	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	2	2	bibfs	uniform-global	bibfs	uniform-global	219197.47816041633	219198	0
+main	web-BerkStan	2	3	adaptive-demand	bibfs	bibfs	adaptive-demand	104097.09307151868	104098	0
+main	web-BerkStan	2	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	1575365.4303171562	1575366	0
+main	web-BerkStan	2	3	bibfs	uniform-global	bibfs	uniform-global	192685.41413185842	192686	0
+main	web-BerkStan	2	4	adaptive-demand	bibfs	bibfs	adaptive-demand	99909.94783972972	99910	0
+main	web-BerkStan	2	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	2	4	bibfs	uniform-global	bibfs	uniform-global	204095.6099424371	204096	0
+main	web-BerkStan	2	5	adaptive-demand	bibfs	bibfs	adaptive-demand	102591.0690136685	102592	0
+main	web-BerkStan	2	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	2	5	bibfs	uniform-global	bibfs	uniform-global	206563.88636025053	206564	0
+main	web-BerkStan	8	1	adaptive-demand	bibfs	bibfs	adaptive-demand	89540.04623796421	89541	0
+main	web-BerkStan	8	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2469511.969161118	2469512	0
+main	web-BerkStan	8	1	bibfs	uniform-global	bibfs	uniform-global	152869.7497955181	152870	0
+main	web-BerkStan	8	2	adaptive-demand	bibfs	bibfs	adaptive-demand	86825.78339290537	86826	0
+main	web-BerkStan	8	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	5039493.454850365	5039494	0
+main	web-BerkStan	8	2	bibfs	uniform-global	bibfs	uniform-global	151674.67132266017	151675	0
+main	web-BerkStan	8	3	adaptive-demand	bibfs	bibfs	adaptive-demand	88419.08918484711	88420	0
+main	web-BerkStan	8	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	5942448.039738917	5942449	0
+main	web-BerkStan	8	3	bibfs	uniform-global	bibfs	uniform-global	154264.0739906614	154265	0
+main	web-BerkStan	8	4	adaptive-demand	bibfs	bibfs	adaptive-demand	87769.53794168752	87770	0
+main	web-BerkStan	8	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	web-BerkStan	8	4	bibfs	uniform-global	bibfs	uniform-global	157870.8023689649	157871	0
+main	web-BerkStan	8	5	adaptive-demand	bibfs	bibfs	adaptive-demand	86928.79076622905	86929	0
+main	web-BerkStan	8	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	3503959.340362198	3503960	0
+main	web-BerkStan	8	5	bibfs	uniform-global	bibfs	uniform-global	151835.94926288034	151836	0
+main	wiki-Talk	1	1	adaptive-demand	bibfs	bibfs	adaptive-demand	3025407.0023506517	3025408	0
+main	wiki-Talk	1	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	9031066.65694997	9031067	0
+main	wiki-Talk	1	1	bibfs	uniform-global	bibfs	uniform-global	3521698.8548275037	3521699	0
+main	wiki-Talk	1	2	adaptive-demand	bibfs	bibfs	adaptive-demand	2930210.6563448957	2930211	0
+main	wiki-Talk	1	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	1	2	bibfs	uniform-global	bibfs	uniform-global	3707572.2635276914	3707573	0
+main	wiki-Talk	1	3	adaptive-demand	bibfs	bibfs	adaptive-demand	3141887.607654577	3141888	0
+main	wiki-Talk	1	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	6551439.117841533	6551440	0
+main	wiki-Talk	1	3	bibfs	uniform-global	bibfs	uniform-global	3444845.5654401276	3444846	0
+main	wiki-Talk	1	4	adaptive-demand	bibfs	bibfs	adaptive-demand	3629273.3942830563	3629274	0
+main	wiki-Talk	1	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	11244228.318443052	11244229	0
+main	wiki-Talk	1	4	bibfs	uniform-global	bibfs	uniform-global	4143257.036201219	4143258	0
+main	wiki-Talk	1	5	adaptive-demand	bibfs	bibfs	adaptive-demand	3123767.8307084474	3123768	0
+main	wiki-Talk	1	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	18251002.71712527	18251003	0
+main	wiki-Talk	1	5	bibfs	uniform-global	bibfs	uniform-global	3731861.4631701987	3731862	0
+main	wiki-Talk	2	1	adaptive-demand	bibfs	bibfs	adaptive-demand	3008180.953873983	3008181	0
+main	wiki-Talk	2	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	2	1	bibfs	uniform-global	bibfs	uniform-global	3931556.7267252	3931557	0
+main	wiki-Talk	2	2	adaptive-demand	bibfs	bibfs	adaptive-demand	2887549.56079426	2887550	0
+main	wiki-Talk	2	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	2	2	bibfs	uniform-global	bibfs	uniform-global	3914507.083259567	3914508	0
+main	wiki-Talk	2	3	adaptive-demand	bibfs	bibfs	adaptive-demand	2910421.1590408976	2910422	0
+main	wiki-Talk	2	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	20841499.57991813	20841500	0
+main	wiki-Talk	2	3	bibfs	uniform-global	bibfs	uniform-global	3752130.2536311084	3752131	0
+main	wiki-Talk	2	4	adaptive-demand	bibfs	bibfs	adaptive-demand	3115165.952342201	3115166	0
+main	wiki-Talk	2	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	9685884.786412487	9685885	0
+main	wiki-Talk	2	4	bibfs	uniform-global	bibfs	uniform-global	3779817.543099573	3779818	0
+main	wiki-Talk	2	5	adaptive-demand	bibfs	bibfs	adaptive-demand	3110284.2876278497	3110285	0
+main	wiki-Talk	2	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	8409137.210257817	8409138	0
+main	wiki-Talk	2	5	bibfs	uniform-global	bibfs	uniform-global	3706506.713954247	3706507	0
+main	wiki-Talk	8	1	adaptive-demand	bibfs	bibfs	adaptive-demand	2941251.953970587	2941252	0
+main	wiki-Talk	8	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	8	1	bibfs	uniform-global	bibfs	uniform-global	4097551.394917741	4097552	0
+main	wiki-Talk	8	2	adaptive-demand	bibfs	bibfs	adaptive-demand	3079195.9357401812	3079196	0
+main	wiki-Talk	8	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	8	2	bibfs	uniform-global	bibfs	uniform-global	4243544.14191659	4243545	0
+main	wiki-Talk	8	3	adaptive-demand	bibfs	bibfs	adaptive-demand	3101583.0548533746	3101584	0
+main	wiki-Talk	8	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	wiki-Talk	8	3	bibfs	uniform-global	bibfs	uniform-global	4416523.584471707	4416524	0
+main	wiki-Talk	8	4	adaptive-demand	bibfs	bibfs	adaptive-demand	2840386.6788038723	2840387	0
+main	wiki-Talk	8	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	28181962.866030518	28181963	0
+main	wiki-Talk	8	4	bibfs	uniform-global	bibfs	uniform-global	3643061.0376752988	3643062	0
+main	wiki-Talk	8	5	adaptive-demand	bibfs	bibfs	adaptive-demand	3089929.5614956543	3089930	0
+main	wiki-Talk	8	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	29347131.371374536	29347132	0
+main	wiki-Talk	8	5	bibfs	uniform-global	bibfs	uniform-global	3931336.757182278	3931337	0
+main	email-EuAll	1	1	adaptive-demand	bibfs	bibfs	adaptive-demand	683162.3904175967	683163	0
+main	email-EuAll	1	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	1	1	bibfs	uniform-global	bibfs	uniform-global	922417.6054725592	922418	0
+main	email-EuAll	1	2	adaptive-demand	bibfs	bibfs	adaptive-demand	777964.587262688	777965	0
+main	email-EuAll	1	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	1	2	bibfs	uniform-global	bibfs	uniform-global	1189219.9117095873	1189220	0
+main	email-EuAll	1	3	adaptive-demand	bibfs	bibfs	adaptive-demand	795245.4319340633	795246	0
+main	email-EuAll	1	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	1	3	bibfs	uniform-global	bibfs	uniform-global	1292996.2247091641	1292997	0
+main	email-EuAll	1	4	adaptive-demand	bibfs	bibfs	adaptive-demand	732883.6375710606	732884	0
+main	email-EuAll	1	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	1	4	bibfs	uniform-global	bibfs	uniform-global	1219360.8555449971	1219361	0
+main	email-EuAll	1	5	adaptive-demand	bibfs	bibfs	adaptive-demand	642619.7183676622	642620	0
+main	email-EuAll	1	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	1	5	bibfs	uniform-global	bibfs	uniform-global	845904.3872467614	845905	0
+main	email-EuAll	2	1	adaptive-demand	bibfs	bibfs	adaptive-demand	802964.8492573753	802965	0
+main	email-EuAll	2	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	2	1	bibfs	uniform-global	bibfs	uniform-global	1162937.7115829869	1162938	0
+main	email-EuAll	2	2	adaptive-demand	bibfs	bibfs	adaptive-demand	789106.910016499	789107	0
+main	email-EuAll	2	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	2	2	bibfs	uniform-global	bibfs	uniform-global	1152699.0566521403	1152700	0
+main	email-EuAll	2	3	adaptive-demand	bibfs	bibfs	adaptive-demand	706213.9625360091	706214	0
+main	email-EuAll	2	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	2	3	bibfs	uniform-global	bibfs	uniform-global	1124091.5956085657	1124092	0
+main	email-EuAll	2	4	adaptive-demand	bibfs	bibfs	adaptive-demand	797050.011170655	797051	0
+main	email-EuAll	2	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	2	4	bibfs	uniform-global	bibfs	uniform-global	1410316.191544069	1410317	0
+main	email-EuAll	2	5	adaptive-demand	bibfs	bibfs	adaptive-demand	745144.1994411586	745145	0
+main	email-EuAll	2	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	2	5	bibfs	uniform-global	bibfs	uniform-global	1185722.9286301946	1185723	0
+main	email-EuAll	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	604576.5351177825	604577	0
+main	email-EuAll	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	4	1	bibfs	uniform-global	bibfs	uniform-global	1182378.1904491647	1182379	0
+main	email-EuAll	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	614194.088215294	614195	0
+main	email-EuAll	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	4	2	bibfs	uniform-global	bibfs	uniform-global	1185919.5307025756	1185920	0
+main	email-EuAll	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	640983.8562756535	640984	0
+main	email-EuAll	4	3	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	4	3	bibfs	uniform-global	bibfs	uniform-global	1282332.1526430922	1282333	0
+main	email-EuAll	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	582998.5218578517	582999	0
+main	email-EuAll	4	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	4	4	bibfs	uniform-global	bibfs	uniform-global	1147845.7922537827	1147846	0
+main	email-EuAll	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	619139.4707858195	619140	0
+main	email-EuAll	4	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+main	email-EuAll	4	5	bibfs	uniform-global	bibfs	uniform-global	1183996.5328438554	1183997	0
+main	email-EuAll	8	1	adaptive-demand	bibfs	bibfs	adaptive-demand	676217.2550814652	676218	0
+main	email-EuAll	8	1	adaptive-demand	uniform-global	adaptive-demand	uniform-global	533062.2347826314	533063	0
+main	email-EuAll	8	1	bibfs	uniform-global	bibfs	uniform-global	619725.0243362242	619726	0
+main	email-EuAll	8	2	adaptive-demand	bibfs	bibfs	adaptive-demand	645187.651776738	645188	0
+main	email-EuAll	8	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	5717580.089823839	5717581	0
+main	email-EuAll	8	2	bibfs	uniform-global	bibfs	uniform-global	910119.2676621221	910120	0
+main	email-EuAll	8	3	adaptive-demand	bibfs	bibfs	adaptive-demand	682053.732331475	682054	0
+main	email-EuAll	8	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	566152.0960173917	566153	0
+main	email-EuAll	8	3	bibfs	uniform-global	bibfs	uniform-global	637993.7051156227	637994	0
+main	email-EuAll	8	4	adaptive-demand	bibfs	bibfs	adaptive-demand	649360.5017606847	649361	0
+main	email-EuAll	8	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	596667.5250226706	596668	0
+main	email-EuAll	8	4	bibfs	uniform-global	bibfs	uniform-global	630286.2485297013	630287	0
+main	email-EuAll	8	5	adaptive-demand	bibfs	bibfs	adaptive-demand	661660.1502314411	661661	0
+main	email-EuAll	8	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	577312.4362518265	577313	0
+main	email-EuAll	8	5	bibfs	uniform-global	bibfs	uniform-global	630375.8332267529	630376	0
+repeat	wiki-Talk	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	2879762.0076848334	2879763	0
+repeat	wiki-Talk	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+repeat	wiki-Talk	4	1	bibfs	uniform-global	bibfs	uniform-global	3926889.619303974	3926890	0
+repeat	wiki-Talk	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	3400490.7110586925	3400491	0
+repeat	wiki-Talk	4	2	adaptive-demand	uniform-global	adaptive-demand	uniform-global	34058256.656810045	34058257	0
+repeat	wiki-Talk	4	2	bibfs	uniform-global	bibfs	uniform-global	4275864.896676739	4275865	0
+repeat	wiki-Talk	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	3126173.53910355	3126174	0
+repeat	wiki-Talk	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	30466607.65348648	30466608	0
+repeat	wiki-Talk	4	3	bibfs	uniform-global	bibfs	uniform-global	3941512.5926020467	3941513	0
+repeat	wiki-Talk	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	3101189.9982028427	3101190	0
+repeat	wiki-Talk	4	4	adaptive-demand	uniform-global	adaptive-demand	uniform-global	7448891.763630736	7448892	0
+repeat	wiki-Talk	4	4	bibfs	uniform-global	bibfs	uniform-global	3734655.2387490086	3734656	0
+repeat	wiki-Talk	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	2875990.0218750155	2875991	0
+repeat	wiki-Talk	4	5	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+repeat	wiki-Talk	4	5	bibfs	uniform-global	bibfs	uniform-global	3987429.088027997	3987430	0
+repeat	p2p-Gnutella31	4	1	adaptive-demand	bibfs	bibfs	adaptive-demand	275967.66294010053	275968	0
+repeat	p2p-Gnutella31	4	1	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+repeat	p2p-Gnutella31	4	1	bibfs	uniform-global	bibfs	uniform-global	907574.2269421782	907575	0
+repeat	p2p-Gnutella31	4	2	adaptive-demand	bibfs	bibfs	adaptive-demand	300962.2223299943	300963	0
+repeat	p2p-Gnutella31	4	2	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+repeat	p2p-Gnutella31	4	2	bibfs	uniform-global	bibfs	uniform-global	892209.3387843139	892210	0
+repeat	p2p-Gnutella31	4	3	adaptive-demand	bibfs	bibfs	adaptive-demand	320656.11566520284	320657	0
+repeat	p2p-Gnutella31	4	3	adaptive-demand	uniform-global	adaptive-demand	uniform-global	7869419.776707406	7869420	0
+repeat	p2p-Gnutella31	4	3	bibfs	uniform-global	bibfs	uniform-global	660514.783631646	660515	0
+repeat	p2p-Gnutella31	4	4	adaptive-demand	bibfs	bibfs	adaptive-demand	358203.6728359019	358204	0
+repeat	p2p-Gnutella31	4	4	adaptive-demand	uniform-global	adaptive-demand	adaptive-demand			0
+repeat	p2p-Gnutella31	4	4	bibfs	uniform-global	bibfs	uniform-global	788144.8256120434	788145	0
+repeat	p2p-Gnutella31	4	5	adaptive-demand	bibfs	bibfs	adaptive-demand	478617.4049133389	478618	0
+repeat	p2p-Gnutella31	4	5	adaptive-demand	uniform-global	adaptive-demand	uniform-global	2303557.945029304	2303558	0
+repeat	p2p-Gnutella31	4	5	bibfs	uniform-global	bibfs	uniform-global	837158.560076591	837159	0

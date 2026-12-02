@@ -40,9 +40,31 @@ void export_table(const HotIndex& index,const fs::path& path) {
     }
     if (!out) throw std::runtime_error("table export failed");
 }
+// The empty table is always available. Rank the remaining configurations from
+// training traces before looking at any validation timings.
+void cap_candidates(std::vector<Config>& candidates, const Graph& g, const Profiles& profiles,
+                    const Histogram& hist) {
+    if (candidates.size() <= 3) return;
+    struct Score { size_t pos; Count gain, bytes; };
+    std::vector<Score> ranked;
+    for (size_t pos=1; pos<candidates.size(); ++pos) {
+        const auto& cfg=candidates[pos];
+        Count gain=0;
+        for (size_t i=0; i<cfg.size(); ++i)
+            for (int h=1; h<=cfg[i]; ++h) gain+=hist.scans[i][h];
+        ranked.push_back({pos, gain, HotIndex::estimate(profiles,cfg,g.n)});
+    }
+    std::stable_sort(ranked.begin(),ranked.end(),[](const Score& a,const Score& b) {
+        return a.gain!=b.gain ? a.gain>b.gain : a.bytes<b.bytes;
+    });
+    // Preserve the original validation order for the retained configurations.
+    auto first=std::min(ranked[0].pos,ranked[1].pos);
+    auto second=std::max(ranked[0].pos,ranked[1].pos);
+    candidates={candidates.front(),candidates[first],candidates[second]};
+}
 void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest,
          const std::string& method,Count cap,int fixed_k,const std::string& pool_name,
-         const std::string& policy="full",const fs::path& frozen={},bool study=false) {
+         const std::string& policy="full",const fs::path& frozen={},bool study=false,bool limit_candidates=false) {
     auto train=load_queries(work/"train.tsv",g.n,fixed_k);
     auto val=frozen.empty()?load_queries(work/"validation.tsv",g.n,fixed_k):std::vector<Query>{};
     auto start=Clock::now();
@@ -76,6 +98,7 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
     double probe=seconds(tick);
     tick=Clock::now();
     auto candidates=candidates_for(g,p,hist,limits,method=="uniform",policy=="full"?max_radius:k-1,cap);
+    if (limit_candidates) cap_candidates(candidates,g,p,hist);
     double choose=seconds(tick);
     if (!frozen.empty() && std::find(candidates.begin(),candidates.end(),chosen)==candidates.end())
         throw std::logic_error("fixed configuration is not a candidate");
@@ -134,14 +157,45 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
         detail<<'\n';
     }
 }
+struct QueryGroup {
+    Count n=0, scans=0, positives=0, lookups=0, certified=0, pruned=0, unresolved=0;
+};
+
+// Replay the actual index decisions outside the timed batch. A zero decision
+// from a disabled direction did not inspect a distance table.
+struct LookupPolicy : PlainSearch {
+    const HotIndex& index;
+    const std::set<std::pair<Node,int>>& active;
+    QueryGroup& group;
+    LookupPolicy(const HotIndex& idx,const std::set<std::pair<Node,int>>& directions,QueryGroup& stats)
+        :index(idx),active(directions),group(stats) {}
+    int decide(Node u,int dir,int depth,int remaining,Node target) {
+        int result=index.decide(u,dir,depth,remaining,target);
+        if (result || active.count({u,dir})) {
+            ++group.lookups;
+            group.certified+=result>0;
+            group.pruned+=result<0;
+            group.unresolved+=result==0;
+        }
+        return result;
+    }
+};
 template<class Fn>
-void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count bytes,double setup,bool study=false,bool transfer=false) {
+void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count bytes,double setup,bool study=false,bool transfer=false,
+              Search* measured_search=nullptr,const HotIndex* index=nullptr) {
     auto batch=khop_bench::measure(qs.size(),[&](size_t i){return fn(qs[i]).yes;});
+    // Warmed search queues and touched graph pages are resident; no replay or
+    // output buffers have been allocated yet.
+    Count ready_kib=measured_search ? khop_bench::rss_kib() : 0;
+    std::set<std::pair<Node,int>> active;
+    if (index) for (const auto& [in,out]:index->tables) {
+        if (in.h) active.emplace(in.root,0);
+        if (out.h) active.emplace(out.root,1);
+    }
     std::ofstream answers(dest/"answers.tsv");
     answers<<"yes\n";
     Count scans=0,certified=0;
-    struct Group {Count n=0,scans=0;};
-    std::map<std::pair<int,std::string>,Group> groups;
+    std::map<std::pair<int,std::string>,QueryGroup> groups;
     std::ofstream details;
     if(study) {
         details.open(dest/"details.tsv");
@@ -158,14 +212,28 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
             const auto& q=qs[i];
             auto& group=groups[{q.k,q.d<0?"unreachable":q.d>q.k?"beyond":"within"}];
             ++group.n; group.scans+=a.scans;
+            group.positives+=a.yes;
+            if (index && !index->tables.empty()) {
+                LookupPolicy policy(*index,active,group);
+                auto observed=measured_search->guided(q,policy);
+                if (std::tie(observed.yes,observed.route,observed.scans)!=std::tie(a.yes,a.route,a.scans))
+                    throw std::logic_error("lookup replay differs from query");
+            }
         }
     }
     if (study) {
         std::ofstream detail(dest/"groups.tsv");
         detail<<"k\tclass\tqueries\tscans\n";
+        std::ofstream mechanism;
+        if (measured_search) {
+            mechanism.open(dest/"mechanism.tsv");
+            mechanism<<"k\tclass\tqueries\tpositives\tlookups\tcertified_true\tpruned\tunresolved\tscans\n";
+        }
         for (int k:{2,4,6}) for (std::string name:{"within","beyond","unreachable"}) {
             auto group=groups[{k,name}];
             detail<<k<<'\t'<<name<<'\t'<<group.n<<'\t'<<group.scans<<'\n';
+            if (measured_search) mechanism<<k<<'\t'<<name<<'\t'<<group.n<<'\t'<<group.positives<<'\t'
+                <<group.lookups<<'\t'<<group.certified<<'\t'<<group.pruned<<'\t'<<group.unresolved<<'\t'<<group.scans<<'\n';
         }
         if(transfer) {
             std::ofstream by_k(dest/"threshold.tsv");
@@ -181,9 +249,12 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
         }
     }
     std::ofstream out(dest/"query.tsv");
-    out<<"queries\tbatch_ns\tfirst_ns\trepeats\tindex_bytes\tscans\tcertified_true\tsetup_s\n"
-       <<qs.size()<<'\t'<<batch.median_ns<<'\t'<<batch.first_ns<<'\t'<<batch.repeats<<'\t'<<bytes<<'\t'
-       <<scans<<'\t'<<certified<<'\t'<<std::setprecision(12)<<setup<<'\n';
+    out<<"queries\tbatch_ns\tfirst_ns\trepeats\tindex_bytes\tscans\tcertified_true\tsetup_s";
+    if (measured_search) out<<"\tready_rss_kib";
+    out<<'\n'<<qs.size()<<'\t'<<batch.median_ns<<'\t'<<batch.first_ns<<'\t'<<batch.repeats<<'\t'<<bytes<<'\t'
+       <<scans<<'\t'<<certified<<'\t'<<std::setprecision(12)<<setup;
+    if (measured_search) out<<'\t'<<ready_kib;
+    out<<'\n';
 }
 int main(int argc,char** argv) {
     if (argc!=9 && argc!=11) throw std::runtime_error("hotspot phase method nodes edges workloads output config byte-cap [fixed-k pool]");
@@ -195,12 +266,16 @@ int main(int argc,char** argv) {
     Search search(g);
     fs::path work=argv[5],dest=argv[6];
     fs::create_directories(dest);
+    bool measure=phase.rfind("measure-",0)==0;
+    if (measure) phase.replace(0,8,"study-");
     if (phase=="study-fit" || phase=="study-build") {
+        bool limited=measure && (method=="adaptive-demand-3" || method=="uniform-global-3");
+        if (limited) method.resize(method.size()-2);
         bool uniform=method=="uniform-global";
         if(!uniform && method.rfind("adaptive-",0)!=0) throw std::runtime_error("invalid study method");
         auto policy=uniform?std::string("global"):method.substr(9);
         fit(g,search,work,dest,uniform?"uniform":"adaptive",std::stoull(argv[8]),fixed_k,pool,
-            policy,phase=="study-build"?fs::path(argv[7]):fs::path{},true);
+            policy,phase=="study-build"?fs::path(argv[7]):fs::path{},true,limited);
         return 0;
     }
     if (phase=="fit") {
@@ -213,7 +288,7 @@ int main(int argc,char** argv) {
     auto qs=load_queries(study?work:work/"benchmark.tsv",g.n,fixed_k);
     auto start=Clock::now();
     if (method=="bibfs") {
-        evaluate(qs,dest,[&](const Query& q){return search.run(q);},0,0,study,phase=="study-transfer");
+        evaluate(qs,dest,[&](const Query& q){return search.run(q);},0,0,study,phase=="study-transfer",measure?&search:nullptr);
     } else if (method=="tree") {
         CoverTree tree(g);
         double setup=seconds(start);
@@ -230,9 +305,11 @@ int main(int argc,char** argv) {
             evaluate(qs,dest,[&](const Query& q){return idx.query(g,search,q);},idx.bytes(),seconds(start));
         } else {
             HotIndex idx(p,cfg,roots,g.n);
+            if (measure) Profiles{}.swap(p);
             double setup=seconds(start);
             if(study) export_table(idx,dest/"table.bin");
-            evaluate(qs,dest,[&](const Query& q){return idx.query(search,q);},idx.bytes(),setup,study,phase=="study-transfer");
+            evaluate(qs,dest,[&](const Query& q){return idx.query(search,q);},idx.bytes(),setup,study,phase=="study-transfer",
+                     measure?&search:nullptr,measure?&idx:nullptr);
         }
     } else throw std::runtime_error("unknown method");
 }

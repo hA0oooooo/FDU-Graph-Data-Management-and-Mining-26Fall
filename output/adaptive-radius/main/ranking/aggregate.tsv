@@ -1,0 +1,14 @@
+method	verified_graphs	total_graphs	common_graphs	common_graph_names	selected_for_common_comparison	geomean_as_q1000000	geomean_as_q1000000000	geomean_query_speedup	rank_common_as_q1000000	rank_common_as_q1000000000
+adaptive-workload-h@4n	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	1.6971360586445943	1.750191398302995	1.7502465026331209	1	3
+uniform-active-h@4n	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	1.669037943819582	1.7580687452973367	1.758162915165197	2	2
+uniform-h@4n	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	1.0457106151461706	1.1153013387398822	1.1153772476974448	3	5
+bibfs	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	1.0	1.0	1.0	4	7
+kreach	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.7893535551356674	12.332057450568469	13.02928956919036	5	1
+vcrea-plus	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.41762263858831	1.1611562879533823	1.165561429110665	6	4
+pll	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.3787397595782007	1.039387559587268	1.043489473810921	7	6
+vcrea	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.2730188095405387	0.5438991685739971	0.5448792086392603	8	9
+esti	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.26973366130484727	0.27222691198547905	0.272229436785191	9	10
+adaptive-structural-h@4n	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.2248972832868075	0.22556459089412176	0.22556526140512023	10	11
+scalable	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.1705952231336947	0.5514103652584093	0.5602204775771379	11	8
+gen-k-reach	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.0824337969190369	0.18836503452828612	0.18967435329347984	12	12
+bfs	6	6	6	CiteSeer-sub;ER-2048-dense;ER-2048-sparse;email-Eu-core;p2p-Gnutella31;wiki-Vote	True	0.05134792205660062	0.05134792205660062	0.05134792205660062	13	13

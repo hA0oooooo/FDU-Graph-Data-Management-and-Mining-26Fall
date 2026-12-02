@@ -1,0 +1,705 @@
+session	graph	budget_bpv	space_scope	q_first	q_last	method	lowest_cost_observations	observations
+original	wiki-Vote	4	native	1	86087	bibfs	5	5
+original	wiki-Vote	4	native	86088	90799	adaptive-demand	1	5
+original	wiki-Vote	4	native	86088	90799	bibfs	4	5
+original	wiki-Vote	4	native	90800	91737	adaptive-demand	2	5
+original	wiki-Vote	4	native	90800	91737	bibfs	3	5
+original	wiki-Vote	4	native	91738	92777	adaptive-demand	3	5
+original	wiki-Vote	4	native	91738	92777	bibfs	2	5
+original	wiki-Vote	4	native	92778	96885	adaptive-demand	4	5
+original	wiki-Vote	4	native	92778	96885	bibfs	1	5
+original	wiki-Vote	4	native	96886	347367	adaptive-demand	5	5
+original	wiki-Vote	4	native	347368	351981	adaptive-demand	4	5
+original	wiki-Vote	4	native	347368	351981	uniform-global	1	5
+original	wiki-Vote	4	native	351982	396463	adaptive-demand	3	5
+original	wiki-Vote	4	native	351982	396463	uniform-global	2	5
+original	wiki-Vote	4	native	396464	453774	adaptive-demand	2	5
+original	wiki-Vote	4	native	396464	453774	uniform-global	3	5
+original	wiki-Vote	4	native	453775	953575	adaptive-demand	1	5
+original	wiki-Vote	4	native	453775	953575	uniform-global	4	5
+original	wiki-Vote	4	native	953576		uniform-global	5	5
+original	wiki-Vote	4	within_cap	1	86087	bibfs	5	5
+original	wiki-Vote	4	within_cap	86088	90799	adaptive-demand	1	5
+original	wiki-Vote	4	within_cap	86088	90799	bibfs	4	5
+original	wiki-Vote	4	within_cap	90800	91737	adaptive-demand	2	5
+original	wiki-Vote	4	within_cap	90800	91737	bibfs	3	5
+original	wiki-Vote	4	within_cap	91738	92777	adaptive-demand	3	5
+original	wiki-Vote	4	within_cap	91738	92777	bibfs	2	5
+original	wiki-Vote	4	within_cap	92778	96885	adaptive-demand	4	5
+original	wiki-Vote	4	within_cap	92778	96885	bibfs	1	5
+original	wiki-Vote	4	within_cap	96886	347367	adaptive-demand	5	5
+original	wiki-Vote	4	within_cap	347368	351981	adaptive-demand	4	5
+original	wiki-Vote	4	within_cap	347368	351981	uniform-global	1	5
+original	wiki-Vote	4	within_cap	351982	396463	adaptive-demand	3	5
+original	wiki-Vote	4	within_cap	351982	396463	uniform-global	2	5
+original	wiki-Vote	4	within_cap	396464	453774	adaptive-demand	2	5
+original	wiki-Vote	4	within_cap	396464	453774	uniform-global	3	5
+original	wiki-Vote	4	within_cap	453775	953575	adaptive-demand	1	5
+original	wiki-Vote	4	within_cap	453775	953575	uniform-global	4	5
+original	wiki-Vote	4	within_cap	953576		uniform-global	5	5
+original	web-BerkStan	4	native	1	87886	bibfs	5	5
+original	web-BerkStan	4	native	87887	89536	adaptive-demand	1	5
+original	web-BerkStan	4	native	87887	89536	bibfs	4	5
+original	web-BerkStan	4	native	89537	89952	adaptive-demand	2	5
+original	web-BerkStan	4	native	89537	89952	bibfs	3	5
+original	web-BerkStan	4	native	89953	91036	adaptive-demand	3	5
+original	web-BerkStan	4	native	89953	91036	bibfs	2	5
+original	web-BerkStan	4	native	91037	95296	adaptive-demand	4	5
+original	web-BerkStan	4	native	91037	95296	bibfs	1	5
+original	web-BerkStan	4	native	95297	2303465	adaptive-demand	5	5
+original	web-BerkStan	4	native	2303466	2962871	adaptive-demand	4	5
+original	web-BerkStan	4	native	2303466	2962871	uniform-global	1	5
+original	web-BerkStan	4	native	2962872	3077094	adaptive-demand	3	5
+original	web-BerkStan	4	native	2962872	3077094	uniform-global	2	5
+original	web-BerkStan	4	native	3077095	7617260	adaptive-demand	2	5
+original	web-BerkStan	4	native	3077095	7617260	uniform-global	3	5
+original	web-BerkStan	4	native	7617261		adaptive-demand	1	5
+original	web-BerkStan	4	native	7617261		uniform-global	4	5
+original	web-BerkStan	4	within_cap	1	87886	bibfs	5	5
+original	web-BerkStan	4	within_cap	87887	89536	adaptive-demand	1	5
+original	web-BerkStan	4	within_cap	87887	89536	bibfs	4	5
+original	web-BerkStan	4	within_cap	89537	89952	adaptive-demand	2	5
+original	web-BerkStan	4	within_cap	89537	89952	bibfs	3	5
+original	web-BerkStan	4	within_cap	89953	91036	adaptive-demand	3	5
+original	web-BerkStan	4	within_cap	89953	91036	bibfs	2	5
+original	web-BerkStan	4	within_cap	91037	95296	adaptive-demand	4	5
+original	web-BerkStan	4	within_cap	91037	95296	bibfs	1	5
+original	web-BerkStan	4	within_cap	95297	2303465	adaptive-demand	5	5
+original	web-BerkStan	4	within_cap	2303466	2962871	adaptive-demand	4	5
+original	web-BerkStan	4	within_cap	2303466	2962871	uniform-global	1	5
+original	web-BerkStan	4	within_cap	2962872	3077094	adaptive-demand	3	5
+original	web-BerkStan	4	within_cap	2962872	3077094	uniform-global	2	5
+original	web-BerkStan	4	within_cap	3077095	7617260	adaptive-demand	2	5
+original	web-BerkStan	4	within_cap	3077095	7617260	uniform-global	3	5
+original	web-BerkStan	4	within_cap	7617261		adaptive-demand	1	5
+original	web-BerkStan	4	within_cap	7617261		uniform-global	4	5
+original	web-Google	4	native	1	314351	bibfs	5	5
+original	web-Google	4	native	314352	475842	adaptive-demand	1	5
+original	web-Google	4	native	314352	475842	bibfs	4	5
+original	web-Google	4	native	475843	532795	adaptive-demand	2	5
+original	web-Google	4	native	475843	532795	bibfs	3	5
+original	web-Google	4	native	532796	903333	adaptive-demand	3	5
+original	web-Google	4	native	532796	903333	bibfs	2	5
+original	web-Google	4	native	903334	1368307	adaptive-demand	4	5
+original	web-Google	4	native	903334	1368307	bibfs	1	5
+original	web-Google	4	native	1368308	1976884	adaptive-demand	5	5
+original	web-Google	4	native	1976885	2441119	adaptive-demand	4	5
+original	web-Google	4	native	1976885	2441119	uniform-global	1	5
+original	web-Google	4	native	2441120	4809481	adaptive-demand	3	5
+original	web-Google	4	native	2441120	4809481	uniform-global	2	5
+original	web-Google	4	native	4809482	201623836	adaptive-demand	2	5
+original	web-Google	4	native	4809482	201623836	uniform-global	3	5
+original	web-Google	4	native	201623837		adaptive-demand	1	5
+original	web-Google	4	native	201623837		uniform-global	4	5
+original	web-Google	4	within_cap	1	314351	bibfs	5	5
+original	web-Google	4	within_cap	314352	475842	adaptive-demand	1	5
+original	web-Google	4	within_cap	314352	475842	bibfs	4	5
+original	web-Google	4	within_cap	475843	532795	adaptive-demand	2	5
+original	web-Google	4	within_cap	475843	532795	bibfs	3	5
+original	web-Google	4	within_cap	532796	903333	adaptive-demand	3	5
+original	web-Google	4	within_cap	532796	903333	bibfs	2	5
+original	web-Google	4	within_cap	903334	1368307	adaptive-demand	4	5
+original	web-Google	4	within_cap	903334	1368307	bibfs	1	5
+original	web-Google	4	within_cap	1368308	1976884	adaptive-demand	5	5
+original	web-Google	4	within_cap	1976885	2441119	adaptive-demand	4	5
+original	web-Google	4	within_cap	1976885	2441119	uniform-global	1	5
+original	web-Google	4	within_cap	2441120	4809481	adaptive-demand	3	5
+original	web-Google	4	within_cap	2441120	4809481	uniform-global	2	5
+original	web-Google	4	within_cap	4809482	201623836	adaptive-demand	2	5
+original	web-Google	4	within_cap	4809482	201623836	uniform-global	3	5
+original	web-Google	4	within_cap	201623837		adaptive-demand	1	5
+original	web-Google	4	within_cap	201623837		uniform-global	4	5
+original	wiki-Talk	4	native	1	3005590	bibfs	5	5
+original	wiki-Talk	4	native	3005591	3267868	adaptive-demand	1	5
+original	wiki-Talk	4	native	3005591	3267868	bibfs	4	5
+original	wiki-Talk	4	native	3267869	3268461	adaptive-demand	2	5
+original	wiki-Talk	4	native	3267869	3268461	bibfs	3	5
+original	wiki-Talk	4	native	3268462	3287169	adaptive-demand	3	5
+original	wiki-Talk	4	native	3268462	3287169	bibfs	2	5
+original	wiki-Talk	4	native	3287170	3473662	adaptive-demand	4	5
+original	wiki-Talk	4	native	3287170	3473662	bibfs	1	5
+original	wiki-Talk	4	native	3473663	14537538	adaptive-demand	5	5
+original	wiki-Talk	4	native	14537539	33201629	adaptive-demand	4	5
+original	wiki-Talk	4	native	14537539	33201629	uniform-global	1	5
+original	wiki-Talk	4	native	33201630	53762951	adaptive-demand	3	5
+original	wiki-Talk	4	native	33201630	53762951	uniform-global	2	5
+original	wiki-Talk	4	native	53762952	58874415	adaptive-demand	2	5
+original	wiki-Talk	4	native	53762952	58874415	uniform-global	3	5
+original	wiki-Talk	4	native	58874416		adaptive-demand	1	5
+original	wiki-Talk	4	native	58874416		uniform-global	4	5
+original	wiki-Talk	4	within_cap	1	3005590	bibfs	5	5
+original	wiki-Talk	4	within_cap	3005591	3267868	adaptive-demand	1	5
+original	wiki-Talk	4	within_cap	3005591	3267868	bibfs	4	5
+original	wiki-Talk	4	within_cap	3267869	3268461	adaptive-demand	2	5
+original	wiki-Talk	4	within_cap	3267869	3268461	bibfs	3	5
+original	wiki-Talk	4	within_cap	3268462	3287169	adaptive-demand	3	5
+original	wiki-Talk	4	within_cap	3268462	3287169	bibfs	2	5
+original	wiki-Talk	4	within_cap	3287170	3473662	adaptive-demand	4	5
+original	wiki-Talk	4	within_cap	3287170	3473662	bibfs	1	5
+original	wiki-Talk	4	within_cap	3473663	14537538	adaptive-demand	5	5
+original	wiki-Talk	4	within_cap	14537539	33201629	adaptive-demand	4	5
+original	wiki-Talk	4	within_cap	14537539	33201629	uniform-global	1	5
+original	wiki-Talk	4	within_cap	33201630	53762951	adaptive-demand	3	5
+original	wiki-Talk	4	within_cap	33201630	53762951	uniform-global	2	5
+original	wiki-Talk	4	within_cap	53762952	58874415	adaptive-demand	2	5
+original	wiki-Talk	4	within_cap	53762952	58874415	uniform-global	3	5
+original	wiki-Talk	4	within_cap	58874416		adaptive-demand	1	5
+original	wiki-Talk	4	within_cap	58874416		uniform-global	4	5
+original	p2p-Gnutella31	4	native	1	377061	bibfs	5	5
+original	p2p-Gnutella31	4	native	377062	385743	adaptive-demand	1	5
+original	p2p-Gnutella31	4	native	377062	385743	bibfs	4	5
+original	p2p-Gnutella31	4	native	385744	543330	adaptive-demand	2	5
+original	p2p-Gnutella31	4	native	385744	543330	bibfs	3	5
+original	p2p-Gnutella31	4	native	543331	580077	adaptive-demand	3	5
+original	p2p-Gnutella31	4	native	543331	580077	bibfs	2	5
+original	p2p-Gnutella31	4	native	580078	652099	adaptive-demand	4	5
+original	p2p-Gnutella31	4	native	580078	652099	bibfs	1	5
+original	p2p-Gnutella31	4	native	652100	1369812	adaptive-demand	5	5
+original	p2p-Gnutella31	4	native	1369813	8059812	adaptive-demand	4	5
+original	p2p-Gnutella31	4	native	1369813	8059812	uniform-global	1	5
+original	p2p-Gnutella31	4	native	8059813	8141326	adaptive-demand	3	5
+original	p2p-Gnutella31	4	native	8059813	8141326	uniform-global	2	5
+original	p2p-Gnutella31	4	native	8141327		adaptive-demand	2	5
+original	p2p-Gnutella31	4	native	8141327		uniform-global	3	5
+original	p2p-Gnutella31	4	within_cap	1	377061	bibfs	5	5
+original	p2p-Gnutella31	4	within_cap	377062	385743	adaptive-demand	1	5
+original	p2p-Gnutella31	4	within_cap	377062	385743	bibfs	4	5
+original	p2p-Gnutella31	4	within_cap	385744	543330	adaptive-demand	2	5
+original	p2p-Gnutella31	4	within_cap	385744	543330	bibfs	3	5
+original	p2p-Gnutella31	4	within_cap	543331	580077	adaptive-demand	3	5
+original	p2p-Gnutella31	4	within_cap	543331	580077	bibfs	2	5
+original	p2p-Gnutella31	4	within_cap	580078	652099	adaptive-demand	4	5
+original	p2p-Gnutella31	4	within_cap	580078	652099	bibfs	1	5
+original	p2p-Gnutella31	4	within_cap	652100	1369812	adaptive-demand	5	5
+original	p2p-Gnutella31	4	within_cap	1369813	8059812	adaptive-demand	4	5
+original	p2p-Gnutella31	4	within_cap	1369813	8059812	uniform-global	1	5
+original	p2p-Gnutella31	4	within_cap	8059813	8141326	adaptive-demand	3	5
+original	p2p-Gnutella31	4	within_cap	8059813	8141326	uniform-global	2	5
+original	p2p-Gnutella31	4	within_cap	8141327		adaptive-demand	2	5
+original	p2p-Gnutella31	4	within_cap	8141327		uniform-global	3	5
+original	ER-2048-dense	4	native	1		bibfs	5	5
+original	ER-2048-dense	4	within_cap	1		bibfs	5	5
+original	email-EuAll	4	native	1	516757	bibfs	5	5
+original	email-EuAll	4	native	516758	625878	adaptive-demand	1	5
+original	email-EuAll	4	native	516758	625878	bibfs	4	5
+original	email-EuAll	4	native	625879	659309	adaptive-demand	2	5
+original	email-EuAll	4	native	625879	659309	bibfs	3	5
+original	email-EuAll	4	native	659310	669079	adaptive-demand	3	5
+original	email-EuAll	4	native	659310	669079	bibfs	2	5
+original	email-EuAll	4	native	669080	708522	adaptive-demand	4	5
+original	email-EuAll	4	native	669080	708522	bibfs	1	5
+original	email-EuAll	4	native	708523	773959	adaptive-demand	5	5
+original	email-EuAll	4	native	773960		adaptive-demand	4	5
+original	email-EuAll	4	native	773960		uniform-global	1	5
+original	email-EuAll	4	within_cap	1	516757	bibfs	5	5
+original	email-EuAll	4	within_cap	516758	625878	adaptive-demand	1	5
+original	email-EuAll	4	within_cap	516758	625878	bibfs	4	5
+original	email-EuAll	4	within_cap	625879	659309	adaptive-demand	2	5
+original	email-EuAll	4	within_cap	625879	659309	bibfs	3	5
+original	email-EuAll	4	within_cap	659310	669079	adaptive-demand	3	5
+original	email-EuAll	4	within_cap	659310	669079	bibfs	2	5
+original	email-EuAll	4	within_cap	669080	708522	adaptive-demand	4	5
+original	email-EuAll	4	within_cap	669080	708522	bibfs	1	5
+original	email-EuAll	4	within_cap	708523	773959	adaptive-demand	5	5
+original	email-EuAll	4	within_cap	773960		adaptive-demand	4	5
+original	email-EuAll	4	within_cap	773960		uniform-global	1	5
+historical-baselines	wiki-Vote	4	native	1	690116	bibfs	1	1
+historical-baselines	wiki-Vote	4	native	690117	4764035	vcrea-plus	1	1
+historical-baselines	wiki-Vote	4	native	4764036		kreach	1	1
+historical-baselines	wiki-Vote	4	within_cap	1		bibfs	1	1
+historical-baselines	web-BerkStan	4	native	1	45032421	bibfs	1	1
+historical-baselines	web-BerkStan	4	native	45032422	63793337	vcrea-plus	1	1
+historical-baselines	web-BerkStan	4	native	63793338	757770093	pll	1	1
+historical-baselines	web-BerkStan	4	native	757770094		kreach	1	1
+historical-baselines	web-BerkStan	4	within_cap	1		bibfs	1	1
+historical-baselines	web-Google	4	native	1	173206129	bibfs	1	1
+historical-baselines	web-Google	4	native	173206130	179477359	vcrea-plus	1	1
+historical-baselines	web-Google	4	native	179477360		kreach	1	1
+historical-baselines	web-Google	4	within_cap	1		bibfs	1	1
+historical-baselines	wiki-Talk	4	native	1	73136249	bibfs	1	1
+historical-baselines	wiki-Talk	4	native	73136250	831404947	vcrea	1	1
+historical-baselines	wiki-Talk	4	native	831404948	25932050579	vcrea-plus	1	1
+historical-baselines	wiki-Talk	4	native	25932050580		kreach	1	1
+historical-baselines	wiki-Talk	4	within_cap	1		bibfs	1	1
+historical-baselines	p2p-Gnutella31	4	native	1	9102761	bibfs	1	1
+historical-baselines	p2p-Gnutella31	4	native	9102762		kreach	1	1
+historical-baselines	p2p-Gnutella31	4	within_cap	1		bibfs	1	1
+historical-baselines	ER-2048-dense	4	native	1	2363907	bibfs	1	1
+historical-baselines	ER-2048-dense	4	native	2363908	2461999	pll	1	1
+historical-baselines	ER-2048-dense	4	native	2462000		kreach	1	1
+historical-baselines	ER-2048-dense	4	within_cap	1		bibfs	1	1
+historical-baselines	email-EuAll	4	native	1	2615872	bibfs	1	1
+historical-baselines	email-EuAll	4	native	2615873	25000759	vcrea	1	1
+historical-baselines	email-EuAll	4	native	25000760	85901849	vcrea-plus	1	1
+historical-baselines	email-EuAll	4	native	85901850		kreach	1	1
+historical-baselines	email-EuAll	4	within_cap	1		bibfs	1	1
+main	web-BerkStan	4	native	1	80479	bibfs	5	5
+main	web-BerkStan	4	native	80480	80868	adaptive-demand	1	5
+main	web-BerkStan	4	native	80480	80868	bibfs	4	5
+main	web-BerkStan	4	native	80869	82343	adaptive-demand	2	5
+main	web-BerkStan	4	native	80869	82343	bibfs	3	5
+main	web-BerkStan	4	native	82344	83884	adaptive-demand	3	5
+main	web-BerkStan	4	native	82344	83884	bibfs	2	5
+main	web-BerkStan	4	native	83885	85512	adaptive-demand	4	5
+main	web-BerkStan	4	native	83885	85512	bibfs	1	5
+main	web-BerkStan	4	native	85513	2197823	adaptive-demand	5	5
+main	web-BerkStan	4	native	2197824	2991086	adaptive-demand	4	5
+main	web-BerkStan	4	native	2197824	2991086	uniform-global	1	5
+main	web-BerkStan	4	native	2991087	3452940	adaptive-demand	3	5
+main	web-BerkStan	4	native	2991087	3452940	uniform-global	2	5
+main	web-BerkStan	4	native	3452941		adaptive-demand	2	5
+main	web-BerkStan	4	native	3452941		uniform-global	3	5
+main	web-BerkStan	4	within_cap	1	80479	bibfs	5	5
+main	web-BerkStan	4	within_cap	80480	80868	adaptive-demand	1	5
+main	web-BerkStan	4	within_cap	80480	80868	bibfs	4	5
+main	web-BerkStan	4	within_cap	80869	82343	adaptive-demand	2	5
+main	web-BerkStan	4	within_cap	80869	82343	bibfs	3	5
+main	web-BerkStan	4	within_cap	82344	83884	adaptive-demand	3	5
+main	web-BerkStan	4	within_cap	82344	83884	bibfs	2	5
+main	web-BerkStan	4	within_cap	83885	85512	adaptive-demand	4	5
+main	web-BerkStan	4	within_cap	83885	85512	bibfs	1	5
+main	web-BerkStan	4	within_cap	85513	2197823	adaptive-demand	5	5
+main	web-BerkStan	4	within_cap	2197824	2991086	adaptive-demand	4	5
+main	web-BerkStan	4	within_cap	2197824	2991086	uniform-global	1	5
+main	web-BerkStan	4	within_cap	2991087	3452940	adaptive-demand	3	5
+main	web-BerkStan	4	within_cap	2991087	3452940	uniform-global	2	5
+main	web-BerkStan	4	within_cap	3452941		adaptive-demand	2	5
+main	web-BerkStan	4	within_cap	3452941		uniform-global	3	5
+main	wiki-Talk	4	native	1	2919240	bibfs	5	5
+main	wiki-Talk	4	native	2919241	3144290	adaptive-demand	1	5
+main	wiki-Talk	4	native	2919241	3144290	bibfs	4	5
+main	wiki-Talk	4	native	3144291	3188331	adaptive-demand	2	5
+main	wiki-Talk	4	native	3144291	3188331	bibfs	3	5
+main	wiki-Talk	4	native	3188332	3197371	adaptive-demand	3	5
+main	wiki-Talk	4	native	3188332	3197371	bibfs	2	5
+main	wiki-Talk	4	native	3197372	3243944	adaptive-demand	4	5
+main	wiki-Talk	4	native	3197372	3243944	bibfs	1	5
+main	wiki-Talk	4	native	3243945	13532954	adaptive-demand	5	5
+main	wiki-Talk	4	native	13532955	48967482	adaptive-demand	4	5
+main	wiki-Talk	4	native	13532955	48967482	uniform-global	1	5
+main	wiki-Talk	4	native	48967483	55404970	adaptive-demand	3	5
+main	wiki-Talk	4	native	48967483	55404970	uniform-global	2	5
+main	wiki-Talk	4	native	55404971	96375650	adaptive-demand	2	5
+main	wiki-Talk	4	native	55404971	96375650	uniform-global	3	5
+main	wiki-Talk	4	native	96375651		adaptive-demand	1	5
+main	wiki-Talk	4	native	96375651		uniform-global	4	5
+main	wiki-Talk	4	within_cap	1	2919240	bibfs	5	5
+main	wiki-Talk	4	within_cap	2919241	3144290	adaptive-demand	1	5
+main	wiki-Talk	4	within_cap	2919241	3144290	bibfs	4	5
+main	wiki-Talk	4	within_cap	3144291	3188331	adaptive-demand	2	5
+main	wiki-Talk	4	within_cap	3144291	3188331	bibfs	3	5
+main	wiki-Talk	4	within_cap	3188332	3197371	adaptive-demand	3	5
+main	wiki-Talk	4	within_cap	3188332	3197371	bibfs	2	5
+main	wiki-Talk	4	within_cap	3197372	3243944	adaptive-demand	4	5
+main	wiki-Talk	4	within_cap	3197372	3243944	bibfs	1	5
+main	wiki-Talk	4	within_cap	3243945	13532954	adaptive-demand	5	5
+main	wiki-Talk	4	within_cap	13532955	48967482	adaptive-demand	4	5
+main	wiki-Talk	4	within_cap	13532955	48967482	uniform-global	1	5
+main	wiki-Talk	4	within_cap	48967483	55404970	adaptive-demand	3	5
+main	wiki-Talk	4	within_cap	48967483	55404970	uniform-global	2	5
+main	wiki-Talk	4	within_cap	55404971	96375650	adaptive-demand	2	5
+main	wiki-Talk	4	within_cap	55404971	96375650	uniform-global	3	5
+main	wiki-Talk	4	within_cap	96375651		adaptive-demand	1	5
+main	wiki-Talk	4	within_cap	96375651		uniform-global	4	5
+main	p2p-Gnutella31	4	native	1	266709	bibfs	5	5
+main	p2p-Gnutella31	4	native	266710	279379	adaptive-demand	1	5
+main	p2p-Gnutella31	4	native	266710	279379	bibfs	4	5
+main	p2p-Gnutella31	4	native	279380	307499	adaptive-demand	2	5
+main	p2p-Gnutella31	4	native	279380	307499	bibfs	3	5
+main	p2p-Gnutella31	4	native	307500	310444	adaptive-demand	3	5
+main	p2p-Gnutella31	4	native	307500	310444	bibfs	2	5
+main	p2p-Gnutella31	4	native	310445	359064	adaptive-demand	4	5
+main	p2p-Gnutella31	4	native	310445	359064	bibfs	1	5
+main	p2p-Gnutella31	4	native	359065	8343354	adaptive-demand	5	5
+main	p2p-Gnutella31	4	native	8343355	32970896	adaptive-demand	4	5
+main	p2p-Gnutella31	4	native	8343355	32970896	uniform-global	1	5
+main	p2p-Gnutella31	4	native	32970897		adaptive-demand	3	5
+main	p2p-Gnutella31	4	native	32970897		uniform-global	2	5
+main	p2p-Gnutella31	4	within_cap	1	266709	bibfs	5	5
+main	p2p-Gnutella31	4	within_cap	266710	279379	adaptive-demand	1	5
+main	p2p-Gnutella31	4	within_cap	266710	279379	bibfs	4	5
+main	p2p-Gnutella31	4	within_cap	279380	307499	adaptive-demand	2	5
+main	p2p-Gnutella31	4	within_cap	279380	307499	bibfs	3	5
+main	p2p-Gnutella31	4	within_cap	307500	310444	adaptive-demand	3	5
+main	p2p-Gnutella31	4	within_cap	307500	310444	bibfs	2	5
+main	p2p-Gnutella31	4	within_cap	310445	359064	adaptive-demand	4	5
+main	p2p-Gnutella31	4	within_cap	310445	359064	bibfs	1	5
+main	p2p-Gnutella31	4	within_cap	359065	8343354	adaptive-demand	5	5
+main	p2p-Gnutella31	4	within_cap	8343355	32970896	adaptive-demand	4	5
+main	p2p-Gnutella31	4	within_cap	8343355	32970896	uniform-global	1	5
+main	p2p-Gnutella31	4	within_cap	32970897		adaptive-demand	3	5
+main	p2p-Gnutella31	4	within_cap	32970897		uniform-global	2	5
+main	wiki-Vote	4	native	1	71601	bibfs	5	5
+main	wiki-Vote	4	native	71602	75035	adaptive-demand	1	5
+main	wiki-Vote	4	native	71602	75035	bibfs	4	5
+main	wiki-Vote	4	native	75036	76080	adaptive-demand	2	5
+main	wiki-Vote	4	native	75036	76080	bibfs	3	5
+main	wiki-Vote	4	native	76081	76955	adaptive-demand	3	5
+main	wiki-Vote	4	native	76081	76955	bibfs	2	5
+main	wiki-Vote	4	native	76956	81691	adaptive-demand	4	5
+main	wiki-Vote	4	native	76956	81691	bibfs	1	5
+main	wiki-Vote	4	native	81692	359576	adaptive-demand	5	5
+main	wiki-Vote	4	native	359577	388194	adaptive-demand	4	5
+main	wiki-Vote	4	native	359577	388194	uniform-global	1	5
+main	wiki-Vote	4	native	388195	397671	adaptive-demand	3	5
+main	wiki-Vote	4	native	388195	397671	uniform-global	2	5
+main	wiki-Vote	4	native	397672	794590	adaptive-demand	2	5
+main	wiki-Vote	4	native	397672	794590	uniform-global	3	5
+main	wiki-Vote	4	native	794591	807879	adaptive-demand	1	5
+main	wiki-Vote	4	native	794591	807879	uniform-global	3	5
+main	wiki-Vote	4	native	794591	807879	vcrea-plus	1	5
+main	wiki-Vote	4	native	807880	838139	uniform-global	3	5
+main	wiki-Vote	4	native	807880	838139	vcrea-plus	2	5
+main	wiki-Vote	4	native	838140	841818	uniform-global	2	5
+main	wiki-Vote	4	native	838140	841818	vcrea-plus	3	5
+main	wiki-Vote	4	native	841819	856944	uniform-global	1	5
+main	wiki-Vote	4	native	841819	856944	vcrea-plus	4	5
+main	wiki-Vote	4	native	856945	4654502	vcrea-plus	5	5
+main	wiki-Vote	4	native	4654503	4661801	kreach	1	5
+main	wiki-Vote	4	native	4654503	4661801	vcrea-plus	4	5
+main	wiki-Vote	4	native	4661802	4665476	kreach	2	5
+main	wiki-Vote	4	native	4661802	4665476	vcrea-plus	3	5
+main	wiki-Vote	4	native	4665477	4679021	kreach	3	5
+main	wiki-Vote	4	native	4665477	4679021	vcrea-plus	2	5
+main	wiki-Vote	4	native	4679022	4733909	kreach	4	5
+main	wiki-Vote	4	native	4679022	4733909	vcrea-plus	1	5
+main	wiki-Vote	4	native	4733910		kreach	5	5
+main	wiki-Vote	4	within_cap	1	71601	bibfs	5	5
+main	wiki-Vote	4	within_cap	71602	75035	adaptive-demand	1	5
+main	wiki-Vote	4	within_cap	71602	75035	bibfs	4	5
+main	wiki-Vote	4	within_cap	75036	76080	adaptive-demand	2	5
+main	wiki-Vote	4	within_cap	75036	76080	bibfs	3	5
+main	wiki-Vote	4	within_cap	76081	76955	adaptive-demand	3	5
+main	wiki-Vote	4	within_cap	76081	76955	bibfs	2	5
+main	wiki-Vote	4	within_cap	76956	81691	adaptive-demand	4	5
+main	wiki-Vote	4	within_cap	76956	81691	bibfs	1	5
+main	wiki-Vote	4	within_cap	81692	359576	adaptive-demand	5	5
+main	wiki-Vote	4	within_cap	359577	388194	adaptive-demand	4	5
+main	wiki-Vote	4	within_cap	359577	388194	uniform-global	1	5
+main	wiki-Vote	4	within_cap	388195	397671	adaptive-demand	3	5
+main	wiki-Vote	4	within_cap	388195	397671	uniform-global	2	5
+main	wiki-Vote	4	within_cap	397672	1398882	adaptive-demand	2	5
+main	wiki-Vote	4	within_cap	397672	1398882	uniform-global	3	5
+main	wiki-Vote	4	within_cap	1398883	3376506	adaptive-demand	1	5
+main	wiki-Vote	4	within_cap	1398883	3376506	uniform-global	4	5
+main	wiki-Vote	4	within_cap	3376507		uniform-global	5	5
+main	web-BerkStan	1	native	1	100590	bibfs	5	5
+main	web-BerkStan	1	native	100591	102217	adaptive-demand	1	5
+main	web-BerkStan	1	native	100591	102217	bibfs	4	5
+main	web-BerkStan	1	native	102218	103749	adaptive-demand	2	5
+main	web-BerkStan	1	native	102218	103749	bibfs	3	5
+main	web-BerkStan	1	native	103750	105344	adaptive-demand	3	5
+main	web-BerkStan	1	native	103750	105344	bibfs	2	5
+main	web-BerkStan	1	native	105345	112460	adaptive-demand	4	5
+main	web-BerkStan	1	native	105345	112460	bibfs	1	5
+main	web-BerkStan	1	native	112461		adaptive-demand	5	5
+main	web-BerkStan	1	within_cap	1	100590	bibfs	5	5
+main	web-BerkStan	1	within_cap	100591	102217	adaptive-demand	1	5
+main	web-BerkStan	1	within_cap	100591	102217	bibfs	4	5
+main	web-BerkStan	1	within_cap	102218	103749	adaptive-demand	2	5
+main	web-BerkStan	1	within_cap	102218	103749	bibfs	3	5
+main	web-BerkStan	1	within_cap	103750	105344	adaptive-demand	3	5
+main	web-BerkStan	1	within_cap	103750	105344	bibfs	2	5
+main	web-BerkStan	1	within_cap	105345	112460	adaptive-demand	4	5
+main	web-BerkStan	1	within_cap	105345	112460	bibfs	1	5
+main	web-BerkStan	1	within_cap	112461		adaptive-demand	5	5
+main	web-BerkStan	2	native	1	99909	bibfs	5	5
+main	web-BerkStan	2	native	99910	102591	adaptive-demand	1	5
+main	web-BerkStan	2	native	99910	102591	bibfs	4	5
+main	web-BerkStan	2	native	102592	104097	adaptive-demand	2	5
+main	web-BerkStan	2	native	102592	104097	bibfs	3	5
+main	web-BerkStan	2	native	104098	106668	adaptive-demand	3	5
+main	web-BerkStan	2	native	104098	106668	bibfs	2	5
+main	web-BerkStan	2	native	106669	111953	adaptive-demand	4	5
+main	web-BerkStan	2	native	106669	111953	bibfs	1	5
+main	web-BerkStan	2	native	111954	1575365	adaptive-demand	5	5
+main	web-BerkStan	2	native	1575366		adaptive-demand	4	5
+main	web-BerkStan	2	native	1575366		uniform-global	1	5
+main	web-BerkStan	2	within_cap	1	99909	bibfs	5	5
+main	web-BerkStan	2	within_cap	99910	102591	adaptive-demand	1	5
+main	web-BerkStan	2	within_cap	99910	102591	bibfs	4	5
+main	web-BerkStan	2	within_cap	102592	104097	adaptive-demand	2	5
+main	web-BerkStan	2	within_cap	102592	104097	bibfs	3	5
+main	web-BerkStan	2	within_cap	104098	106668	adaptive-demand	3	5
+main	web-BerkStan	2	within_cap	104098	106668	bibfs	2	5
+main	web-BerkStan	2	within_cap	106669	111953	adaptive-demand	4	5
+main	web-BerkStan	2	within_cap	106669	111953	bibfs	1	5
+main	web-BerkStan	2	within_cap	111954	1575365	adaptive-demand	5	5
+main	web-BerkStan	2	within_cap	1575366		adaptive-demand	4	5
+main	web-BerkStan	2	within_cap	1575366		uniform-global	1	5
+main	web-BerkStan	8	native	1	86825	bibfs	5	5
+main	web-BerkStan	8	native	86826	86928	adaptive-demand	1	5
+main	web-BerkStan	8	native	86826	86928	bibfs	4	5
+main	web-BerkStan	8	native	86929	87769	adaptive-demand	2	5
+main	web-BerkStan	8	native	86929	87769	bibfs	3	5
+main	web-BerkStan	8	native	87770	88419	adaptive-demand	3	5
+main	web-BerkStan	8	native	87770	88419	bibfs	2	5
+main	web-BerkStan	8	native	88420	89540	adaptive-demand	4	5
+main	web-BerkStan	8	native	88420	89540	bibfs	1	5
+main	web-BerkStan	8	native	89541	2469511	adaptive-demand	5	5
+main	web-BerkStan	8	native	2469512	3503959	adaptive-demand	4	5
+main	web-BerkStan	8	native	2469512	3503959	uniform-global	1	5
+main	web-BerkStan	8	native	3503960	5039493	adaptive-demand	3	5
+main	web-BerkStan	8	native	3503960	5039493	uniform-global	2	5
+main	web-BerkStan	8	native	5039494	5942448	adaptive-demand	2	5
+main	web-BerkStan	8	native	5039494	5942448	uniform-global	3	5
+main	web-BerkStan	8	native	5942449		adaptive-demand	1	5
+main	web-BerkStan	8	native	5942449		uniform-global	4	5
+main	web-BerkStan	8	within_cap	1	86825	bibfs	5	5
+main	web-BerkStan	8	within_cap	86826	86928	adaptive-demand	1	5
+main	web-BerkStan	8	within_cap	86826	86928	bibfs	4	5
+main	web-BerkStan	8	within_cap	86929	87769	adaptive-demand	2	5
+main	web-BerkStan	8	within_cap	86929	87769	bibfs	3	5
+main	web-BerkStan	8	within_cap	87770	88419	adaptive-demand	3	5
+main	web-BerkStan	8	within_cap	87770	88419	bibfs	2	5
+main	web-BerkStan	8	within_cap	88420	89540	adaptive-demand	4	5
+main	web-BerkStan	8	within_cap	88420	89540	bibfs	1	5
+main	web-BerkStan	8	within_cap	89541	2469511	adaptive-demand	5	5
+main	web-BerkStan	8	within_cap	2469512	3503959	adaptive-demand	4	5
+main	web-BerkStan	8	within_cap	2469512	3503959	uniform-global	1	5
+main	web-BerkStan	8	within_cap	3503960	5039493	adaptive-demand	3	5
+main	web-BerkStan	8	within_cap	3503960	5039493	uniform-global	2	5
+main	web-BerkStan	8	within_cap	5039494	5942448	adaptive-demand	2	5
+main	web-BerkStan	8	within_cap	5039494	5942448	uniform-global	3	5
+main	web-BerkStan	8	within_cap	5942449		adaptive-demand	1	5
+main	web-BerkStan	8	within_cap	5942449		uniform-global	4	5
+main	wiki-Talk	1	native	1	2930210	bibfs	5	5
+main	wiki-Talk	1	native	2930211	3025407	adaptive-demand	1	5
+main	wiki-Talk	1	native	2930211	3025407	bibfs	4	5
+main	wiki-Talk	1	native	3025408	3123767	adaptive-demand	2	5
+main	wiki-Talk	1	native	3025408	3123767	bibfs	3	5
+main	wiki-Talk	1	native	3123768	3141887	adaptive-demand	3	5
+main	wiki-Talk	1	native	3123768	3141887	bibfs	2	5
+main	wiki-Talk	1	native	3141888	3629273	adaptive-demand	4	5
+main	wiki-Talk	1	native	3141888	3629273	bibfs	1	5
+main	wiki-Talk	1	native	3629274	6551439	adaptive-demand	5	5
+main	wiki-Talk	1	native	6551440	9031066	adaptive-demand	4	5
+main	wiki-Talk	1	native	6551440	9031066	uniform-global	1	5
+main	wiki-Talk	1	native	9031067	11244228	adaptive-demand	3	5
+main	wiki-Talk	1	native	9031067	11244228	uniform-global	2	5
+main	wiki-Talk	1	native	11244229	18251002	adaptive-demand	2	5
+main	wiki-Talk	1	native	11244229	18251002	uniform-global	3	5
+main	wiki-Talk	1	native	18251003		adaptive-demand	1	5
+main	wiki-Talk	1	native	18251003		uniform-global	4	5
+main	wiki-Talk	1	within_cap	1	2930210	bibfs	5	5
+main	wiki-Talk	1	within_cap	2930211	3025407	adaptive-demand	1	5
+main	wiki-Talk	1	within_cap	2930211	3025407	bibfs	4	5
+main	wiki-Talk	1	within_cap	3025408	3123767	adaptive-demand	2	5
+main	wiki-Talk	1	within_cap	3025408	3123767	bibfs	3	5
+main	wiki-Talk	1	within_cap	3123768	3141887	adaptive-demand	3	5
+main	wiki-Talk	1	within_cap	3123768	3141887	bibfs	2	5
+main	wiki-Talk	1	within_cap	3141888	3629273	adaptive-demand	4	5
+main	wiki-Talk	1	within_cap	3141888	3629273	bibfs	1	5
+main	wiki-Talk	1	within_cap	3629274	6551439	adaptive-demand	5	5
+main	wiki-Talk	1	within_cap	6551440	9031066	adaptive-demand	4	5
+main	wiki-Talk	1	within_cap	6551440	9031066	uniform-global	1	5
+main	wiki-Talk	1	within_cap	9031067	11244228	adaptive-demand	3	5
+main	wiki-Talk	1	within_cap	9031067	11244228	uniform-global	2	5
+main	wiki-Talk	1	within_cap	11244229	18251002	adaptive-demand	2	5
+main	wiki-Talk	1	within_cap	11244229	18251002	uniform-global	3	5
+main	wiki-Talk	1	within_cap	18251003		adaptive-demand	1	5
+main	wiki-Talk	1	within_cap	18251003		uniform-global	4	5
+main	wiki-Talk	2	native	1	2887549	bibfs	5	5
+main	wiki-Talk	2	native	2887550	2910421	adaptive-demand	1	5
+main	wiki-Talk	2	native	2887550	2910421	bibfs	4	5
+main	wiki-Talk	2	native	2910422	3008180	adaptive-demand	2	5
+main	wiki-Talk	2	native	2910422	3008180	bibfs	3	5
+main	wiki-Talk	2	native	3008181	3110284	adaptive-demand	3	5
+main	wiki-Talk	2	native	3008181	3110284	bibfs	2	5
+main	wiki-Talk	2	native	3110285	3115165	adaptive-demand	4	5
+main	wiki-Talk	2	native	3110285	3115165	bibfs	1	5
+main	wiki-Talk	2	native	3115166	8409137	adaptive-demand	5	5
+main	wiki-Talk	2	native	8409138	9685884	adaptive-demand	4	5
+main	wiki-Talk	2	native	8409138	9685884	uniform-global	1	5
+main	wiki-Talk	2	native	9685885	20841499	adaptive-demand	3	5
+main	wiki-Talk	2	native	9685885	20841499	uniform-global	2	5
+main	wiki-Talk	2	native	20841500		adaptive-demand	2	5
+main	wiki-Talk	2	native	20841500		uniform-global	3	5
+main	wiki-Talk	2	within_cap	1	2887549	bibfs	5	5
+main	wiki-Talk	2	within_cap	2887550	2910421	adaptive-demand	1	5
+main	wiki-Talk	2	within_cap	2887550	2910421	bibfs	4	5
+main	wiki-Talk	2	within_cap	2910422	3008180	adaptive-demand	2	5
+main	wiki-Talk	2	within_cap	2910422	3008180	bibfs	3	5
+main	wiki-Talk	2	within_cap	3008181	3110284	adaptive-demand	3	5
+main	wiki-Talk	2	within_cap	3008181	3110284	bibfs	2	5
+main	wiki-Talk	2	within_cap	3110285	3115165	adaptive-demand	4	5
+main	wiki-Talk	2	within_cap	3110285	3115165	bibfs	1	5
+main	wiki-Talk	2	within_cap	3115166	8409137	adaptive-demand	5	5
+main	wiki-Talk	2	within_cap	8409138	9685884	adaptive-demand	4	5
+main	wiki-Talk	2	within_cap	8409138	9685884	uniform-global	1	5
+main	wiki-Talk	2	within_cap	9685885	20841499	adaptive-demand	3	5
+main	wiki-Talk	2	within_cap	9685885	20841499	uniform-global	2	5
+main	wiki-Talk	2	within_cap	20841500		adaptive-demand	2	5
+main	wiki-Talk	2	within_cap	20841500		uniform-global	3	5
+main	wiki-Talk	8	native	1	2840386	bibfs	5	5
+main	wiki-Talk	8	native	2840387	2941251	adaptive-demand	1	5
+main	wiki-Talk	8	native	2840387	2941251	bibfs	4	5
+main	wiki-Talk	8	native	2941252	3079195	adaptive-demand	2	5
+main	wiki-Talk	8	native	2941252	3079195	bibfs	3	5
+main	wiki-Talk	8	native	3079196	3089929	adaptive-demand	3	5
+main	wiki-Talk	8	native	3079196	3089929	bibfs	2	5
+main	wiki-Talk	8	native	3089930	3101583	adaptive-demand	4	5
+main	wiki-Talk	8	native	3089930	3101583	bibfs	1	5
+main	wiki-Talk	8	native	3101584	28181962	adaptive-demand	5	5
+main	wiki-Talk	8	native	28181963	29347131	adaptive-demand	4	5
+main	wiki-Talk	8	native	28181963	29347131	uniform-global	1	5
+main	wiki-Talk	8	native	29347132		adaptive-demand	3	5
+main	wiki-Talk	8	native	29347132		uniform-global	2	5
+main	wiki-Talk	8	within_cap	1	2840386	bibfs	5	5
+main	wiki-Talk	8	within_cap	2840387	2941251	adaptive-demand	1	5
+main	wiki-Talk	8	within_cap	2840387	2941251	bibfs	4	5
+main	wiki-Talk	8	within_cap	2941252	3079195	adaptive-demand	2	5
+main	wiki-Talk	8	within_cap	2941252	3079195	bibfs	3	5
+main	wiki-Talk	8	within_cap	3079196	3089929	adaptive-demand	3	5
+main	wiki-Talk	8	within_cap	3079196	3089929	bibfs	2	5
+main	wiki-Talk	8	within_cap	3089930	3101583	adaptive-demand	4	5
+main	wiki-Talk	8	within_cap	3089930	3101583	bibfs	1	5
+main	wiki-Talk	8	within_cap	3101584	28181962	adaptive-demand	5	5
+main	wiki-Talk	8	within_cap	28181963	29347131	adaptive-demand	4	5
+main	wiki-Talk	8	within_cap	28181963	29347131	uniform-global	1	5
+main	wiki-Talk	8	within_cap	29347132		adaptive-demand	3	5
+main	wiki-Talk	8	within_cap	29347132		uniform-global	2	5
+main	email-EuAll	1	native	1	642619	bibfs	5	5
+main	email-EuAll	1	native	642620	683162	adaptive-demand	1	5
+main	email-EuAll	1	native	642620	683162	bibfs	4	5
+main	email-EuAll	1	native	683163	732883	adaptive-demand	2	5
+main	email-EuAll	1	native	683163	732883	bibfs	3	5
+main	email-EuAll	1	native	732884	777964	adaptive-demand	3	5
+main	email-EuAll	1	native	732884	777964	bibfs	2	5
+main	email-EuAll	1	native	777965	795245	adaptive-demand	4	5
+main	email-EuAll	1	native	777965	795245	bibfs	1	5
+main	email-EuAll	1	native	795246		adaptive-demand	5	5
+main	email-EuAll	1	within_cap	1	642619	bibfs	5	5
+main	email-EuAll	1	within_cap	642620	683162	adaptive-demand	1	5
+main	email-EuAll	1	within_cap	642620	683162	bibfs	4	5
+main	email-EuAll	1	within_cap	683163	732883	adaptive-demand	2	5
+main	email-EuAll	1	within_cap	683163	732883	bibfs	3	5
+main	email-EuAll	1	within_cap	732884	777964	adaptive-demand	3	5
+main	email-EuAll	1	within_cap	732884	777964	bibfs	2	5
+main	email-EuAll	1	within_cap	777965	795245	adaptive-demand	4	5
+main	email-EuAll	1	within_cap	777965	795245	bibfs	1	5
+main	email-EuAll	1	within_cap	795246		adaptive-demand	5	5
+main	email-EuAll	2	native	1	706213	bibfs	5	5
+main	email-EuAll	2	native	706214	745144	adaptive-demand	1	5
+main	email-EuAll	2	native	706214	745144	bibfs	4	5
+main	email-EuAll	2	native	745145	789106	adaptive-demand	2	5
+main	email-EuAll	2	native	745145	789106	bibfs	3	5
+main	email-EuAll	2	native	789107	797050	adaptive-demand	3	5
+main	email-EuAll	2	native	789107	797050	bibfs	2	5
+main	email-EuAll	2	native	797051	802964	adaptive-demand	4	5
+main	email-EuAll	2	native	797051	802964	bibfs	1	5
+main	email-EuAll	2	native	802965		adaptive-demand	5	5
+main	email-EuAll	2	within_cap	1	706213	bibfs	5	5
+main	email-EuAll	2	within_cap	706214	745144	adaptive-demand	1	5
+main	email-EuAll	2	within_cap	706214	745144	bibfs	4	5
+main	email-EuAll	2	within_cap	745145	789106	adaptive-demand	2	5
+main	email-EuAll	2	within_cap	745145	789106	bibfs	3	5
+main	email-EuAll	2	within_cap	789107	797050	adaptive-demand	3	5
+main	email-EuAll	2	within_cap	789107	797050	bibfs	2	5
+main	email-EuAll	2	within_cap	797051	802964	adaptive-demand	4	5
+main	email-EuAll	2	within_cap	797051	802964	bibfs	1	5
+main	email-EuAll	2	within_cap	802965		adaptive-demand	5	5
+main	email-EuAll	4	native	1	582998	bibfs	5	5
+main	email-EuAll	4	native	582999	604576	adaptive-demand	1	5
+main	email-EuAll	4	native	582999	604576	bibfs	4	5
+main	email-EuAll	4	native	604577	614194	adaptive-demand	2	5
+main	email-EuAll	4	native	604577	614194	bibfs	3	5
+main	email-EuAll	4	native	614195	619139	adaptive-demand	3	5
+main	email-EuAll	4	native	614195	619139	bibfs	2	5
+main	email-EuAll	4	native	619140	640983	adaptive-demand	4	5
+main	email-EuAll	4	native	619140	640983	bibfs	1	5
+main	email-EuAll	4	native	640984		adaptive-demand	5	5
+main	email-EuAll	4	within_cap	1	582998	bibfs	5	5
+main	email-EuAll	4	within_cap	582999	604576	adaptive-demand	1	5
+main	email-EuAll	4	within_cap	582999	604576	bibfs	4	5
+main	email-EuAll	4	within_cap	604577	614194	adaptive-demand	2	5
+main	email-EuAll	4	within_cap	604577	614194	bibfs	3	5
+main	email-EuAll	4	within_cap	614195	619139	adaptive-demand	3	5
+main	email-EuAll	4	within_cap	614195	619139	bibfs	2	5
+main	email-EuAll	4	within_cap	619140	640983	adaptive-demand	4	5
+main	email-EuAll	4	within_cap	619140	640983	bibfs	1	5
+main	email-EuAll	4	within_cap	640984		adaptive-demand	5	5
+main	email-EuAll	8	native	1	619725	bibfs	5	5
+main	email-EuAll	8	native	619726	630286	bibfs	4	5
+main	email-EuAll	8	native	619726	630286	uniform-global	1	5
+main	email-EuAll	8	native	630287	630375	bibfs	3	5
+main	email-EuAll	8	native	630287	630375	uniform-global	2	5
+main	email-EuAll	8	native	630376	637993	bibfs	2	5
+main	email-EuAll	8	native	630376	637993	uniform-global	3	5
+main	email-EuAll	8	native	637994	645187	bibfs	1	5
+main	email-EuAll	8	native	637994	645187	uniform-global	4	5
+main	email-EuAll	8	native	645188	5717580	adaptive-demand	1	5
+main	email-EuAll	8	native	645188	5717580	uniform-global	4	5
+main	email-EuAll	8	native	5717581		uniform-global	5	5
+main	email-EuAll	8	within_cap	1	619725	bibfs	5	5
+main	email-EuAll	8	within_cap	619726	630286	bibfs	4	5
+main	email-EuAll	8	within_cap	619726	630286	uniform-global	1	5
+main	email-EuAll	8	within_cap	630287	630375	bibfs	3	5
+main	email-EuAll	8	within_cap	630287	630375	uniform-global	2	5
+main	email-EuAll	8	within_cap	630376	637993	bibfs	2	5
+main	email-EuAll	8	within_cap	630376	637993	uniform-global	3	5
+main	email-EuAll	8	within_cap	637994	645187	bibfs	1	5
+main	email-EuAll	8	within_cap	637994	645187	uniform-global	4	5
+main	email-EuAll	8	within_cap	645188	5717580	adaptive-demand	1	5
+main	email-EuAll	8	within_cap	645188	5717580	uniform-global	4	5
+main	email-EuAll	8	within_cap	5717581		uniform-global	5	5
+repeat	wiki-Talk	4	native	1	2875990	bibfs	5	5
+repeat	wiki-Talk	4	native	2875991	2879762	adaptive-demand	1	5
+repeat	wiki-Talk	4	native	2875991	2879762	bibfs	4	5
+repeat	wiki-Talk	4	native	2879763	3101189	adaptive-demand	2	5
+repeat	wiki-Talk	4	native	2879763	3101189	bibfs	3	5
+repeat	wiki-Talk	4	native	3101190	3126173	adaptive-demand	3	5
+repeat	wiki-Talk	4	native	3101190	3126173	bibfs	2	5
+repeat	wiki-Talk	4	native	3126174	3400490	adaptive-demand	4	5
+repeat	wiki-Talk	4	native	3126174	3400490	bibfs	1	5
+repeat	wiki-Talk	4	native	3400491	7448891	adaptive-demand	5	5
+repeat	wiki-Talk	4	native	7448892	30466607	adaptive-demand	4	5
+repeat	wiki-Talk	4	native	7448892	30466607	uniform-global	1	5
+repeat	wiki-Talk	4	native	30466608	34058256	adaptive-demand	3	5
+repeat	wiki-Talk	4	native	30466608	34058256	uniform-global	2	5
+repeat	wiki-Talk	4	native	34058257		adaptive-demand	2	5
+repeat	wiki-Talk	4	native	34058257		uniform-global	3	5
+repeat	wiki-Talk	4	within_cap	1	2875990	bibfs	5	5
+repeat	wiki-Talk	4	within_cap	2875991	2879762	adaptive-demand	1	5
+repeat	wiki-Talk	4	within_cap	2875991	2879762	bibfs	4	5
+repeat	wiki-Talk	4	within_cap	2879763	3101189	adaptive-demand	2	5
+repeat	wiki-Talk	4	within_cap	2879763	3101189	bibfs	3	5
+repeat	wiki-Talk	4	within_cap	3101190	3126173	adaptive-demand	3	5
+repeat	wiki-Talk	4	within_cap	3101190	3126173	bibfs	2	5
+repeat	wiki-Talk	4	within_cap	3126174	3400490	adaptive-demand	4	5
+repeat	wiki-Talk	4	within_cap	3126174	3400490	bibfs	1	5
+repeat	wiki-Talk	4	within_cap	3400491	7448891	adaptive-demand	5	5
+repeat	wiki-Talk	4	within_cap	7448892	30466607	adaptive-demand	4	5
+repeat	wiki-Talk	4	within_cap	7448892	30466607	uniform-global	1	5
+repeat	wiki-Talk	4	within_cap	30466608	34058256	adaptive-demand	3	5
+repeat	wiki-Talk	4	within_cap	30466608	34058256	uniform-global	2	5
+repeat	wiki-Talk	4	within_cap	34058257		adaptive-demand	2	5
+repeat	wiki-Talk	4	within_cap	34058257		uniform-global	3	5
+repeat	p2p-Gnutella31	4	native	1	275967	bibfs	5	5
+repeat	p2p-Gnutella31	4	native	275968	300962	adaptive-demand	1	5
+repeat	p2p-Gnutella31	4	native	275968	300962	bibfs	4	5
+repeat	p2p-Gnutella31	4	native	300963	320656	adaptive-demand	2	5
+repeat	p2p-Gnutella31	4	native	300963	320656	bibfs	3	5
+repeat	p2p-Gnutella31	4	native	320657	358203	adaptive-demand	3	5
+repeat	p2p-Gnutella31	4	native	320657	358203	bibfs	2	5
+repeat	p2p-Gnutella31	4	native	358204	478617	adaptive-demand	4	5
+repeat	p2p-Gnutella31	4	native	358204	478617	bibfs	1	5
+repeat	p2p-Gnutella31	4	native	478618	2303557	adaptive-demand	5	5
+repeat	p2p-Gnutella31	4	native	2303558	7869419	adaptive-demand	4	5
+repeat	p2p-Gnutella31	4	native	2303558	7869419	uniform-global	1	5
+repeat	p2p-Gnutella31	4	native	7869420		adaptive-demand	3	5
+repeat	p2p-Gnutella31	4	native	7869420		uniform-global	2	5
+repeat	p2p-Gnutella31	4	within_cap	1	275967	bibfs	5	5
+repeat	p2p-Gnutella31	4	within_cap	275968	300962	adaptive-demand	1	5
+repeat	p2p-Gnutella31	4	within_cap	275968	300962	bibfs	4	5
+repeat	p2p-Gnutella31	4	within_cap	300963	320656	adaptive-demand	2	5
+repeat	p2p-Gnutella31	4	within_cap	300963	320656	bibfs	3	5
+repeat	p2p-Gnutella31	4	within_cap	320657	358203	adaptive-demand	3	5
+repeat	p2p-Gnutella31	4	within_cap	320657	358203	bibfs	2	5
+repeat	p2p-Gnutella31	4	within_cap	358204	478617	adaptive-demand	4	5
+repeat	p2p-Gnutella31	4	within_cap	358204	478617	bibfs	1	5
+repeat	p2p-Gnutella31	4	within_cap	478618	2303557	adaptive-demand	5	5
+repeat	p2p-Gnutella31	4	within_cap	2303558	7869419	adaptive-demand	4	5
+repeat	p2p-Gnutella31	4	within_cap	2303558	7869419	uniform-global	1	5
+repeat	p2p-Gnutella31	4	within_cap	7869420		adaptive-demand	3	5
+repeat	p2p-Gnutella31	4	within_cap	7869420		uniform-global	2	5
