@@ -1,0 +1,16 @@
+graph	method	reference	metric	median_pct	min_pct	max_pct	wins
+web-BerkStan	frontier-off	adaptive-demand	mean_us	-139.63249425191145	-163.91173742838356	-101.72484468618099	0
+web-BerkStan	frontier-fixed	frontier-off	mean_us	-2.252202455203467	-14.980496115274285	9.90127499043964	1
+web-BerkStan	frontier-budget	adaptive-demand	mean_us	-151.25159786168564	-174.12198568604532	-149.0779854817345	0
+web-BerkStan	frontier-budget	adaptive-demand	cost_1m_s	-148.2186122549056	-171.17287735195836	-145.87727561388763	0
+web-BerkStan	frontier-budget	adaptive-demand	cost_1b_s	-151.24849747601948	-174.11897626570692	-149.07562401778705	0
+wiki-Talk	frontier-off	adaptive-demand	mean_us	-238.45875772458143	-297.4194806815364	-68.23052437054301	0
+wiki-Talk	frontier-fixed	frontier-off	mean_us	-6.164640888808555	-18.170801221386494	4.838463347411342	1
+wiki-Talk	frontier-budget	adaptive-demand	mean_us	-254.8419347050555	-269.0606344202212	-80.66588900578189	0
+wiki-Talk	frontier-budget	adaptive-demand	cost_1m_s	-221.83172806702834	-231.63384375587287	-76.5760135514222	0
+wiki-Talk	frontier-budget	adaptive-demand	cost_1b_s	-254.80596510304858	-269.0167303262617	-80.66150289649032	0
+p2p-Gnutella31	frontier-off	adaptive-demand	mean_us	-239.46747811161862	-368.8798819722622	-210.9924567172857	0
+p2p-Gnutella31	frontier-fixed	frontier-off	mean_us	-27.36316416233292	-31.007410336053386	20.41601263874555	1
+p2p-Gnutella31	frontier-budget	adaptive-demand	mean_us	-241.5557716373421	-252.57317433454048	-204.46043431429058	0
+p2p-Gnutella31	frontier-budget	adaptive-demand	cost_1m_s	-235.79526028621615	-246.01664298042942	-201.9888835989131	0
+p2p-Gnutella31	frontier-budget	adaptive-demand	cost_1b_s	-241.5498217801315	-252.56637092289847	-204.4579013785585	0
