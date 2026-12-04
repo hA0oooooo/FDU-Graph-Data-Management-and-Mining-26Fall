@@ -66,3 +66,5 @@ __pycache__/
 !/output/frontier-resume/*/main.tsv
 !/output/frontier-resume/*/comparison.tsv
 !/output/frontier-resume/*/protocol.json
+/output/frontier-resume/pilot/*
+!/output/frontier-resume/pilot/*/

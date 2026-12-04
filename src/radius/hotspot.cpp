@@ -112,7 +112,7 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
         auto tick=Clock::now();
         HotIndex index(p,candidates[i],roots,g.n);
         std::optional<FrontierSearch> frontier;
-        if (frontier_budget) frontier.emplace(g,index,true);
+        if (frontier_budget) frontier.emplace(g,index,search,true);
         const Count bytes=index.bytes()+(frontier?frontier->extra_bytes():0);
         if (frontier_budget && bytes>cap) continue;
         double encode=seconds(tick);
@@ -130,7 +130,7 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
     tick=Clock::now();
     HotIndex final(p,chosen,roots,g.n);
     std::optional<FrontierSearch> frontier;
-    if (frontier_budget) frontier.emplace(g,final,true);
+    if (frontier_budget) frontier.emplace(g,final,search,true);
     double encode=seconds(tick);
     double build=frozen.empty()?training+probe+choose+validation+encode:training+probe+encode;
     if (!study) build=seconds(start);
@@ -263,11 +263,11 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
     std::ofstream out(dest/"query.tsv");
     out<<"queries\tbatch_ns\tfirst_ns\trepeats\tindex_bytes\tscans\tcertified_true\tsetup_s";
     if (measured_search) out<<"\tready_rss_kib";
-    if (frontier_stats) out<<"\tjumps\tfrontier_probes\tfrontier_enqueued";
+    if (frontier_stats) out<<"\tjumps\tfrontier_probes\tfrontier_enqueued\tfallbacks";
     out<<'\n'<<qs.size()<<'\t'<<batch.median_ns<<'\t'<<batch.first_ns<<'\t'<<batch.repeats<<'\t'<<bytes<<'\t'
        <<scans<<'\t'<<certified<<'\t'<<std::setprecision(12)<<setup;
     if (measured_search) out<<'\t'<<ready_kib;
-    if (frontier_stats) out<<'\t'<<frontier_stats->jumps<<'\t'<<frontier_stats->probes<<'\t'<<frontier_stats->enqueued;
+    if (frontier_stats) out<<'\t'<<frontier_stats->jumps<<'\t'<<frontier_stats->probes<<'\t'<<frontier_stats->enqueued<<'\t'<<frontier_stats->fallbacks;
     out<<'\n';
 }
 int main(int argc,char** argv) {
@@ -325,7 +325,7 @@ int main(int argc,char** argv) {
             double setup=seconds(start);
             if(study) export_table(idx,dest/"table.bin");
             if (method=="frontier-budget" || method=="frontier-fixed" || method=="frontier-off") {
-                FrontierSearch frontier(g,idx,method!="frontier-off");
+                FrontierSearch frontier(g,idx,search,method!="frontier-off");
                 double frontier_setup=seconds(start);
                 if (method!="frontier-off") {
                     std::ofstream out(dest/"table.bin",std::ios::binary|std::ios::app);

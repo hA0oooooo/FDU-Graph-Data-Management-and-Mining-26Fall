@@ -3,7 +3,7 @@
 
 namespace khop {
 struct FrontierStats {
-    Count jumps=0, probes=0, enqueued=0;
+    Count jumps=0, probes=0, enqueued=0, fallbacks=0;
 };
 
 class FrontierSearch {
@@ -15,6 +15,8 @@ class FrontierSearch {
     struct Visit { uint32_t epoch=0; int depth=0; };
     const Graph& graph;
     const HotIndex& index;
+    Search& fallback;
+    const Count work_limit;
     std::vector<Layer> layers;
     std::vector<Visit> visited;
     std::vector<uint32_t> predecessors;
@@ -23,8 +25,8 @@ class FrontierSearch {
     uint32_t epoch=0;
 
 public:
-    FrontierSearch(const Graph& g,const HotIndex& idx,bool jumps)
-        :graph(g),index(idx),visited(g.n),predecessors(g.n) {
+    FrontierSearch(const Graph& g,const HotIndex& idx,Search& baseline,bool jumps,Count limit=4096)
+        :graph(g),index(idx),fallback(baseline),work_limit(limit),visited(g.n),predecessors(g.n) {
         if (!jumps) return;
         layers.reserve(std::count_if(idx.tables.begin(),idx.tables.end(),
                                     [](const auto& pair){return pair.second.h>0;}));
@@ -87,6 +89,13 @@ public:
                 }
             reverse_frontier.swap(reverse_next);
         }
+        Count work=scans;
+        auto finish_with_baseline=[&]() {
+            if (stats) ++stats->fallbacks;
+            auto answer=index.query(fallback,q);
+            answer.scans+=scans;
+            return answer;
+        };
         int horizon=limit-reverse_radius;
         buckets.resize(size_t(horizon)+1);
         for (auto& bucket:buckets) bucket.clear();
@@ -109,6 +118,8 @@ public:
             auto layer=std::lower_bound(layers.begin(),layers.end(),u,
                                       [](const Layer& l,Node v){return l.root<v;});
             if (layer!=layers.end() && layer->root==u && layer->radius<=horizon-depth) {
+                work+=layer->nodes.size();
+                if (work>work_limit) return finish_with_baseline();
                 if (stats) {++stats->jumps; stats->probes+=layer->nodes.size();}
                 for (Node v:layer->nodes) {
                     bool inserted=enqueue(v,depth+layer->radius);
@@ -116,6 +127,8 @@ public:
                 }
                 continue;
             }
+            work+=outgoing.degree(u);
+            if (work>work_limit) return finish_with_baseline();
             for (auto i=outgoing.offsets[u];i<outgoing.offsets[u+1];++i) {
                 ++scans;
                 enqueue(outgoing.neighbors[i],depth+1);

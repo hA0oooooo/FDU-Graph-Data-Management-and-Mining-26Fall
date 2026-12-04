@@ -7,7 +7,7 @@ using namespace khop;
 
 int main() {
     std::mt19937 random(9128);
-    Count jumps=0;
+    Count jumps=0, fallbacks=0;
     for (int trial=0;trial<250;++trial) {
         constexpr Node n=12;
         std::vector<std::pair<Node,Node>> edges;
@@ -25,15 +25,19 @@ int main() {
         Config config(2*n);
         for (auto& radius:config) radius=random()%4;
         HotIndex index(profiles(graph,roots,config),config,roots,n);
-        FrontierSearch off(graph,index,false), on(graph,index,true);
+        Search search(graph);
+        FrontierSearch off(graph,index,search,false), on(graph,index,search,true),
+                       capped(graph,index,search,true,2);
         FrontierStats stats;
         for (Node s=0;s<n;++s) for (Node t=0;t<n;++t) for (int k=0;k<=7;++k) {
             const Query q{s,t,k,distance[s][t]};
             const bool expected=distance[s][t]<=k;
             assert(off.query(q).yes==expected);
             assert(on.query(q,&stats).yes==expected);
+            assert(capped.query(q,&stats).yes==expected);
         }
         jumps+=stats.jumps;
+        fallbacks+=stats.fallbacks;
     }
-    assert(jumps>0);
+    assert(jumps>0 && fallbacks>0);
 }

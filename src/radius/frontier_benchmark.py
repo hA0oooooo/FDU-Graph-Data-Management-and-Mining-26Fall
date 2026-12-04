@@ -74,6 +74,7 @@ def read_deployment(row, truth, hashes):
                 scans=int(query["scans"]), jumps=int(query.get("jumps", 0)),
                 frontier_probes=int(query.get("frontier_probes", 0)),
                 frontier_enqueued=int(query.get("frontier_enqueued", 0)),
+                fallbacks=int(query.get("fallbacks", 0)),
                 cost_1m_s=build+mean if not fixed else "NA",
                 cost_1b_s=build+1000*mean if not fixed else "NA")
 

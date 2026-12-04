@@ -14,6 +14,9 @@ leave through a vertex at exact distance (h). The search may therefore replace
 the expansion by those vertices at depth (j+h), provided the jump stays within
 the forward horizon. The ordinary edge expansion handles all other unresolved
 states. A vertex reached earlier dominates a later arrival.
+Both experimental modes fall back to the original exact query before exceeding
+4,096 original-edge scans plus frontier probes. The query table also counts
+fallbacks and includes any fallback edge scans in the total.
 
 | Mode | Configuration |
 | --- | --- |
@@ -34,13 +37,15 @@ data workflow. Choose an allowed CPU and a process address-space limit in GiB.
 ```sh
 g++ -O2 -std=c++17 tests/frontier.cpp -o /tmp/frontier-check
 /tmp/frontier-check
-python3 src/radius/frontier_benchmark.py --stage pilot --output output/frontier-resume/pilot --cpu 0
+python3 src/radius/frontier_benchmark.py --stage pilot --output output/frontier-resume/pilot-capped --cpu 0
 python3 src/radius/frontier_benchmark.py --stage full --output output/frontier-resume/full --cpu 0
-python3 src/radius/frontier_benchmark.py --output output/frontier-resume/pilot --verify
+python3 src/radius/frontier_benchmark.py --output output/frontier-resume/pilot-capped --verify
 python3 src/radius/frontier_benchmark.py --output output/frontier-resume/full --verify
 ```
 
-The verifier checks complete method/pair coverage, frozen workload hashes, all
+Published tables can be checked with `python3 tests/check_frontier_benchmark.py output/frontier-resume/full`. Add `--receipts` when local process receipts are available.
+
+The receipt verifier checks complete method/pair coverage, frozen workload hashes, all
 receipt file hashes, answers against independent frozen labels, and regenerates
 each published row and paired comparison. Original graphs are checked against
 their manifests when starting a run. Process receipts and data are kept locally.
