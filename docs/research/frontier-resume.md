@@ -51,3 +51,33 @@ each published row and paired comparison. Original graphs are checked against
 their manifests when starting a run. Process receipts and data are kept locally.
 ``main.tsv`` records deployments and ``comparison.tsv`` reports paired percentage
 changes, with positive values denoting lower time than the named reference.
+
+## Results
+
+The [three-graph pilot](../../output/frontier-resume/pilot-capped/comparison.tsv)
+covered 60 deployments and 1,337,600 checked answers. The independent
+[15-graph run](../../output/frontier-resume/full/comparison.tsv) covered 300
+deployments and 6,209,220 checked answers, with zero mismatches. The
+[deployment table](../../output/frontier-resume/full/main.tsv) and
+[protocol](../../output/frontier-resume/full/protocol.json) identify frozen
+inputs, builds, timing parameters and receipt hashes.
+
+- With the same distance tables and experimental kernel, enabling jumps
+  improved median paired query time on 6 of 15 graphs. The largest improvement
+  was 3.66%, below the 5% threshold. The fixed-index replay executed 10,443 jumps
+  across ArXiv-sub, wiki-Vote and web-BerkStan.
+- The equal-budget variant recorded zero jumps on the frozen test workloads.
+  Relative to the original adaptive-demand deployment, its median paired
+  query latency and million-query total cost were higher on all 15 graphs.
+- With jumps disabled, the experimental kernel was also slower than the
+  original on all 15 graphs. The extra search work and restart behavior
+  therefore matter when assessing the deployable method, even though the
+  fixed-index comparison isolates the effect of the jump itself.
+
+All timed methods ran in WSL on CPU 0 with the same 48 GiB process
+address-space limit. The pilot used the workspace mount and the formal run used
+the native Linux filesystem, with each stage's controls rerun in that stage.
+WSL used Python 3.10 with a local streaming SHA-256 compatibility shim for
+the repository's Python 3.11 file-digest API. These results support retaining
+the implementation as an experiment branch. The tested prototype did not
+meet the performance criterion for changing the main query path.
