@@ -9,7 +9,8 @@ struct Profile {
     std::array<Count,max_radius+1> entries{}, scans{};
 };
 
-inline Profile explore(const Adjacency& adj,Node root,int limit) {
+template<class Guard=IgnoreRow>
+inline Profile explore(const Adjacency& adj,Node root,int limit,Guard guard={}) {
     Profile p;
     p.dist.assign(adj.offsets.size()-1,255);
     p.dist[root]=0; p.entries[0]=1;
@@ -17,6 +18,7 @@ inline Profile explore(const Adjacency& adj,Node root,int limit) {
     for (int h=1;h<=limit;++h) {
         next.clear();
         for (auto u:current) {
+            guard(adj.degree(u));
             p.scans[h]+=adj.degree(u);
             for (auto j=adj.offsets[u];j<adj.offsets[u+1];++j) {
                 Node v=adj.neighbors[j];

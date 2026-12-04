@@ -1,6 +1,7 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <cstdint>
 #include <fstream>
 #include <limits>
@@ -39,6 +40,25 @@ struct Graph {
             side[1].neighbors[out[u]++]=v;
         }
     }
+    static Graph load_canonical(Node n,const std::string& path) {
+        std::ifstream file(path,std::ios::binary);
+        if (!file) throw std::runtime_error("cannot open "+path);
+        std::vector<std::pair<Node,Node>> edges;
+        std::string row;
+        while (std::getline(file,row)) {
+            Node u,v;
+            const char* end=row.data()+row.size();
+            auto [separator,first]=std::from_chars(row.data(),end,u);
+            if (first!=std::errc{} || separator==end || *separator!='\t')
+                throw std::runtime_error("invalid canonical edge source");
+            auto [tail,second]=std::from_chars(separator+1,end,v);
+            if (second!=std::errc{} || tail!=end)
+                throw std::runtime_error("invalid canonical edge target");
+            edges.emplace_back(u,v);
+        }
+        if (!file.eof()) throw std::runtime_error("canonical edge read failed");
+        return Graph(n,edges);
+    }
     static Graph load(Node n, const std::string& path) {
         std::ifstream f(path);
         if (!f) throw std::runtime_error("cannot open "+path);
@@ -52,6 +72,8 @@ struct Graph {
 
 struct Query { Node s,t; int k,d; };
 struct Answer { bool yes; char route; Count scans; };
+
+struct IgnoreRow { void operator()(Count) const {} };
 
 struct PlainSearch {
     int decide(Node, int, int, int, Node) const { return 0; }
@@ -78,8 +100,8 @@ public:
         return observe_layers(q,policy,both,[](int,int,int,size_t){});
     }
 
-    template<class Policy,class Observer>
-    Answer observe_layers(const Query& q, Policy& policy, bool both, Observer layer) {
+    template<class Policy,class Observer,class Guard=IgnoreRow>
+    Answer observe_layers(const Query& q, Policy& policy, bool both, Observer layer,Guard guard={}) {
         if (q.k<0) throw std::invalid_argument("negative k");
         if (q.s==q.t || q.k==0) return {q.s==q.t,'T',0};
         if (!g.side[1].degree(q.s) || !g.side[0].degree(q.t)) return {false,'T',0};
@@ -104,6 +126,7 @@ public:
                 int decision = j ? policy.decide(u,dir,j,remaining,dir?q.t:q.s) : 0;
                 if (decision>0) return {true,'U',scans};
                 if (decision<0) continue;
+                guard(adj.degree(u));
                 Count before=scans;
                 for (auto i=adj.offsets[u];i<adj.offsets[u+1];++i) {
                     Node v=adj.neighbors[i]; ++scans;

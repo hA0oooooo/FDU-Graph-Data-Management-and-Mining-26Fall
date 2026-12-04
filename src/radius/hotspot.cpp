@@ -7,6 +7,7 @@
 #include <iomanip>
 #include <iostream>
 #include <map>
+#include <sstream>
 
 using namespace khop;
 namespace fs=std::filesystem;
@@ -256,16 +257,27 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
     if (measured_search) out<<'\t'<<ready_kib;
     out<<'\n';
 }
+#include "joint_fit.hpp"
+
 int main(int argc,char** argv) {
     if (argc!=9 && argc!=11) throw std::runtime_error("hotspot phase method nodes edges workloads output config byte-cap [fixed-k pool]");
     const int fixed_k=argc==11?std::stoi(argv[9]):-1;
     const std::string pool=argc==11?argv[10]:"trace";
     if (pool!="degree" && pool!="trace") throw std::invalid_argument("unknown candidate pool");
     std::string phase=argv[1],method=argv[2];
-    Graph g=Graph::load(std::stoul(argv[3]),argv[4]);
+    Node nodes=std::stoul(argv[3]);
+    Graph g=std::getenv("KHOP_CANONICAL_EDGES") ? Graph::load_canonical(nodes,argv[4]) : Graph::load(nodes,argv[4]);
     Search search(g);
     fs::path work=argv[5],dest=argv[6];
     fs::create_directories(dest);
+    if (phase=="joint-fit" || phase=="joint-diagnostic") {
+        if (argc!=9 || (method!="adaptive-demand" && method!="wide-static" &&
+                        method!="wide-fixed" && method!="wide-joint"))
+            throw std::invalid_argument("invalid joint build invocation");
+        joint::fit(g,search,work,dest,method,std::stoull(argv[8]),std::stoull(argv[7]),
+                   phase=="joint-diagnostic");
+        return 0;
+    }
     bool measure=phase.rfind("measure-",0)==0;
     if (measure) phase.replace(0,8,"study-");
     if (phase=="study-fit" || phase=="study-build") {

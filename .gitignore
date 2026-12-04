@@ -62,3 +62,10 @@ __pycache__/
 /build/
 /results/
 ._*
+
+!/output/joint-root-radius/*/main.tsv
+!/output/joint-root-radius/*/comparison.tsv
+!/output/joint-root-radius/*/actions.tsv
+!/output/joint-root-radius/*/diagnostics.tsv
+!/output/joint-root-radius/*/query-groups.tsv
+!/output/joint-root-radius/*/protocol.json

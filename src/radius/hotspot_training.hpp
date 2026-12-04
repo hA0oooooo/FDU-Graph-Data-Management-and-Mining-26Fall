@@ -11,19 +11,23 @@ struct RootTrace : PlainSearch {
     explicit RootTrace(Node n):edges(n) {}
     void scanned(Node u,int,int j,int,Count a) { if(j) edges[u]+=a; }
 };
-std::vector<Node> choose_roots(const Graph& g,Search& search,const std::vector<Query>& train) {
-    RootTrace trace(g.n);
-    for (const Query& q:train) check(q,search.guided(q,trace));
-    std::vector<Node> ids(g.n);
+inline std::vector<Node> ranked_roots(const RootTrace& trace,size_t maximum) {
+    std::vector<Node> ids(trace.edges.size());
     std::iota(ids.begin(),ids.end(),0);
     ids.erase(std::remove_if(ids.begin(),ids.end(),[&](Node u){return !trace.edges[u];}),ids.end());
-    auto end=ids.begin()+std::min<size_t>(12,ids.size());
+    auto end=ids.begin()+std::min(maximum,ids.size());
     std::partial_sort(ids.begin(),end,ids.end(),[&](Node a,Node b){
         return trace.edges[a]!=trace.edges[b]?trace.edges[a]>trace.edges[b]:a<b;
     });
     ids.erase(end,ids.end());
     std::sort(ids.begin(),ids.end());
     return ids;
+}
+
+inline std::vector<Node> choose_roots(const Graph& g,Search& search,const std::vector<Query>& train) {
+    RootTrace trace(g.n);
+    for (const Query& q:train) check(q,search.guided(q,trace));
+    return ranked_roots(trace,12);
 }
 
 struct Histogram : PlainSearch {
@@ -62,13 +66,18 @@ Profiles profiles(const Graph& g,const std::vector<Node>& roots,const Config& de
         result.push_back(depths[i]?explore(g.side[i%2],roots[i/2],depths[i]):Profile{});
     return result;
 }
-std::vector<Config> proposals(const Graph& g,const Profiles& p,const Histogram& hist,int uniform,Count cap,const Config& limits) {
+struct IgnoreProposal {
+    void operator()(const Config&,size_t,int,Count,Count,Count) const {}
+};
+
+template<class Observer=IgnoreProposal>
+std::vector<Config> proposals(const Graph& g,const Profiles& p,const Histogram& hist,int uniform,Count cap,const Config& limits,Observer observe={}) {
     Config cfg(p.size(),0);
     std::vector<Config> result{cfg};
     Count previous=0;
     for (;;) {
         double best=0;
-        Count best_bytes=0;
+        Count best_bytes=0, best_gain=0;
         size_t chosen=0; int depth=0;
         for (size_t i=0;i<p.size();++i) {
             int h=cfg[i];
@@ -82,11 +91,12 @@ std::vector<Config> proposals(const Graph& g,const Profiles& p,const Histogram& 
                 if (bytes>cap) continue;
                 double score=double(gain)/std::max<Count>(1,bytes>previous?bytes-previous:0);
                 if (score>best || (score==best && bytes<best_bytes)) {
-                    best=score; best_bytes=bytes; chosen=i; depth=j;
+                    best=score; best_bytes=bytes; best_gain=gain; chosen=i; depth=j;
                 }
             }
         }
         if (!best) break;
+        observe(cfg,chosen,depth,best_gain,previous,best_bytes);
         cfg[chosen]=depth; previous=best_bytes;
         if (result.size()==1) result.push_back(cfg);
     }
