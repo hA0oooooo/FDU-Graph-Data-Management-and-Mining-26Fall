@@ -69,3 +69,5 @@ __pycache__/
 !/output/joint-root-radius/*/diagnostics.tsv
 !/output/joint-root-radius/*/query-groups.tsv
 !/output/joint-root-radius/*/protocol.json
+!/output/joint-root-radius/*/matched-actions.tsv
+!/output/joint-root-radius/*/action-scores.tsv
