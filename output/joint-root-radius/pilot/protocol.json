@@ -1,0 +1,81 @@
+{
+  "binary_sha256": "058e106320cf1ea9ca356cd754b0a54adbd197d4b3aa97755f7a8a8346f24f11",
+  "commit": "dc1443f65fec6138d20b5a1cd991f096aeac03fb",
+  "cpp_inputs": {
+    "benchmark_metrics.hpp": "9324b69140f9505351996d12aaa886367c0e64fd1734e884c1926bc09de0b373",
+    "filters.hpp": "149604f673530e7e9966c1d480c57800bb0333271bd6571406af60aade69dc5f",
+    "graph.hpp": "ab8a1d54a9dabaeb2be2ff0ec391f977759401d2c90d02e676f93dd3627e16d3",
+    "hotspot.cpp": "7c024da80df8b133073d2bba9a59b372aca813ce1f131103511a9c4091e2f9ed",
+    "hotspot.hpp": "79f62b807c3ac82cd77f3a5791680456f3e5d40a364399dacaf4a8971cfa2d7e",
+    "hotspot_training.hpp": "2f8bbe5aa6e36b6a514d3f7635777b99a542f4136b649f4050a8e6eacf48dd8f",
+    "index.hpp": "f429d4b07d2135acf2d610fbfdb359d9718620647c2f9e8c375bc1f5fb61e681",
+    "joint_fit.hpp": "6b839dbb61449808005e1a987285cb3dbd4e8882014b278955996869696570ee",
+    "query_io.hpp": "1d3c44d165d4b15af4e894dcd1d6cee3264137411121aebd7f16c02a30c39dfc"
+  },
+  "cpu": 0,
+  "driver_sha256": "aa7c160252754050d0003aa8087aa4cacee27312eab48e8a2864d4fd3789c5d5",
+  "graph_loader": "canonical-tab-separated",
+  "graphs": [
+    "web-BerkStan",
+    "wiki-Talk",
+    "p2p-Gnutella31"
+  ],
+  "host": "Lucas",
+  "inputs": {
+    "p2p-Gnutella31": {
+      "benchmark": "1ce7a2b6c9aaa19929323acb9c4aa7ce0543fc2af1fd02948efbddb841a8f4f7",
+      "graph_sha256": "8cfd1cf35200f4b9fdcc9df93862918ed7fa8449aac30e5a4df83778ce258907",
+      "train": "72b7fda63adb69923faf795f43e2e7353bdb679838d8806b55c6940414574005",
+      "validation": "c4923a3a94ba78c60ed912e73d5b88381944bf3deaf15bc60d5f4467bd55ba3d"
+    },
+    "web-BerkStan": {
+      "benchmark": "a32f8810b5f422ccdc4573a3152204f81d672d2fdec5ee3453957f825fbb861c",
+      "graph_sha256": "d49ff34c96e43e4b510b26d49967e92e541248328196ffaaf92925c23ef7bd09",
+      "train": "0281fe0528e3ebc73286697ac18e44a70df469fc99521fcc95e79eab068dd702",
+      "validation": "1051ceaf67293c26e531b66ebc978477702b5396de2f90fa22cf60cb5be03934"
+    },
+    "wiki-Talk": {
+      "benchmark": "4bd2dfb63a338b3712cfa983481c55791f4d834319ff2cdd52c27f671836d72a",
+      "graph_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "train": "8a1f2978f040cd506d9072a3f03b8cc2991a0d189adc05cedcd01c2599b72bcc",
+      "validation": "c301ffed80351c871820b4c532da3f510b76a85f392b807d107b71b5f31e5c25"
+    }
+  },
+  "kernel": "6.6.114.1-microsoft-standard-WSL2",
+  "memory_gib": 48,
+  "methods": [
+    "adaptive-demand",
+    "wide-static",
+    "wide-fixed",
+    "wide-joint",
+    "bibfs"
+  ],
+  "pairs": 5,
+  "python": "3.10.12",
+  "regimes": [
+    [
+      "space",
+      4
+    ],
+    [
+      "work",
+      4
+    ],
+    [
+      "space",
+      1
+    ],
+    [
+      "space",
+      2
+    ],
+    [
+      "space",
+      8
+    ]
+  ],
+  "repeats": 5,
+  "stage": "pilot",
+  "threads": 1,
+  "warmup": 1
+}
