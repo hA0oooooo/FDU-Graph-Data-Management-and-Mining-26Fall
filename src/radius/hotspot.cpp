@@ -1,4 +1,6 @@
+#include <optional>
 #include "hotspot_training.hpp"
+#include "frontier.hpp"
 #include "filters.hpp"
 #include "query_io.hpp"
 #include "../benchmark_metrics.hpp"
@@ -64,7 +66,7 @@ void cap_candidates(std::vector<Config>& candidates, const Graph& g, const Profi
 }
 void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest,
          const std::string& method,Count cap,int fixed_k,const std::string& pool_name,
-         const std::string& policy="full",const fs::path& frozen={},bool study=false,bool limit_candidates=false) {
+         const std::string& policy="full",const fs::path& frozen={},bool study=false,bool limit_candidates=false,bool frontier_budget=false) {
     auto train=load_queries(work/"train.tsv",g.n,fixed_k);
     auto val=frozen.empty()?load_queries(work/"validation.tsv",g.n,fixed_k):std::vector<Query>{};
     auto start=Clock::now();
@@ -109,23 +111,32 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
     for(size_t i=0;frozen.empty() && i<candidates.size();++i) {
         auto tick=Clock::now();
         HotIndex index(p,candidates[i],roots,g.n);
+        std::optional<FrontierSearch> frontier;
+        if (frontier_budget) frontier.emplace(g,index,true);
+        const Count bytes=index.bytes()+(frontier?frontier->extra_bytes():0);
+        if (frontier_budget && bytes>cap) continue;
         double encode=seconds(tick);
-        auto t=khop_bench::measure(val.size(),[&](size_t n){return index.query(search,val[n]).yes;});
+        auto t=khop_bench::measure(val.size(),[&](size_t n){
+            return frontier?frontier->query(val[n]).yes:index.query(search,val[n]).yes;
+        });
         for(size_t n=0;n<val.size();++n) check(val[n],{bool(t.answers[n]),'F',0});
         double score=encode+1e-3*double(t.median_ns)/val.size();
-        scores.emplace_back(i,encode,score,index.bytes());
-        if (score<best || (score==best && index.bytes()<size)) {
-            best=score; chosen=candidates[i]; size=index.bytes();
+        scores.emplace_back(i,encode,score,bytes);
+        if (score<best || (score==best && bytes<size)) {
+            best=score; chosen=candidates[i]; size=bytes;
         }
     }
     double validation=seconds(tick);
     tick=Clock::now();
     HotIndex final(p,chosen,roots,g.n);
+    std::optional<FrontierSearch> frontier;
+    if (frontier_budget) frontier.emplace(g,final,true);
     double encode=seconds(tick);
     double build=frozen.empty()?training+probe+choose+validation+encode:training+probe+encode;
     if (!study) build=seconds(start);
     if (study) {
         export_table(final,dest/"table.bin");
+        if (frontier) {std::ofstream out(dest/"table.bin",std::ios::binary|std::ios::app); frontier->export_layers(out);}
         std::ofstream detail(dest/"candidates.tsv");
         detail<<"candidate\tradii\n";
         for (size_t i=0;i<candidates.size();++i) {
@@ -144,7 +155,7 @@ void fit(const Graph& g,Search& search,const fs::path& work,const fs::path& dest
     Count scanned=0;
     for (const auto& direction:p) scanned+=std::accumulate(direction.scans.begin(),direction.scans.end(),Count(0));
     stats<<"build_s\tindex_bytes\tcandidates\ttraining_s\tprobe_s\tchoose_s\tvalidation_s\tencode_s\tprobe_scans\n"
-         <<std::setprecision(12)<<build<<'\t'<<final.bytes()<<'\t'<<candidates.size()<<'\t'<<training<<'\t'<<probe<<'\t'
+         <<std::setprecision(12)<<build<<'\t'<<(final.bytes()+(frontier?frontier->extra_bytes():0))<<'\t'<<candidates.size()<<'\t'<<training<<'\t'<<probe<<'\t'
          <<choose<<'\t'<<validation<<'\t'<<encode<<'\t'<<scanned<<'\n';
     std::ofstream cfg(dest/"radii.tsv");
     cfg<<"root\tin\tout\n";
@@ -182,7 +193,7 @@ struct LookupPolicy : PlainSearch {
 };
 template<class Fn>
 void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count bytes,double setup,bool study=false,bool transfer=false,
-              Search* measured_search=nullptr,const HotIndex* index=nullptr) {
+              Search* measured_search=nullptr,const HotIndex* index=nullptr,FrontierStats* frontier_stats=nullptr,bool* replay=nullptr) {
     auto batch=khop_bench::measure(qs.size(),[&](size_t i){return fn(qs[i]).yes;});
     // Warmed search queues and touched graph pages are resident; no replay or
     // output buffers have been allocated yet.
@@ -194,6 +205,7 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
     }
     std::ofstream answers(dest/"answers.tsv");
     answers<<"yes\n";
+    if (replay) *replay=true;
     Count scans=0,certified=0;
     std::map<std::pair<int,std::string>,QueryGroup> groups;
     std::ofstream details;
@@ -251,9 +263,11 @@ void evaluate(const std::vector<Query>& qs,const fs::path& dest,Fn fn,Count byte
     std::ofstream out(dest/"query.tsv");
     out<<"queries\tbatch_ns\tfirst_ns\trepeats\tindex_bytes\tscans\tcertified_true\tsetup_s";
     if (measured_search) out<<"\tready_rss_kib";
+    if (frontier_stats) out<<"\tjumps\tfrontier_probes\tfrontier_enqueued";
     out<<'\n'<<qs.size()<<'\t'<<batch.median_ns<<'\t'<<batch.first_ns<<'\t'<<batch.repeats<<'\t'<<bytes<<'\t'
        <<scans<<'\t'<<certified<<'\t'<<std::setprecision(12)<<setup;
     if (measured_search) out<<'\t'<<ready_kib;
+    if (frontier_stats) out<<'\t'<<frontier_stats->jumps<<'\t'<<frontier_stats->probes<<'\t'<<frontier_stats->enqueued;
     out<<'\n';
 }
 int main(int argc,char** argv) {
@@ -271,11 +285,13 @@ int main(int argc,char** argv) {
     if (phase=="study-fit" || phase=="study-build") {
         bool limited=measure && (method=="adaptive-demand-3" || method=="uniform-global-3");
         if (limited) method.resize(method.size()-2);
+        bool frontier_budget=method=="frontier-budget";
+        if (frontier_budget) method="adaptive-demand";
         bool uniform=method=="uniform-global";
         if(!uniform && method.rfind("adaptive-",0)!=0) throw std::runtime_error("invalid study method");
         auto policy=uniform?std::string("global"):method.substr(9);
         fit(g,search,work,dest,uniform?"uniform":"adaptive",std::stoull(argv[8]),fixed_k,pool,
-            policy,phase=="study-build"?fs::path(argv[7]):fs::path{},true,limited);
+            policy,phase=="study-build"?fs::path(argv[7]):fs::path{},true,limited,frontier_budget);
         return 0;
     }
     if (phase=="fit") {
@@ -308,6 +324,19 @@ int main(int argc,char** argv) {
             if (measure) Profiles{}.swap(p);
             double setup=seconds(start);
             if(study) export_table(idx,dest/"table.bin");
+            if (method=="frontier-budget" || method=="frontier-fixed" || method=="frontier-off") {
+                FrontierSearch frontier(g,idx,method!="frontier-off");
+                double frontier_setup=seconds(start);
+                if (method!="frontier-off") {
+                    std::ofstream out(dest/"table.bin",std::ios::binary|std::ios::app);
+                    frontier.export_layers(out);
+                }
+                FrontierStats stats;
+                bool replay=false;
+                evaluate(qs,dest,[&](const Query& q){return frontier.query(q,replay?&stats:nullptr);},
+                         idx.bytes()+frontier.extra_bytes(),frontier_setup,true,false,&search,nullptr,&stats,&replay);
+                return 0;
+            }
             evaluate(qs,dest,[&](const Query& q){return idx.query(search,q);},idx.bytes(),setup,study,phase=="study-transfer",
                      measure?&search:nullptr,measure?&idx:nullptr);
         }

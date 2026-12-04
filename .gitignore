@@ -62,3 +62,7 @@ __pycache__/
 /build/
 /results/
 ._*
+
+!/output/frontier-resume/*/main.tsv
+!/output/frontier-resume/*/comparison.tsv
+!/output/frontier-resume/*/protocol.json
