@@ -1,27 +1,7 @@
-# Local configuration and working notes
 /.env
 /agent.md
 /plan.md
-
-# Local data and generated files
 /dataset/raw/
 /dataset/prepared/
 /cache/
 __pycache__/
-
-# Baseline run artifacts
-/output/baselines/**/runs/
-/output/baselines/**/methods/**/build.json
-/output/baselines/**/methods/**/query.json
-/output/baselines/**/answers.tsv
-/output/baselines/**/*.log
-/output/baselines/historical/row-capacity/*.bin
-/output/baselines/pressure/run.json
-/output/baselines/pressure/capacity/livejournal-pll.pid
-/output/baselines/pressure/methods/
-
-# WKRI receipts and local result links
-/output/baselines/wkri/**/receipt.json
-/output/baselines/wkri/**/peak_kib.txt
-/output/baselines/wkri/[lg]wkri/soc-LiveJournal1
-/output/baselines/wkri/[lg]wkri/soc-Pokec

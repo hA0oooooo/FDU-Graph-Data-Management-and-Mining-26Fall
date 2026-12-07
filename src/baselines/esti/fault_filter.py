@@ -1,19 +1,32 @@
 """Build an in-process fault-query prefilter from the pinned ESTI source."""
 
+import hashlib
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.request import urlretrieve
 
-from build import BUILD, REV, ensure_built
-
-LIBRARY = BUILD/"libesti-fault.so"
+BUILD = Path(__file__).resolve().parents[3] / "cache/esti"
+LIBRARY = BUILD / "libesti-fault.so"
+REV = "d893a28de9bf8f407ed24ebefc973f973be1e923"
+ARCHIVE_SHA = "02ac5b59e915fdcfde8dd7c30bcce5bcfbf92d4e72ab307aff2786684bf122f3"
 
 
 def build_library():
-    ensure_built()
+    BUILD.mkdir(parents=True, exist_ok=True)
+    archive = BUILD / "upstream.tar.gz"
+    if not archive.exists():
+        partial = BUILD / "upstream.part"
+        urlretrieve(f"https://codeload.github.com/YZ-Cai/ESTI/tar.gz/{REV}", partial)
+        if hashlib.sha256(partial.read_bytes()).hexdigest() != ARCHIVE_SHA:
+            raise ValueError("downloaded ESTI archive hash mismatch")
+        partial.replace(archive)
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != ARCHIVE_SHA:
+        raise ValueError("cached ESTI archive hash mismatch")
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         stage = Path(tmp)
-        upstream = BUILD/f"ESTI-{REV}"
+        subprocess.run(["tar", "-xzf", archive, "-C", stage], check=True)
+        upstream = stage / f"ESTI-{REV}"
         source = stage/"ESTI"
         source.mkdir()
         for name in ("ESTI.cpp", "data_structure.h", "query.cpp", "generate_DAG.cpp", "accelerateFELINE.cpp"):

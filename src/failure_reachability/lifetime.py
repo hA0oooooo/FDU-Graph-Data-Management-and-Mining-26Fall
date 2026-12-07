@@ -132,17 +132,12 @@ def main():
 
     os.sched_setaffinity(0, {args.cpu})
     CACHE.mkdir(parents=True, exist_ok=True)
-    work, edges, spec, _ = inputs(args.graph)
-    uniform = work/"benchmark-uniform.tsv"
-    sha = digest(uniform)
-    if sha != json.loads((work/"benchmark.json").read_text())["groups"]["uniform"]["sha256"]:
-        raise ValueError(f"uniform workload changed on {args.graph}")
+    uniform, edges, spec, sha = inputs(args.graph)
     eligible = sorted({int(r["s"]) for r in read_rows(uniform)})
     sources = random.Random(317).sample(eligible, BATCHES)
     limit = args.memory_gib * 1024**3
     library = args.esti.resolve()
-    compiler = ["g++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-Werror",
-                "-DHAVE_REPLACEMENT", "-DHAVE_ESTI"]
+    compiler = ["g++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-Werror"]
     sources_to_hash = [*HERE.glob("*.cpp"), *HERE.glob("*.hpp"), *HERE.glob("*.py"),
                        HERE.parent/"benchmark/graph.hpp", HERE.parent/"benchmark/common.py",
                        *(HERE.parent/"baselines/failure").glob("*.hpp"),
@@ -160,11 +155,11 @@ def main():
         subprocess.run([*compiler, HERE/"lifetime.cpp", "-o", binary, library,
                         "-Wl,-rpath,"+str(library.parent)], check=True)
         subprocess.run([binary, str(spec["nodes"]), edges, roots, stage, args.profile, str(BATCHES),
-                        str(REPEATS), "0", ",".join(METHODS), str(BATCH_SIZE)],
+                        str(REPEATS), str(BATCH_SIZE)],
                        check=True, preexec_fn=cap, env={**os.environ, "OMP_NUM_THREADS": "1"})
         dest = args.output/args.graph/"lifetime"
         summarize(stage/args.profile, dest, args.profile)
-        receipt = dict(graph=args.graph, graph_sha256=spec["graph_sha256"], workload_sha256=sha,
+        receipt = dict(graph=args.graph, graph_sha256=spec["edges_sha256"], workload_sha256=sha,
             edge_id_order="source-major CSR over normalized directed arcs", roots=sources, source_seed=317,
             profiles=[args.profile], warmup_seed_offset=15000, warmup_batches=BATCHES, batches=BATCHES,
             batch_size=BATCH_SIZE, balanced_sources=True, repeats=REPEATS,

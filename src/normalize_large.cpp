@@ -8,9 +8,8 @@
 #include <vector>
 
 int main(int argc, char** argv) {
-    if (argc != 5) return 2;
-    const bool gra = std::string(argv[1]) == "gra";
-    const size_t expected_edges = std::stoull(argv[2]);
+    if (argc != 4) return 2;
+    const size_t expected_edges = std::stoull(argv[1]);
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     // Pack (source, target) so one numeric sort produces lexicographic edge order.
@@ -18,17 +17,9 @@ int main(int argc, char** argv) {
     edges.reserve(expected_edges);
     std::vector<int32_t> dense;
     std::string line;
-    size_t declarations = 0, n_declared = 0;
     constexpr int32_t unseen = -1, present = -2;
-    if (gra) {
-        std::getline(std::cin, line);
-        if (line != "graph_for_greach") throw std::runtime_error("GRAIL format");
-        std::getline(std::cin, line);
-        n_declared = std::stoul(line);
-        dense.assign(n_declared, present);  // Includes declared isolated vertices.
-    }
     while (std::getline(std::cin, line)) {
-        if (!gra && (line.empty() || line[0] == '#')) continue;
+        if (line.empty() || line[0] == '#') continue;
         const char* p = line.data();
         const char* end = p + line.size();
         auto skip_space = [&]() {
@@ -38,7 +29,7 @@ int main(int argc, char** argv) {
             skip_space();
             uint32_t v;
             auto x = std::from_chars(p, end, v);
-            if (x.ec != std::errc() || v >= 100000000U || (gra && v >= n_declared))
+            if (x.ec != std::errc() || v >= 100000000U)
                 throw std::runtime_error("invalid vertex ID");
             p = x.ptr;
             if (v >= dense.size()) dense.resize(size_t(v) + 1, unseen);
@@ -46,27 +37,14 @@ int main(int argc, char** argv) {
             return v;
         };
         auto u = read_vertex();
-        if (gra) {
-            if (u != declarations++ || p == end || *p++ != ':')
-                throw std::runtime_error("invalid row");
-            skip_space();
-            while (p < end && *p != '#') {
-                edges.push_back((uint64_t(u) << 32) | read_vertex());
-                skip_space();
-            }
-            if (p == end || *p++ != '#') throw std::runtime_error("unterminated row");
-        } else {
-            edges.push_back((uint64_t(u) << 32) | read_vertex());
-        }
+        edges.push_back((uint64_t(u) << 32) | read_vertex());
         skip_space();
         if (p != end) throw std::runtime_error("trailing data");
     }
-    if (gra && (declarations != n_declared))
-        throw std::runtime_error("missing declared vertices");
     const auto rows = edges.size();
     std::sort(edges.begin(), edges.end());
     edges.erase(std::unique(edges.begin(), edges.end()), edges.end());
-    std::ofstream nodes(argv[4]), out(argv[3]);
+    std::ofstream nodes(argv[3]), out(argv[2]);
     nodes.exceptions(std::ios::badbit | std::ios::failbit);
     out.exceptions(std::ios::badbit | std::ios::failbit);
     nodes << "dense_id\tsnap_id\n";  // Same two-column schema as the original loader.

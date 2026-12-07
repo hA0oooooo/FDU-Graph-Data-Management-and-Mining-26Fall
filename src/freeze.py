@@ -1,4 +1,4 @@
-"""Acquire and freeze additional directed graphs from the research catalogue."""
+"""Prepare the frozen SNAP graphs for the single-edge-failure benchmark."""
 import argparse
 import hashlib
 import json
@@ -26,23 +26,15 @@ def freeze(name, binary, stage):
         subprocess.run(["gzip", "-t", partial], check=True)
         partial.replace(raw)
     frozen = ROOT / "frozen" / (name + ".json")
-    expected = json.loads(frozen.read_text()) if frozen.exists() else None
+    expected = json.loads(frozen.read_text())
     raw_sha = digest(raw)
-    if expected and raw_sha != expected["raw_sha256"]:
+    if raw_sha != expected["raw_sha256"]:
         raise ValueError(f"{name}: raw archive hash differs from frozen version")
-    # gzip -dc verifies the trailer CRC/length; for the tar case check the
-    # entire stream also, since only one graph member is passed to the builder.
-    if "member" in spec:
-        subprocess.run(["gzip", "-t", raw], check=True)
-        extract = ["tar", "-xOzf", raw, spec["member"]]
-        fmt = "gra"
-    else:
-        extract = ["gzip", "-dc", raw]
-        fmt = "edges"
+    extract = ["gzip", "-dc", raw]
     edges = stage / (name + ".edges")
     nodes = stage / (name + ".nodes.tsv")
     with subprocess.Popen(extract, stdout=subprocess.PIPE) as dec:
-        normalized = subprocess.run([binary, fmt, str(spec["edges"]), edges, nodes],
+        normalized = subprocess.run([binary, str(spec["edges"]), edges, nodes],
                                     stdin=dec.stdout, capture_output=True, text=True, check=True)
         dec.stdout.close()
         if dec.wait():
@@ -54,12 +46,8 @@ def freeze(name, binary, stage):
                   isolated=isolated, raw_bytes=raw.stat().st_size, raw_sha256=raw_sha,
                   edges_bytes=edges.stat().st_size, edges_sha256=digest(edges),
                   node_map_sha256=digest(nodes))
-    if expected and expected != record:
+    if expected != record:
         raise ValueError(f"{name}: normalized graph differs from frozen record")
-    frozen.parent.mkdir(exist_ok=True)
-    staged_record = stage / (name + ".json")
-    staged_record.write_text(json.dumps(record, indent=2) + "\n")
-    staged_record.replace(frozen)
     nodes.replace(ROOT / "prepared" / nodes.name)
     edges.replace(ROOT / "prepared" / edges.name)
     print(name, n, m, record["edges_sha256"], flush=True)

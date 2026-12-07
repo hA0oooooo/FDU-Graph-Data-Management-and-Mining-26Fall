@@ -1,7 +1,6 @@
 #include "../src/failure_reachability/rank.hpp"
 #include <iostream>
 #include <random>
-#include "../src/baselines/failure/es_tree.hpp"
 
 using namespace failure_reach;
 
@@ -99,19 +98,14 @@ int main() {
                 for (int k = 0; k <= max_hops; ++k)
                     assert(compact.allows(v,std::numeric_limits<Edge>::max(),k)
                         == ordinary.run({s,v,k,-1}).yes);
-            fault_baseline::BoundedESTree es(g,s,max_hops);
-            // Revisit previous failures after intervening deletions and restores.
-            for (size_t event=0; event<edges.size()*2; ++event) {
-                Edge e=event<edges.size() ? event : edges.size()*2-1-event;
+            for (Edge e=0; e<edges.size(); ++e) {
                 auto [failed_s,failed_t] = edges[e];
-                es.exclude(failed_s,failed_t,e);
                 const auto d=distances<n>(edges,s,e);
                 for (Node t = 0; t < n; ++t) for (int k = 0; k <= max_hops; ++k) {
                     bool expected = d[t] >= 0 && d[t] <= k;
                     assert(expected == truth.at(t,k).allows(e));
                     assert(expected == direct.allows({s,t,k,failed_s,failed_t,e}));
                     assert(expected == search.run({s,t,k,failed_s,failed_t,e},true));
-                    assert(expected == (es.distance(t)<=unsigned(k)));
                     ++checked;
                 }
             }
