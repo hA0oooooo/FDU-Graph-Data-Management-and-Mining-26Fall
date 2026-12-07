@@ -1,0 +1,7 @@
+profile	method	status	cold_repeats	hot_repeats	queries
+uniform	direct-rank	verified	5	5	1032
+uniform	ssrp-separator	verified	5	5	1032
+uniform	dso-near-tail	verified	5	5	1032
+uniform	esti-filter	verified	5	5	1032
+uniform	double-witness	verified	5	5	1032
+uniform	cached-bfs	verified	5	5	1032

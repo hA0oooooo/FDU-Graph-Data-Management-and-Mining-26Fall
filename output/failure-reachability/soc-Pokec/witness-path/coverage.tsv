@@ -1,0 +1,7 @@
+profile	method	status	cold_repeats	hot_repeats	queries
+witness-path	direct-rank	verified	5	5	1032
+witness-path	ssrp-separator	verified	5	5	1032
+witness-path	dso-near-tail	verified	5	5	1032
+witness-path	esti-filter	verified	5	5	1032
+witness-path	double-witness	verified	5	5	1032
+witness-path	cached-bfs	verified	5	5	1032

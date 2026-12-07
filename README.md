@@ -1,23 +1,27 @@
-# FDU Graph Data Management and Mining
+# 限跳单边故障可达性
 
-静态有向图上的精确 K-hop 可达性研究，包含九类基础对照、ULKR 和 WKRI 系列的有向特例，以及按需分层距离索引。根据搜索中的剩余跳数，分别为关键点的入向、出向确定预处理深度，并在原图上保证精确查询
+给定静态有向无权图、固定源点集合和每次查询指定的一条失效边，精确判断源点能否在 $k$ 跳内到达目标。direct-rank 将能改变答案的失效边及其有效阈值存成索引，一份索引服务多个目标和跳数阈值
 
-| 目录 | 内容 |
+在 7 张真实图、3 种故障负载上，候选在 19/21 组热查询最快，21/21 组进入辅助索引空间与热查询延迟的帕累托前沿。计入建索引后，1,032 条请求的短负载在 4/21 组更快。[方法与逐图结果](docs/research/failure-reachability.md)
+
+##### 目录
+
+| 位置 | 内容 |
 | --- | --- |
-| `src/` | 算法实现、数据处理和实验入口 |
-| `dataset/` | 图数据清单及冻结查询 |
-| `docs/` | 基线、评测规范、研究分析和使用说明 |
-| `tests/` | 独立正确性测试与实验复查 |
-| `output/` | 按方法与实验用途保存的结果表 |
+| [src/failure_reachability/](src/failure_reachability/) | 候选索引、公共计时程序和实验入口 |
+| [src/baselines/](src/baselines/) | 基线和作者实现适配 |
+| [dataset/](dataset/) | 图身份、来源和冻结查询 |
+| [output/failure-reachability/](output/failure-reachability/) | 验收覆盖、冷启动、热查询及逐轮记录 |
+| [tests/](tests/) | 删边后限跳可达性与替代距离核验 |
 
-在 Linux 的仓库根目录运行。需要 Python 3.11 以上、GCC、GNU time、prlimit 和数据准备工具
+##### 复查实验
 
-```sh
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 tests/check_radius_benchmark.py
-python3 src/run_baselines.py wiki-Vote
-```
+在 Linux 仓库根目录执行。需要 Python 3.11+、GCC（支持 C++20），按[数据准备说明](docs/workflow/datasets.md#数据准备)生成对应原图的规范边表。以下命令复跑 email-Eu-core 的独立路径故障组，将复跑输出写入缓存目录
 
-已在 15 张图上验证 193 项基线配置，其余两项 K-Reach 配置有容量证明。自适应、统一半径与双向 BFS 已在全部 15 张图完成五对部署，构建消融与新源点另按各自图集评估。公开结果和冻结查询可直接复核。重新构建索引需要按数据说明准备原图。正式结果可直接查看[基线覆盖](output/baselines/coverage.tsv)、[九类方法排名](output/baselines/ranking/metrics.tsv)和[15 图配对实测](output/adaptive-radius/coverage/main.tsv)、[ULKR](output/baselines/ulkr/main.tsv)、[GWKRI 与 LWKRI](output/baselines/wkri/main.tsv)、[Scalable K-Reach 混合查询](output/baselines/scalable/mixed.tsv)及[不同预算与查询量的对比](output/adaptive-radius/benchmark/comparison.tsv)。原始图、编译缓存与机器专用回执保留本地
+~~~sh
+python3 src/baselines/esti/fault_filter.py
+python3 src/failure_reachability/compact_eval.py --jobs 1 --graph email-Eu-core \
+  --profile independent-path --output cache/failure-reachability/recheck
+~~~
 
-[最终方法与结果](docs/research/hotspot-distance-index.md) · [目录与运行入口](docs/workflow/layout.md) · [数据集](docs/workflow/datasets.md) · [九类基线](docs/baselines/overview.md) · [评测标准](docs/workflow/evaluation.md) · [前期方法](docs/research/adaptive-radius.md)
+完整复跑用同一入口，去掉图和负载筛选，指定单独的 `--output`。默认入口检查并续跑正式结果目录中的缺失组

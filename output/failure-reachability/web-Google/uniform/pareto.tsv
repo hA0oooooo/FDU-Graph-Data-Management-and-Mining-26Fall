@@ -1,0 +1,7 @@
+profile	k	method	queries	index_bytes	workspace_bytes	query_ns	p50_batch_us	p95_batch_us	peak_kib	pareto
+uniform	0	direct-rank	1032	3079264	86	21.56008	1.703	2.684	197688	True
+uniform	0	ssrp-separator	1032	42588480	86	25.53391	2.21	2.865	197688	False
+uniform	0	dso-near-tail	1032	42588480	86	26.85465	2.299	3.123	197688	False
+uniform	0	esti-filter	1032	286706852	7465506	81809.78198	65.889	58418.301	406584	False
+uniform	0	double-witness	1032	273661544	7005926	29.33624	2.613	3.166	321336	False
+uniform	0	cached-bfs	1032	776	7022310	1976.95543	62.368	744.342	197688	True

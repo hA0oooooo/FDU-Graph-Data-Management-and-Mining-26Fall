@@ -1,0 +1,7 @@
+profile	method	status	cold_repeats	hot_repeats	queries
+independent-path	direct-rank	verified	5	5	1032
+independent-path	ssrp-separator	verified	5	5	1032
+independent-path	dso-near-tail	verified	5	5	1032
+independent-path	esti-filter	verified	5	5	1032
+independent-path	double-witness	verified	5	5	1032
+independent-path	cached-bfs	verified	5	5	1032
