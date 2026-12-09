@@ -215,7 +215,7 @@ class ShortSeparatorSSRP {
 public:
     ShortSeparatorSSRP(const Graph& g,Node source):ball(g,source),position(g.n),marked(g.n),solved(g.n) {}
 
-    ReplacementTable build() {
+    ReplacementTable build(std::vector<Node>* reached=nullptr) {
         ShortProblem whole;
         const auto& out=ball.graph.side[1];
         whole.nodes.reserve(ball.tree.queue.size());
@@ -228,6 +228,7 @@ public:
             }
         }
         solve(std::move(whole));
+        if (reached) *reached=std::move(ball.tree.queue);
         return std::move(ball.index);
     }
 };
@@ -313,7 +314,7 @@ public:
     NearTailDSO(const Graph& g,Node source):ball(g,source),without_tail(ball.tree.queue.size()),
         last_seen(ball.tree.queue.size()),suffix(ball.tree.queue.size()) {}
 
-    ReplacementTable build() {
+    ReplacementTable build(std::vector<Node>* reached=nullptr) {
         for (Node tail:ball.tree.queue) {
             const auto& children=ball.children[ball.index.rank[tail]];
             bool needed=std::any_of(children.begin(),children.end(),[&](Node v){return !ball.tree.alternate[v];});
@@ -341,6 +342,7 @@ public:
                 }
             }
         }
+        if (reached) *reached=std::move(ball.tree.queue);
         return std::move(ball.index);
     }
 };

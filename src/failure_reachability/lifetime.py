@@ -120,6 +120,31 @@ def summarize(directory, dest, profile):
     publish(dest/"hot-repeats.tsv", raw_hot)
 
 
+COMPILER = ("g++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-Werror")
+ESTI_REVISION = "d893a28de9bf8f407ed24ebefc973f973be1e923"
+
+
+def run_identity(library):
+    files = [HERE/name for name in ("lifetime.cpp", "lifetime.py", "compact_eval.py",
+                                     "rank.hpp", "compact.hpp", "algorithm.hpp")]
+    files.extend((HERE.parent/"benchmark"/name) for name in ("graph.hpp", "common.py"))
+    files.extend((HERE.parent/"baselines/failure").glob("*.hpp"))
+    files.extend((HERE.parent/"baselines/esti").glob("fault_filter.*"))
+    return dict(
+        compiler=subprocess.check_output(["g++", "-dumpfullversion"], text=True).strip(),
+        compiler_flags=list(COMPILER[1:]),
+        code={str(p.relative_to(ROOT)): digest(p) for p in sorted(files)},
+        esti_filter=dict(library_sha256=digest(library), source_revision=ESTI_REVISION),
+    )
+
+
+def input_identity(uniform, spec, sha):
+    eligible = sorted({int(r["s"]) for r in read_rows(uniform)})
+    return dict(graph_sha256=spec["edges_sha256"], workload_sha256=sha,
+                roots=random.Random(317).sample(eligible, BATCHES), source_seed=317,
+                warmup_seed_offset=15000, warmup_batches=BATCHES)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", required=True, type=int)
@@ -133,16 +158,10 @@ def main():
     os.sched_setaffinity(0, {args.cpu})
     CACHE.mkdir(parents=True, exist_ok=True)
     uniform, edges, spec, sha = inputs(args.graph)
-    eligible = sorted({int(r["s"]) for r in read_rows(uniform)})
-    sources = random.Random(317).sample(eligible, BATCHES)
+    data = input_identity(uniform, spec, sha)
     limit = args.memory_gib * 1024**3
     library = args.esti.resolve()
-    compiler = ["g++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-Werror"]
-    sources_to_hash = [*HERE.glob("*.cpp"), *HERE.glob("*.hpp"), *HERE.glob("*.py"),
-                       HERE.parent/"benchmark/graph.hpp", HERE.parent/"benchmark/common.py",
-                       *(HERE.parent/"baselines/failure").glob("*.hpp"),
-                       *(HERE.parent/"baselines/esti").glob("fault_filter.*")]
-    fingerprints = {str(p.relative_to(ROOT)): digest(p) for p in sorted(sources_to_hash)}
+    identity = run_identity(library)
 
     def cap():
         resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
@@ -151,22 +170,20 @@ def main():
     with tempfile.TemporaryDirectory(dir=CACHE) as workspace:
         stage = Path(workspace)
         binary, roots = stage/"lifetime", stage/"roots"
-        roots.write_text("".join(f"{s}\n" for s in sources))
-        subprocess.run([*compiler, HERE/"lifetime.cpp", "-o", binary, library,
+        roots.write_text("".join(f"{s}\n" for s in data["roots"]))
+        subprocess.run([*COMPILER, HERE/"lifetime.cpp", "-o", binary, library,
                         "-Wl,-rpath,"+str(library.parent)], check=True)
         subprocess.run([binary, str(spec["nodes"]), edges, roots, stage, args.profile, str(BATCHES),
                         str(REPEATS), str(BATCH_SIZE)],
                        check=True, preexec_fn=cap, env={**os.environ, "OMP_NUM_THREADS": "1"})
         dest = args.output/args.graph/"lifetime"
         summarize(stage/args.profile, dest, args.profile)
-        receipt = dict(graph=args.graph, graph_sha256=spec["edges_sha256"], workload_sha256=sha,
-            edge_id_order="source-major CSR over normalized directed arcs", roots=sources, source_seed=317,
-            profiles=[args.profile], warmup_seed_offset=15000, warmup_batches=BATCHES, batches=BATCHES,
-            batch_size=BATCH_SIZE, balanced_sources=True, repeats=REPEATS,
-            memory_cap_bytes=limit, threads=1, replacement_methods=list(METHODS),
-            compiler=subprocess.check_output(["g++","-dumpfullversion"], text=True).strip(),
-            compiler_flags=compiler[1:], code=fingerprints,
-            esti_filter=dict(library_sha256=digest(library), source_revision="d893a28de9bf8f407ed24ebefc973f973be1e923"))
+        receipt = dict(graph=args.graph, **data, **identity,
+            edge_id_order="source-major CSR over normalized directed arcs",
+            profiles=[args.profile], batches=BATCHES, batch_size=BATCH_SIZE,
+            balanced_sources=True, repeats=REPEATS, memory_cap_bytes=limit, threads=1,
+            replacement_methods=list(METHODS), binary_sha256=digest(binary),
+            base_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, cwd=ROOT).strip())
         (dest/"protocol.json").write_text(json.dumps(receipt, indent=2)+"\n")
 
 

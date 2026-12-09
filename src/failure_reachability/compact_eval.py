@@ -14,14 +14,14 @@ import sys
 from time import monotonic
 
 from lifetime import (BATCHES, BATCH_SIZE, CACHE, GRAPHS, HERE, METHODS, OUTPUT, PROFILES,
-                      REPEATS, REQUESTS, ROOT, publish, read_rows)
+                      REPEATS, REQUESTS, ROOT, input_identity, inputs, publish, read_rows, run_identity)
 
 
 def cell_path(graph, profile, output):
     return output / graph / profile
 
 
-def verified(path, graph, profile, memory):
+def verified(path, graph, profile, memory, identity):
     coverage = path / "coverage.tsv"
     if not coverage.is_file():
         return False
@@ -32,6 +32,8 @@ def verified(path, graph, profile, memory):
             graph, [profile], list(METHODS), BATCHES, BATCH_SIZE, REPEATS,
             True, memory * 1024**3):
         return False
+    if not protocol.get("binary_sha256") or any(protocol.get(k)!=v for k,v in identity.items()):
+        return False
     rows = read_rows(coverage)
     return len(rows) == len(METHODS) and {row["method"] for row in rows} == set(METHODS) and all(
         row["status"] == "verified" and int(row["cold_repeats"]) == REPEATS
@@ -40,9 +42,9 @@ def verified(path, graph, profile, memory):
     )
 
 
-def run_cell(graph, profile, cpu, library, memory, output):
+def run_cell(graph, profile, cpu, library, memory, output, identity):
     path = cell_path(graph, profile, output)
-    if verified(path, graph, profile, memory):
+    if verified(path, graph, profile, memory, identity):
         return "verified"
     temporary = CACHE / "working" / graph / profile
     log = CACHE / "logs" / graph / f"{profile}.log"
@@ -61,7 +63,7 @@ def run_cell(graph, profile, cpu, library, memory, output):
                 "--memory-gib", str(memory), "--output", str(temporary),
             ], stdout=handle, stderr=subprocess.STDOUT)
         if result.returncode == 0:
-            if verified(candidate, graph, profile, memory):
+            if verified(candidate, graph, profile, memory, identity):
                 if path.exists():
                     shutil.rmtree(path)
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,18 +109,24 @@ def main():
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--memory-gib", type=int, choices=(48, 96), default=48)
     parser.add_argument("--esti", type=Path, default=ROOT / "cache/esti/libesti-fault.so")
-    parser.add_argument("--output", type=Path, default=OUTPUT,
+    parser.add_argument("--output", type=Path, default=CACHE / "run",
                         help="write a separate reproduction run")
     parser.add_argument("--graph", choices=GRAPHS)
     parser.add_argument("--profile", choices=PROFILES)
     args = parser.parse_args()
     output = args.output.resolve()
-    if (args.graph or args.profile) and output == OUTPUT:
-        parser.error("select a separate --output when running a subset")
+    if output == OUTPUT or OUTPUT in output.parents:
+        parser.error("choose a separate --output for the new measurements")
     cells = tuple(product((args.graph,) if args.graph else GRAPHS,
                           (args.profile,) if args.profile else PROFILES))
     if not args.esti.is_file():
         parser.error("build the ESTI adapter with src/baselines/esti/fault_filter.py")
+    library = args.esti.resolve()
+    runner = run_identity(library)
+    identities = {}
+    for graph in dict.fromkeys(graph for graph, _ in cells):
+        uniform, _, spec, sha = inputs(graph)
+        identities[graph] = {**runner, **input_identity(uniform, spec, sha)}
     allowance = next(int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
                      if line.startswith("MemAvailable:")) // 1024**2
     cpus = physical_cpus()[:min(args.jobs, max(1, (allowance - 32) // args.memory_gib))]
@@ -129,7 +137,7 @@ def main():
     with (CACHE / "compact.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         results = {(g, p): "verified" for g, p in cells
-                   if verified(cell_path(g, p, output), g, p, args.memory_gib)}
+                   if verified(cell_path(g, p, output), g, p, args.memory_gib, identities[g])}
         remaining = [cell for cell in cells if cell not in results]
         summarize(results, cells, output)
         print(f"{len(remaining)} remaining groups, {len(cpus)} workers", flush=True)
@@ -140,7 +148,7 @@ def main():
         def run(cell):
             cpu = idle.get()
             try:
-                return run_cell(*cell, cpu, args.esti.resolve(), args.memory_gib, output)
+                return run_cell(*cell, cpu, library, args.memory_gib, output, identities[cell[0]])
             finally:
                 idle.put(cpu)
 

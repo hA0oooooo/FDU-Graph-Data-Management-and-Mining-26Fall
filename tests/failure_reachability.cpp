@@ -68,7 +68,69 @@ void check_frontier_bound() {
              <<queries<<" four-vertex fault queries\n";
 }
 
+void compare_layouts(const Graph& g,Node source,int cap,const CompactTable& truth,
+                     RankBuilder& full,RankBuilder& dense,RankBuilder& dense_delta,RankBuilder& skip) {
+    const auto sparse_full=full.build<false>(source,cap);
+    const auto dense_full=dense.build<false,true>(source,cap);
+    const auto dense_changes=dense_delta.build<true,true>(source,cap);
+    const auto empty=skip.build<true,false,true>(source,cap);
+    for (const RankRow* candidate : {&sparse_full,&dense_full,&dense_changes,&empty}) {
+        for (Node v=0; v<g.n; ++v) {
+            const auto* actual=candidate->lookup(v);
+            const auto& expected=truth.rows[v];
+            assert(bool(actual)==(expected.first!=unreachable));
+            if (!actual) continue;
+            assert(actual->first==expected.first);
+            for (int k=0; k<=cap; ++k) assert(equivalent(actual->at(k),expected.at(k)));
+        }
+    }
+}
+
+void check_query_contract() {
+    Graph graph(3,{{0,1}});
+    RankBuilder builder(graph);
+    auto rejects = [](auto call) {
+        try { call(); } catch (const std::out_of_range&) { return true; }
+        return false;
+    };
+    assert(rejects([&] { builder.build(3,2); }));
+    assert(rejects([&] { builder.build(0,-1); }));
+    assert(rejects([&] { builder.build(0,7); }));
+    for (int cap : {0,1,2,4,6}) {
+        auto row=builder.build(0,cap);
+        assert(row.allows({0,0,0,0,1,0}));
+        assert(!row.allows({0,1,cap,0,1,0}));
+        assert(!row.allows({0,2,cap,0,1,0}));
+        assert(rejects([&] { row.allows({0,1,cap+1,0,1,0}); }));
+        assert(rejects([&] { row.allows({0,1,-1,0,1,0}); }));
+        assert(rejects([&] { row.allows({1,1,0,0,1,0}); }));
+        assert(rejects([&] { row.allows({0,3,0,0,1,0}); }));
+        assert(rejects([&] { row.allows({0,1,0,0,1,1}); }));
+    }
+}
+
 int main() {
+    check_query_contract();
+    // Two equal witnesses to 3, and a later bypass for the direct link to 5.
+    const std::vector<std::pair<Node,Node>> bypass{
+        {0,1},{0,2},{0,5},{1,3},{2,3},{3,4},{4,5}
+    };
+    Graph bounded(6,bypass);
+    RankBuilder limits(bounded), full_limits(bounded), dense_limits(bounded),
+        dense_changes(bounded), empty_limits(bounded);
+    for (int cap=0; cap<=max_hops; ++cap) {
+        const auto direct=limits.build(0,cap);
+        compare_layouts(bounded,0,cap,milestones(bounded,0,cap,true),
+            full_limits,dense_limits,dense_changes,empty_limits);
+        for (Edge edge=0; edge<bypass.size(); ++edge) {
+            auto [u,v]=bypass[edge];
+            const auto expected=distances<6>(bypass,0,edge);
+            for (Node t=0; t<bounded.n; ++t)
+                for (int k=0; k<=cap; ++k)
+                    assert(direct.allows({0,t,k,u,v,edge})==(expected[t]>=0 && expected[t]<=k));
+        }
+    }
+
     std::mt19937 rng(359);
     size_t checked = 0;
     for (unsigned sample = 0; sample < 100; ++sample) {
@@ -80,7 +142,7 @@ int main() {
         edges.erase(std::unique(edges.begin(),edges.end()),edges.end());
         Graph g(n,edges);
         Search search(g);
-        RankBuilder rank(g);
+        RankBuilder rank(g), full(g), dense(g), dense_delta(g), skip(g);
         for (Node s = 0; s < n; ++s) {
             const auto truth = propagate(g,s,max_hops,SWEEP);
             assert(equal(truth,propagate(g,s,max_hops,CHANGES)));
@@ -89,6 +151,7 @@ int main() {
             const auto direct = rank.build(s,max_hops);
             const auto compact = milestones(g,s,max_hops,true);
             assert(equal(compact,milestones(g,s,max_hops,false)));
+            compare_layouts(g,s,max_hops,compact,full,dense,dense_delta,skip);
             assert(equal(compact,repair<CompactTable>(g,Tree(g,s,max_hops),max_hops)));
             for (Node v = 0; v < n; ++v)
                 for (int k = 0; k <= max_hops; ++k)
@@ -119,7 +182,7 @@ int main() {
         auto compact = sparse.build(source,max_hops);
         assert(!compact.masks.empty());
         for (Node v = 0; v < blocks.n; ++v) for (int k = 0; k <= max_hops; ++k) {
-            for (Edge e = 0; e <= blocks.side[1].neighbors.size(); ++e) {
+            for (Edge e = 0; e < blocks.side[1].neighbors.size(); ++e) {
                 assert(compact.allows({source,v,k,0,0,e}) == expected.allows(v,e,k));
             }
         }
