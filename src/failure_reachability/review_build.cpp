@@ -1,5 +1,5 @@
 #include "rank.hpp"
-#include "../baselines/failure/replacement.hpp"
+#include "../baselines/failure/subtree.hpp"
 #include <filesystem>
 #include <iostream>
 #include <sys/resource.h>
@@ -59,8 +59,8 @@ uint64_t canonical(const std::vector<RankRow>& rows) {
     return digest;
 }
 
-const std::array<std::string,7> methods{
-    "sparse-full","sparse-delta","dense-full","dense-delta","sparse-empty","ssrp","dso"
+const std::array<std::string,8> methods{
+    "sparse-full","sparse-delta","dense-full","dense-delta","sparse-empty","ssrp","dso","subtree"
 };
 
 template<bool Measure>
@@ -88,8 +88,11 @@ void build(const Graph& graph,const std::vector<Node>& sources,int method,int ro
         for (Node s : sources) {
             auto before = Clock::now();
             std::vector<Node> reached;
-            auto distances = method==5 ? fault_baseline::ShortSeparatorSSRP(graph,s).build(&reached) :
-                                         fault_baseline::NearTailDSO(graph,s).build(&reached);
+            auto distances = [&] {
+                if (method==5) return fault_baseline::ShortSeparatorSSRP(graph,s).build(&reached);
+                if (method==6) return fault_baseline::NearTailDSO(graph,s).build(&reached);
+                return fault_baseline::SubtreeSSRP(graph,s).build(&reached);
+            }();
             auto encoded = Clock::now();
             rows.push_back(encode_replacements(graph,s,distances,reached));
             replacement += encoded-before;

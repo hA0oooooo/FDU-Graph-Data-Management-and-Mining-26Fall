@@ -226,7 +226,8 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     engine={}
     sources=[HERE / "review_eval.py", HERE / "rank.hpp", HERE / "compact.hpp", HERE / "algorithm.hpp",
-             Path("src/benchmark/graph.hpp"), Path("src/baselines/failure/replacement.hpp")]
+             Path("src/benchmark/graph.hpp"), Path("src/baselines/failure/replacement.hpp"),
+             Path("src/baselines/failure/subtree.hpp")]
     for name in ("build","queries"):
         source=HERE / f"review_{name}.cpp"
         sources.append(source)
