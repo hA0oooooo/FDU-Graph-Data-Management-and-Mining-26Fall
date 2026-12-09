@@ -1,0 +1,5 @@
+graph	method	requests	setup_ns	query_ns	index_bytes	serialized_bytes
+email-Eu-core	build	5000	3544104	243389	420800	419152
+email-Eu-core	load	5000	226298	240920	420800	419152
+cit-Patents	build	5000	9700851	158769	11381664	11380016
+cit-Patents	load	5000	10055452	142680	11381664	11380016

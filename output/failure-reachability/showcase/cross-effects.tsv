@@ -1,0 +1,9 @@
+graph	cohort	profile	queries	flips	direct_build_ms	fastest_alternative_build	paired_build_speedup	fastest_alternative_total	paired_total_speedup	direct_total_leading_rounds	direct_hot_ns	fastest_alternative_hot	fastest_alternative_hot_ns
+soc-LiveJournal1	random-holdout	flip-50	96	48	2136.992	subtree-repair	3.505	subtree-repair	3.505	5	29.292	subtree-repair	28.083
+soc-LiveJournal1	random-holdout	natural	512	0	2099.346	subtree-repair	3.517	subtree-repair	3.516	5	20.826	ssrp-separator	19.193
+soc-Pokec	random-holdout	flip-50	382	192	3105.713	subtree-repair	4.164	subtree-repair	4.163	5	29.369	dso-near-tail	35.887
+soc-Pokec	random-holdout	natural	1000	0	3947.89	subtree-repair	3.97	subtree-repair	3.97	5	25.803	ssrp-separator	36.248
+web-BerkStan	random-holdout	flip-50	312	156	8.708	subtree-repair	2.951	subtree-repair	2.947	5	36.497	ssrp-separator	33.452
+web-BerkStan	random-holdout	natural	1000	0	9.022	subtree-repair	2.987	subtree-repair	2.983	5	15.641	ssrp-separator	13.725
+wiki-Talk	random-holdout	natural	1000	0	11.782	dso-near-tail	2.845	dso-near-tail	2.843	5	14.763	subtree-repair	7.447
+wiki-Talk	wiki-active-support	flip-50	192	96	1056.358	subtree-repair	1.632	subtree-repair	1.632	5	25.536	ssrp-separator	33.479

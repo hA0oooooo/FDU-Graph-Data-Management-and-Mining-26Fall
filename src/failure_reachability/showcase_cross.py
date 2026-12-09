@@ -17,10 +17,10 @@ from review_eval import MEMORY, ROOT, digest, records, run, write_rows
 
 
 GRAPHS = {
-    "web-BerkStan": (15, 1_000, 71291),
-    "soc-Pokec": (31, 1_000, 71323),
-    "wiki-Talk": (39, 1_000, 71347),
-    "soc-LiveJournal1": (43, 512, 71389),
+    "web-BerkStan": (1_000, 71291),
+    "soc-Pokec": (1_000, 71323),
+    "wiki-Talk": (1_000, 71347),
+    "soc-LiveJournal1": (512, 71389),
 }
 ROUNDS = 5
 WARM = 64
@@ -179,8 +179,8 @@ def describe(error):
     return str(error).replace(str(ROOT), ".")
 
 
-def graph_experiment(output, graph, sources, bench, generator):
-    cpu, natural_target, seed = GRAPHS[graph]
+def graph_experiment(output, graph, sources, bench, generator, cpu):
+    natural_target, seed = GRAPHS[graph]
     directory = output / graph / "group-1"
     directory.mkdir(parents=True)
     elapsed_from = time.monotonic()
@@ -256,14 +256,26 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("cache/failure-reachability/showcase/cross"))
     parser.add_argument("--graphs", choices=GRAPHS, nargs="+", default=list(GRAPHS))
     parser.add_argument("--live-roots", choices=(1, 4), type=int, default=1)
+    parser.add_argument("--cpus", nargs="+", type=int,
+                        help="one Linux CPU ID per selected graph, on distinct physical cores")
     args = parser.parse_args()
 
     requested = list(dict.fromkeys(args.graphs))
-    cpu_set = {GRAPHS[g][0] for g in requested}
-    physical = {Path(f"/sys/devices/system/cpu/cpu{cpu}/topology/thread_siblings_list").read_text()
-                for cpu in cpu_set}
-    if not cpu_set <= os.sched_getaffinity(0) or len(physical) != len(cpu_set):
-        raise ValueError("required distinct physical CPUs are unavailable")
+    available = sorted(os.sched_getaffinity(0))
+    topology = {
+        cpu: Path(f"/sys/devices/system/cpu/cpu{cpu}/topology/thread_siblings_list").read_text().strip()
+        for cpu in available
+    }
+    representative_cpu = {}
+    for cpu, core in topology.items():
+        representative_cpu.setdefault(core, cpu)
+    cpus = args.cpus if args.cpus is not None else list(representative_cpu.values())[:len(requested)]
+    if len(cpus) != len(requested) or any(cpu not in topology for cpu in cpus):
+        parser.error("provide one available CPU per selected graph")
+    physical = {topology[cpu] for cpu in cpus}
+    if len(physical) != len(cpus):
+        parser.error("selected CPUs must be on distinct physical cores")
+    graph_cpus = dict(zip(requested, cpus))
 
     output = ROOT / args.out
     output.mkdir(parents=True)
@@ -278,13 +290,15 @@ def main():
         raise ValueError("launch a checkout containing the frozen benchmark driver")
     protocol.update(launcher_sha256=digest(archive), source_count={g: args.live_roots
         if g == "soc-LiveJournal1" else 4 for g in requested}, warmup_queries=WARM,
-        graphs=requested, method_suite="indexed", repeats=ROUNDS, graph_budget_seconds=GRAPH_BUDGET,
-        profile_timeout_seconds=600, workload_timeout_seconds=420)
+        graphs=requested, cpus=graph_cpus, method_suite="indexed", repeats=ROUNDS,
+        hot_phase="full workload replay after cold run and a disjoint 64-request warm-up",
+        graph_budget_seconds=GRAPH_BUDGET, profile_timeout_seconds=600, workload_timeout_seconds=420)
     write_evidence(output / "protocol.json", protocol)
 
     complete, receipts = [], []
     with ThreadPoolExecutor(max_workers=len(requested)) as executor:
-        jobs = [executor.submit(graph_experiment, output, g, protocol["source_count"][g], bench, generator)
+        jobs = [executor.submit(graph_experiment, output, g, protocol["source_count"][g],
+                                bench, generator, graph_cpus[g])
                 for g in requested]
         for job in as_completed(jobs):
             timings, receipt = job.result()

@@ -1,0 +1,5 @@
+graph	group	mixed_requests	flips	fault_keys	available	enumerated	seed
+email-Eu-core	1	7168	3584	2939	7298	7479	39624
+email-Eu-core	2	7700	3850	3388	7828	10622	39625
+web-Google	1	10000	5000	5418	59436	71384	39655
+web-Google	2	10000	5000	6103	65144	78419	39656

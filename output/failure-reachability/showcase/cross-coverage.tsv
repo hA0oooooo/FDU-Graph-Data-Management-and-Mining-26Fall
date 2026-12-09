@@ -1,0 +1,10 @@
+graph	cohort	profile	sources	status	queries	flips
+soc-LiveJournal1	random-holdout	flip-50	1	verified	96	48
+soc-LiveJournal1	random-holdout	natural	1	verified	512	0
+soc-Pokec	random-holdout	flip-50	4	verified	382	192
+soc-Pokec	random-holdout	natural	4	verified	1000	0
+web-BerkStan	random-holdout	flip-50	4	verified	312	156
+web-BerkStan	random-holdout	natural	4	verified	1000	0
+wiki-Talk	random-holdout	flip-50	4	unsupported-no-matched-queries	0	0
+wiki-Talk	random-holdout	natural	4	verified	1000	0
+wiki-Talk	wiki-active-support	flip-50	4	verified	192	96

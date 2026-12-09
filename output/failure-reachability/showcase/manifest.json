@@ -1,0 +1,39 @@
+{
+  "frozen_base": "0c408cf714690766caa8ef8b7c3a56109682f756",
+  "measurement": "Within graph and protocol; anchor source counts and profiles differ.",
+  "source_sha256": {
+    "cache/failure-reachability/break-even/curves/summary.tsv": "d7bca5e6a6d783ec35e4042c22e7329bd764da9ec6687171ec04c37fe263dbe6",
+    "cache/failure-reachability/showcase/cross/summary.tsv": "ad8a5e1307ef1f14af029a483cb7095f121bf26c6fc1bc98e1d28c90a0a0ecd0",
+    "cache/failure-reachability/showcase/cross/wiki-active-support/summary.tsv": "7e4996ef2e7377c84ca96fc8b911a091c7e08c7b78ead169f6af1a4dc5d77234",
+    "cache/failure-reachability/showcase/cross/coverage.tsv": "c1867f2ac5579d2c0ed5049456214dfba903d6d2f3c0e33f15d5679906726102",
+    "cache/failure-reachability/showcase/cross/verification.json": "4ea867293cab730e4c4372da92608679c122a94e9bea592c467181145ec852da",
+    "cache/failure-reachability/showcase/cross/soc-LiveJournal1/group-1/receipt.json": "7c429f6631d1d29ee0c5334ab9f831d07f82ad60d37ec4f6eca2f6a08174f66e",
+    "cache/failure-reachability/showcase/cross/soc-Pokec/group-1/receipt.json": "0b6e7454956b8f8e622047998bacebc8d11300fb85c9488a9308b8d7f722dd9f",
+    "cache/failure-reachability/showcase/cross/web-BerkStan/group-1/receipt.json": "4550f33ae808a48c4032996950b5dc39db559ea471e0bda0b1337ae5f7b9f13f",
+    "cache/failure-reachability/showcase/cross/wiki-Talk/group-1/receipt.json": "1786d4bd7179f2b5199157fd491cf5b33bd740b4ba43b041146930ee280a8e86",
+    "cache/failure-reachability/showcase/cross/wiki-active-support/wiki-Talk/group-1/receipt.json": "e259fcead6ee07c6842f4c8db8118a6807e18a629e938fc9465fd85f428fdbbb",
+    "cache/failure-reachability/showcase/faults/paired/summary.tsv": "20367f02203f0bddd393e48d921eb3f550868880cbc416e0067a0f83eb561915",
+    "cache/failure-reachability/showcase/faults/paired/coverage.json": "ed54f40fb046d845e1499eb2bccb559e0f2f9bbf7202ed76c786779a87746d84",
+    "cache/failure-reachability/showcase/faults/reproduced/receipt.json": "d5bacea0e4419cfe2ef628029e9417a4e1e21e7370e57b8b84302bfb17ebaabc",
+    "cache/failure-reachability/showcase/reproduce/prefix-receipt.json": "a1a8724febe537e66f72ecff37a71a7647b0d7fd96f178e96db239df5ab67252",
+    "cache/failure-reachability/showcase/variable-records/verdict.json": "2ef498304fad9ae4bc563d36b638ccfa1c2c3cd04294196a2f093fec6bc2224b",
+    "cache/failure-reachability/showcase/faults/paired/matching.tsv": "9845082b36e4942c00f3dc24aeb6988bc33e17a5fa373a1e4f3454cfcf2e3cab",
+    "cache/failure-reachability/showcase/fresh-build/summary.tsv": "81f4bf663b0de465097d7fafa0b14a53583325d9e2cb29c6c1c8ed51f8cb03ec",
+    "cache/failure-reachability/showcase/fair-lookup/summary.tsv": "37861fd3ef5f086d417afdf28b295fa6c70ca333410efa65524be6f41ba1eea7",
+    "cache/failure-reachability/showcase/horizon/summary.tsv": "06078c2f9f5236b180b3b3478aa54cddd4d22567c3ae0acf867a23c7138a2f04",
+    "cache/failure-reachability/showcase/reload/summary.tsv": "00c29bbc3683fc279b7e5cbb1cad20d65b4783456e9b4fb9c34b571d75ddd7be",
+    "cache/failure-reachability/showcase/variable-records/confirmation.tsv": "8b2077f19b29d2085d679a2513146ea248d6d2d12db25ea676318857f1549361"
+  },
+  "tables_sha256": {
+    "indexed.tsv": "58e65c7d67d57cdae8f3eebea6d0758dabcde093509f47fadacbe64b2fd44a63",
+    "cross-coverage.tsv": "74a48a5e37265995aad03b5e63a581b1e492a8107b3d271ce6ad0b96f2393a17",
+    "cross-effects.tsv": "1044f1578fbd5f1142e84570f0453cd8ed0fbaa618318bec77a07e37f882fbc7",
+    "effective-faults.tsv": "e376f4632b4b3ac577f67b0838d92a46abf61ed1fdea16cedd64a635bcfc74a5",
+    "effective-support.tsv": "f6d9fc2a62de4f4d2e7f3351ff5c86bc5f9e16ed5c784f7a55bc7c40a76842d9",
+    "workspace-control.tsv": "7696b79613d5f15d9c7346e04c3a3ab1bd68b6942b5bbb4eb33f026b2a55b660",
+    "fault-lookup.tsv": "3a0d29a26e7a9cfcd1b35aad0a2747abbb07d0b987250776c3c7141c1b00105c",
+    "horizon.tsv": "9fd41c472a21cbccaf0df27fac40c452a785194073a10915152dd0a28b9574b8",
+    "index-reload.tsv": "8f99f308970f54787ca88252d5d404adcdfeedd90a38c7311ce68a122201ccb9",
+    "variable-records.tsv": "8b2077f19b29d2085d679a2513146ea248d6d2d12db25ea676318857f1549361"
+  }
+}

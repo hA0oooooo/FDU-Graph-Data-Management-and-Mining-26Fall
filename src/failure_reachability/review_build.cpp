@@ -59,8 +59,8 @@ uint64_t canonical(const std::vector<RankRow>& rows) {
     return digest;
 }
 
-const std::array<std::string,8> methods{
-    "sparse-full","sparse-delta","dense-full","dense-delta","sparse-empty","ssrp","dso","subtree"
+const std::array<std::string,9> methods{
+    "sparse-full","sparse-delta","dense-full","dense-delta","sparse-empty","ssrp","dso","subtree","fresh-direct"
 };
 
 template<bool Measure>
@@ -72,7 +72,14 @@ void build(const Graph& graph,const std::vector<Node>& sources,int method,int ro
     Clock::duration replacement{}, conversion{};
     auto start = Clock::now();
     Clock::duration init{};
-    if (method < 5) {
+    if (method == 8) {
+        for (Node s : sources) {
+            const auto allocate = Clock::now();
+            RankBuilder builder(graph);
+            if constexpr (Measure) init += Clock::now()-allocate;
+            rows.push_back(builder.build<true,false,false,Measure>(s,max_hops,&stats));
+        }
+    } else if (method < 5) {
         RankBuilder builder(graph);
         if constexpr (Measure) init=Clock::now()-start;
         for (Node s : sources) {
