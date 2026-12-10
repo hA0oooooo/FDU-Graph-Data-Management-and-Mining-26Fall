@@ -1,0 +1,116 @@
+{
+  "tables_sha256": {
+    "space-by-source.tsv": "ca8191cd708699de74fe5e9657c7b6804e51c4a73e3d9a046ca61aac958abc84",
+    "space-query-paths.tsv": "a0b0c84e75aa16e52d85ab30c4923c59610c1689405dfec0d91242ab8da8c6a4",
+    "space-pareto.tsv": "fbd53fcf4e77a32f916a76e2b1f4a6db3419c6364cbba6aa4a1356edf970b09b"
+  },
+  "code_sha256": {
+    "src/failure_reachability/space_diagnostics.py": "fe48279ddab7b559f980fcac0df1225429ca46145a2f9f56212797e1942b107e",
+    "src/failure_reachability/space_diagnostics.cpp": "8c31ae9cdd6a66fd3a7aead462bc52b653be847c808018607518262d29f0bc35",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/rank.hpp": "e77768fc3ba250f27de6dc160c62b1df9a37f63ba9a2568bbf08c033e95eda46",
+    "src/failure_reachability/review_eval.py": "c7a54f2f7809c58e9a3a2aef1b62912b750641ff4a618c685cb97dc8f49e2ee7",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/baselines/failure/replacement.hpp": "8c775a447bd2fcb41f593e35757959c91afd317e198fcffc88389cd4a45e288f"
+  },
+  "diagnostic_binary_sha256": "8cd47ed667f7f3856f9b6beebe1782688a7de7fcb41d2cb2c62d45575aef1aef",
+  "compile_flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "graph_sha256": {
+    "email-Eu-core": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+    "web-Google": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+    "soc-Pokec": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+    "wiki-Talk": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6"
+  },
+  "cohorts": [
+    {
+      "protocol": "prior-three-graphs",
+      "graph": "email-Eu-core",
+      "group": 1,
+      "sources_sha256": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7",
+      "streams_sha256": {
+        "natural": "afe5107f4c78173b44a4d4fb092f78719070cccaedf9189df0c93ecee5a0896e",
+        "flip-50": "00c012fb584a7329c9e5c10dd068d42e815c0e53d969da58f5f959cde460f6f3",
+        "repeated": "fb7a1f97874c45501ef0c3407c0bdc66aa7552207edec6429ab466ce6bca33f5"
+      }
+    },
+    {
+      "protocol": "prior-three-graphs",
+      "graph": "email-Eu-core",
+      "group": 2,
+      "sources_sha256": "afcbe9e1faa6958673bf4e686ece616fcfe27776c573e1cf604dfad45f36a0e8",
+      "streams_sha256": {
+        "natural": "5e700fc0753f670657f03023f82451107273ce56b032bc9fc5a50217be28e82f",
+        "flip-50": "9c4119977de4a4c6304370e5e2fae446f16923d5c1c8b08773d106dd6a21324c",
+        "repeated": "d1a623506ac50d2e3d39425dc72c00b82e8f8f40a4bd56d85b57bc5d6b1a9f98"
+      }
+    },
+    {
+      "protocol": "prior-three-graphs",
+      "graph": "web-Google",
+      "group": 1,
+      "sources_sha256": "4389388aa94cd253f17602bc16278d0bda303c754f0a84301d30c9c491cd5f66",
+      "streams_sha256": {
+        "natural": "22af1bcd9e8ca1a1567a1bff899006d3add2f99ca084576c0468a96460db9e86",
+        "flip-50": "72e69838e677f5f810f33f106b622b68f81c5320faa092fd07df393380c91a17",
+        "repeated": "83f9625a482fb2b5d20e5a632abcaf6f001740e3ce2be7fe2213742e9b0a6734"
+      }
+    },
+    {
+      "protocol": "prior-three-graphs",
+      "graph": "web-Google",
+      "group": 2,
+      "sources_sha256": "4e375fdda02d2056f98bda93cb100c0364b734287b699eea44671c3563e1a922",
+      "streams_sha256": {
+        "natural": "5ff56f85d815dbab581ca2e038b12c62e6b72a523d4651789a64421ef92649b7",
+        "flip-50": "5ded241e821900baa03b8386b18b9a05b74c66d859565fe208840afcb09079f8",
+        "repeated": "0bf6cce24424d7378aca88fedd950e36102e1f3959fca2a345c0dbb0ea0fc10a"
+      }
+    },
+    {
+      "protocol": "four-additional-graphs",
+      "graph": "soc-Pokec",
+      "group": 1,
+      "sources_sha256": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+      "streams_sha256": {
+        "natural": "4732a24fefcc28c716117981ae44a5b5cfe56ee97fbc79ad5628dd5f06fd57ca",
+        "flip-50": "d32c14f3e3dc7b649dac5b88eec753286dc2cd91d0c8995f5579ae08c0c1657a"
+      }
+    },
+    {
+      "protocol": "four-additional-graphs",
+      "graph": "wiki-Talk",
+      "group": 1,
+      "sources_sha256": "685cdcd5cc189412b5914d101d08f0d1bc192b2ca7775d1f71458228c88acd6f",
+      "streams_sha256": {
+        "natural": "c3761c82b2a18c04ae81937b945deec7a9b26867ed36aa1170a8010c91700fb4"
+      }
+    },
+    {
+      "protocol": "wiki-active-sensitivity",
+      "graph": "wiki-Talk",
+      "group": 1,
+      "sources_sha256": "5c81dc2c6ffa07356d33a4271099e1f8ccb72fbe4f696058b32c7c2785a92abb",
+      "streams_sha256": {
+        "flip-50": "46dc58205a16fcfad1e0281384ee3806de7c0fbc49fff3e75510ca993a28e6a4"
+      }
+    }
+  ],
+  "timings_summary_sha256": "58e65c7d67d57cdae8f3eebea6d0758dabcde093509f47fadacbe64b2fd44a63",
+  "address_limit_bytes": 8589934592,
+  "units": {
+    "source_rows": 76,
+    "source_stream_rows": 208,
+    "pareto_points": 104
+  },
+  "slot_accounting": "Dense record_slots=nodes. Sparse record_slots=reached. Each record holds six 5-byte interval slots plus two bytes first/count. Unused=(6*record_slots-intervals)*5. Percentages divide by index_B including source ID, row object and reserved capacities. Shared graph and allocator overhead excluded.",
+  "baseline_accounting": "Replacement rank has one Node per graph vertex plus one ReplacementRow per reached vertex, row object and one source ID. Source components are reconstructed from the layout and confirmed against group bytes of all three measured indexes.",
+  "classification": "Outside H, present beyond k, empty record, scanned true, scanned false are mutually exclusive. Intervals examined is an additional count of visited entries.",
+  "pareto": "Within each protocol, graph, group and profile: minimize index_B and warm_ns, with weak improvement on both and strict on at least one. Point = five-round median. frontier_rounds_of_5 repeats on paired raw rounds. peak is maximum process RSS across those rounds."
+}

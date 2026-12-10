@@ -1,0 +1,601 @@
+source	round	method	build_ns	encode_ns	peak_kib	index_bytes	digest	reached	direct_scans	ball_edges	tight_edges	affected_targets	support_scans	boundary_scans	repair_scans	support_resets	processed_faults	graph	cohort
+896	-1	direct-rank	397776	34427	768	32160	12429099435918076964	965	30852									email-Eu-core	historical
+896	-1	subtree-repair	945323	32047	768	32160	12429099435918076964	965										email-Eu-core	historical
+896	-1	support-repair	507530	16974	768	32160	12429099435918076964	965		25516	4504	547	3274	8775	8426	3000	311	email-Eu-core	historical
+896	-1	ssrp-separator	2786479	22823	1536	32160	12429099435918076964	965										email-Eu-core	historical
+896	-1	dso-near-tail	1952301	21545	768	32160	12429099435918076964	965										email-Eu-core	historical
+896	0	subtree-repair	936440		768	32160												email-Eu-core	historical
+896	0	support-repair	514706		768	32160												email-Eu-core	historical
+896	0	ssrp-separator	2747356		1536	32160												email-Eu-core	historical
+896	0	dso-near-tail	1922481		768	32160												email-Eu-core	historical
+896	0	direct-rank	361877		768	32160												email-Eu-core	historical
+896	1	support-repair	503555		768	32160												email-Eu-core	historical
+896	1	ssrp-separator	2733901		1536	32160												email-Eu-core	historical
+896	1	dso-near-tail	1923443		768	32160												email-Eu-core	historical
+896	1	direct-rank	361830		768	32160												email-Eu-core	historical
+896	1	subtree-repair	940219		768	32160												email-Eu-core	historical
+896	2	ssrp-separator	2754204		1536	32160												email-Eu-core	historical
+896	2	dso-near-tail	1938393		768	32160												email-Eu-core	historical
+896	2	direct-rank	368015		768	32160												email-Eu-core	historical
+896	2	subtree-repair	940429		768	32160												email-Eu-core	historical
+896	2	support-repair	521728		768	32160												email-Eu-core	historical
+896	3	dso-near-tail	1911032		768	32160												email-Eu-core	historical
+896	3	direct-rank	357601		768	32160												email-Eu-core	historical
+896	3	subtree-repair	960131		768	32160												email-Eu-core	historical
+896	3	support-repair	503329		768	32160												email-Eu-core	historical
+896	3	ssrp-separator	2721340		1536	32160												email-Eu-core	historical
+896	4	direct-rank	366237		768	32160												email-Eu-core	historical
+896	4	subtree-repair	941932		768	32160												email-Eu-core	historical
+896	4	support-repair	509906		768	32160												email-Eu-core	historical
+896	4	ssrp-separator	2742022		1536	32160												email-Eu-core	historical
+896	4	dso-near-tail	1957625		768	32160												email-Eu-core	historical
+76	-1	subtree-repair	1078426	33749	768	32160	17749098049456571142	965										email-Eu-core	historical
+76	-1	support-repair	644153	20344	768	32160	17749098049456571142	965		25516	6115	553	5423	12436	12763	4205	296	email-Eu-core	historical
+76	-1	ssrp-separator	2769313	24273	1536	32160	17749098049456571142	965										email-Eu-core	historical
+76	-1	dso-near-tail	2377958	26510	768	32160	17749098049456571142	965										email-Eu-core	historical
+76	-1	direct-rank	407394	30270	768	32160	17749098049456571142	965	32321									email-Eu-core	historical
+76	0	support-repair	664157		768	32160												email-Eu-core	historical
+76	0	ssrp-separator	2788057		1536	32160												email-Eu-core	historical
+76	0	dso-near-tail	2371695		768	32160												email-Eu-core	historical
+76	0	direct-rank	379396		768	32160												email-Eu-core	historical
+76	0	subtree-repair	1078144		768	32160												email-Eu-core	historical
+76	1	ssrp-separator	2790821		1536	32160												email-Eu-core	historical
+76	1	dso-near-tail	2358980		768	32160												email-Eu-core	historical
+76	1	direct-rank	377449		768	32160												email-Eu-core	historical
+76	1	subtree-repair	1081675		768	32160												email-Eu-core	historical
+76	1	support-repair	665136		768	32160												email-Eu-core	historical
+76	2	dso-near-tail	2363203		768	32160												email-Eu-core	historical
+76	2	direct-rank	382879		768	32160												email-Eu-core	historical
+76	2	subtree-repair	1078524		768	32160												email-Eu-core	historical
+76	2	support-repair	660476		768	32160												email-Eu-core	historical
+76	2	ssrp-separator	2781668		1536	32160												email-Eu-core	historical
+76	3	direct-rank	402183		768	32160												email-Eu-core	historical
+76	3	subtree-repair	1082582		768	32160												email-Eu-core	historical
+76	3	support-repair	648785		768	32160												email-Eu-core	historical
+76	3	ssrp-separator	2767267		1536	32160												email-Eu-core	historical
+76	3	dso-near-tail	2363652		768	32160												email-Eu-core	historical
+76	4	subtree-repair	1072627		768	32160												email-Eu-core	historical
+76	4	support-repair	642594		768	32160												email-Eu-core	historical
+76	4	ssrp-separator	2817439		1536	32160												email-Eu-core	historical
+76	4	dso-near-tail	2369942		768	32160												email-Eu-core	historical
+76	4	direct-rank	382614		768	32160												email-Eu-core	historical
+625	-1	support-repair	28079	6738	768	224	5235365087206056119	1		0	0	0	0	0	0	0	0	email-Eu-core	held-out
+625	-1	ssrp-separator	28360	3747	768	224	5235365087206056119	1										email-Eu-core	held-out
+625	-1	dso-near-tail	24527	3606	768	224	5235365087206056119	1										email-Eu-core	held-out
+625	-1	direct-rank	18707	3718	768	224	5235365087206056119	1	0									email-Eu-core	held-out
+625	-1	subtree-repair	24550	3600	768	224	5235365087206056119	1										email-Eu-core	held-out
+625	0	ssrp-separator	26908		768	224												email-Eu-core	held-out
+625	0	dso-near-tail	31682		768	224												email-Eu-core	held-out
+625	0	direct-rank	19979		768	224												email-Eu-core	held-out
+625	0	subtree-repair	23776		768	224												email-Eu-core	held-out
+625	0	support-repair	32626		768	224												email-Eu-core	held-out
+625	1	dso-near-tail	23486		768	224												email-Eu-core	held-out
+625	1	direct-rank	19724		768	224												email-Eu-core	held-out
+625	1	subtree-repair	32735		768	224												email-Eu-core	held-out
+625	1	support-repair	23435		768	224												email-Eu-core	held-out
+625	1	ssrp-separator	26633		768	224												email-Eu-core	held-out
+625	2	direct-rank	22639		768	224												email-Eu-core	held-out
+625	2	subtree-repair	23155		768	224												email-Eu-core	held-out
+625	2	support-repair	23101		768	224												email-Eu-core	held-out
+625	2	ssrp-separator	57036		768	224												email-Eu-core	held-out
+625	2	dso-near-tail	23524		768	224												email-Eu-core	held-out
+625	3	subtree-repair	22932		768	224												email-Eu-core	held-out
+625	3	support-repair	23105		768	224												email-Eu-core	held-out
+625	3	ssrp-separator	26378		768	224												email-Eu-core	held-out
+625	3	dso-near-tail	23291		768	224												email-Eu-core	held-out
+625	3	direct-rank	19302		768	224												email-Eu-core	held-out
+625	4	support-repair	23119		768	224												email-Eu-core	held-out
+625	4	ssrp-separator	26723		768	224												email-Eu-core	held-out
+625	4	dso-near-tail	23528		768	224												email-Eu-core	held-out
+625	4	direct-rank	19344		768	224												email-Eu-core	held-out
+625	4	subtree-repair	23235		768	224												email-Eu-core	held-out
+302	-1	ssrp-separator	2691826	22301	1536	32160	1657098780065421439	965										email-Eu-core	held-out
+302	-1	dso-near-tail	2020262	23713	768	32160	1657098780065421439	965										email-Eu-core	held-out
+302	-1	direct-rank	392117	32992	768	32160	1657098780065421439	965	31264									email-Eu-core	held-out
+302	-1	subtree-repair	990272	31010	768	32160	1657098780065421439	965										email-Eu-core	held-out
+302	-1	support-repair	528217	17981	768	32160	1657098780065421439	965		25516	4279	579	3116	10262	9877	2755	323	email-Eu-core	held-out
+302	0	dso-near-tail	2016374		768	32160												email-Eu-core	held-out
+302	0	direct-rank	378368		768	32160												email-Eu-core	held-out
+302	0	subtree-repair	1027189		768	32160												email-Eu-core	held-out
+302	0	support-repair	525118		768	32160												email-Eu-core	held-out
+302	0	ssrp-separator	2687741		1536	32160												email-Eu-core	held-out
+302	1	direct-rank	368998		768	32160												email-Eu-core	held-out
+302	1	subtree-repair	984419		768	32160												email-Eu-core	held-out
+302	1	support-repair	524319		768	32160												email-Eu-core	held-out
+302	1	ssrp-separator	2720374		1536	32160												email-Eu-core	held-out
+302	1	dso-near-tail	2033137		768	32160												email-Eu-core	held-out
+302	2	subtree-repair	991877		768	32160												email-Eu-core	held-out
+302	2	support-repair	531224		768	32160												email-Eu-core	held-out
+302	2	ssrp-separator	2723723		1536	32160												email-Eu-core	held-out
+302	2	dso-near-tail	2035324		768	32160												email-Eu-core	held-out
+302	2	direct-rank	369878		768	32160												email-Eu-core	held-out
+302	3	support-repair	530921		768	32160												email-Eu-core	held-out
+302	3	ssrp-separator	2681018		1536	32160												email-Eu-core	held-out
+302	3	dso-near-tail	2012788		768	32160												email-Eu-core	held-out
+302	3	direct-rank	367766		768	32160												email-Eu-core	held-out
+302	3	subtree-repair	988833		768	32160												email-Eu-core	held-out
+302	4	ssrp-separator	2675659		1536	32160												email-Eu-core	held-out
+302	4	dso-near-tail	2009697		768	32160												email-Eu-core	held-out
+302	4	direct-rank	383642		768	32160												email-Eu-core	held-out
+302	4	subtree-repair	988996		768	32160												email-Eu-core	held-out
+302	4	support-repair	535326		768	32160												email-Eu-core	held-out
+810371	-1	direct-rank	5869453	171873	54368	164240	14161380075605365903	1	0									web-Google	historical
+810371	-1	subtree-repair	9748699	73165	62048	164240	14161380075605365903	1										web-Google	historical
+810371	-1	support-repair	9806174	76059	62048	164240	14161380075605365903	1		0	0	0	0	0	0	0	0	web-Google	historical
+810371	-1	ssrp-separator	14207464	72923	69728	164240	14161380075605365903	1										web-Google	historical
+810371	-1	dso-near-tail	9792948	71050	62048	164240	14161380075605365903	1										web-Google	historical
+810371	0	subtree-repair	9789953		62048	164240												web-Google	historical
+810371	0	support-repair	9806608		62048	164240												web-Google	historical
+810371	0	ssrp-separator	14463041		69728	164240												web-Google	historical
+810371	0	dso-near-tail	9930907		62048	164240												web-Google	historical
+810371	0	direct-rank	5629796		54368	164240												web-Google	historical
+810371	1	support-repair	9737464		62048	164240												web-Google	historical
+810371	1	ssrp-separator	13953084		69728	164240												web-Google	historical
+810371	1	dso-near-tail	9699126		62048	164240												web-Google	historical
+810371	1	direct-rank	5608117		54368	164240												web-Google	historical
+810371	1	subtree-repair	9607931		62048	164240												web-Google	historical
+810371	2	ssrp-separator	14184912		69728	164240												web-Google	historical
+810371	2	dso-near-tail	9741575		62048	164240												web-Google	historical
+810371	2	direct-rank	5575109		54368	164240												web-Google	historical
+810371	2	subtree-repair	9588524		62048	164240												web-Google	historical
+810371	2	support-repair	9654432		62048	164240												web-Google	historical
+810371	3	dso-near-tail	9603811		62048	164240												web-Google	historical
+810371	3	direct-rank	5550335		54368	164240												web-Google	historical
+810371	3	subtree-repair	9231779		62048	164240												web-Google	historical
+810371	3	support-repair	7474626		62048	164240												web-Google	historical
+810371	3	ssrp-separator	10842946		69728	164240												web-Google	historical
+810371	4	direct-rank	4464574		54368	164240												web-Google	historical
+810371	4	subtree-repair	7284572		62048	164240												web-Google	historical
+810371	4	support-repair	7766249		62048	164240												web-Google	historical
+810371	4	ssrp-separator	10864471		69728	164240												web-Google	historical
+810371	4	dso-near-tail	7951424		62048	164240												web-Google	historical
+45943	-1	subtree-repair	11019293	377022	62048	245488	12177514232153533434	2540										web-Google	historical
+45943	-1	support-repair	10898749	398414	62048	245488	12177514232153533434	2540		8503	2871	11543	10884	121176	8003	10028	2312	web-Google	historical
+45943	-1	ssrp-separator	14940820	379294	70496	245488	12177514232153533434	2540										web-Google	historical
+45943	-1	dso-near-tail	12381651	378534	62048	245488	12177514232153533434	2540										web-Google	historical
+45943	-1	direct-rank	5898425	335269	54368	245488	12177514232153533434	2540	11764									web-Google	historical
+45943	0	support-repair	11158277		62048	245488												web-Google	historical
+45943	0	ssrp-separator	15173295		70496	245488												web-Google	historical
+45943	0	dso-near-tail	12684939		62048	245488												web-Google	historical
+45943	0	direct-rank	5943356		54368	245488												web-Google	historical
+45943	0	subtree-repair	11896157		62048	245488												web-Google	historical
+45943	1	ssrp-separator	16134613		70496	245488												web-Google	historical
+45943	1	dso-near-tail	12676866		62048	245488												web-Google	historical
+45943	1	direct-rank	5839455		54368	245488												web-Google	historical
+45943	1	subtree-repair	11201039		62048	245488												web-Google	historical
+45943	1	support-repair	11143628		62048	245488												web-Google	historical
+45943	2	dso-near-tail	11384956		62048	245488												web-Google	historical
+45943	2	direct-rank	5922667		54368	245488												web-Google	historical
+45943	2	subtree-repair	11976409		62048	245488												web-Google	historical
+45943	2	support-repair	10097244		62048	245488												web-Google	historical
+45943	2	ssrp-separator	13594247		70496	245488												web-Google	historical
+45943	3	direct-rank	5276005		54368	245488												web-Google	historical
+45943	3	subtree-repair	11407774		62048	245488												web-Google	historical
+45943	3	support-repair	12295483		62048	245488												web-Google	historical
+45943	3	ssrp-separator	16486152		70496	245488												web-Google	historical
+45943	3	dso-near-tail	13598953		62048	245488												web-Google	historical
+45943	4	subtree-repair	12101190		62048	245488												web-Google	historical
+45943	4	support-repair	11747919		62048	245488												web-Google	historical
+45943	4	ssrp-separator	15123855		70496	245488												web-Google	historical
+45943	4	dso-near-tail	12092496		62048	245488												web-Google	historical
+45943	4	direct-rank	6161583		54368	245488												web-Google	historical
+635078	-1	support-repair	39871046	3092211	63584	968368	1511357498764881614	25130		88415	34327	85071	98891	2603374	66713	81635	19693	web-Google	held-out
+635078	-1	ssrp-separator	53077224	2819171	78176	968368	1511357498764881614	25130										web-Google	held-out
+635078	-1	dso-near-tail	61304748	3027554	65120	968368	1511357498764881614	25130										web-Google	held-out
+635078	-1	direct-rank	14570751	2754963	57440	968368	1511357498764881614	25130	115852									web-Google	held-out
+635078	-1	subtree-repair	45320359	2966503	63584	968368	1511357498764881614	25130										web-Google	held-out
+635078	0	ssrp-separator	52734616		78176	968368												web-Google	held-out
+635078	0	dso-near-tail	63730094		65120	968368												web-Google	held-out
+635078	0	direct-rank	14584684		57440	968368												web-Google	held-out
+635078	0	subtree-repair	40521255		63584	968368												web-Google	held-out
+635078	0	support-repair	36275904		63584	968368												web-Google	held-out
+635078	1	dso-near-tail	63141311		65120	968368												web-Google	held-out
+635078	1	direct-rank	14787687		57440	968368												web-Google	held-out
+635078	1	subtree-repair	45538886		63584	968368												web-Google	held-out
+635078	1	support-repair	39036795		63584	968368												web-Google	held-out
+635078	1	ssrp-separator	56054247		78176	968368												web-Google	held-out
+635078	2	direct-rank	15455616		57440	968368												web-Google	held-out
+635078	2	subtree-repair	44793683		63584	968368												web-Google	held-out
+635078	2	support-repair	37186390		63584	968368												web-Google	held-out
+635078	2	ssrp-separator	53669694		78176	968368												web-Google	held-out
+635078	2	dso-near-tail	67296961		65120	968368												web-Google	held-out
+635078	3	subtree-repair	47315988		63584	968368												web-Google	held-out
+635078	3	support-repair	40594597		63584	968368												web-Google	held-out
+635078	3	ssrp-separator	55057029		78176	968368												web-Google	held-out
+635078	3	dso-near-tail	63626154		65120	968368												web-Google	held-out
+635078	3	direct-rank	14113068		57440	968368												web-Google	held-out
+635078	4	support-repair	36234802		63584	968368												web-Google	held-out
+635078	4	ssrp-separator	50791923		78176	968368												web-Google	held-out
+635078	4	dso-near-tail	66609512		65120	968368												web-Google	held-out
+635078	4	direct-rank	15394464		57440	968368												web-Google	held-out
+635078	4	subtree-repair	46015846		63584	968368												web-Google	held-out
+224347	-1	ssrp-separator	9987258	50375	69728	164240	1059382684680330363	1										web-Google	held-out
+224347	-1	dso-near-tail	6926327	47230	62048	164240	1059382684680330363	1										web-Google	held-out
+224347	-1	direct-rank	4016007	113254	54368	164240	1059382684680330363	1	0									web-Google	held-out
+224347	-1	subtree-repair	6733329	45936	62048	164240	1059382684680330363	1										web-Google	held-out
+224347	-1	support-repair	6938149	51346	62048	164240	1059382684680330363	1		0	0	0	0	0	0	0	0	web-Google	held-out
+224347	0	dso-near-tail	7277448		62048	164240												web-Google	held-out
+224347	0	direct-rank	3893542		54368	164240												web-Google	held-out
+224347	0	subtree-repair	6642211		62048	164240												web-Google	held-out
+224347	0	support-repair	6625718		62048	164240												web-Google	held-out
+224347	0	ssrp-separator	9862776		69728	164240												web-Google	held-out
+224347	1	direct-rank	3951799		54368	164240												web-Google	held-out
+224347	1	subtree-repair	6638351		62048	164240												web-Google	held-out
+224347	1	support-repair	6618433		62048	164240												web-Google	held-out
+224347	1	ssrp-separator	9689732		69728	164240												web-Google	held-out
+224347	1	dso-near-tail	7443614		62048	164240												web-Google	held-out
+224347	2	subtree-repair	7332278		62048	164240												web-Google	held-out
+224347	2	support-repair	7703350		62048	164240												web-Google	held-out
+224347	2	ssrp-separator	10790484		69728	164240												web-Google	held-out
+224347	2	dso-near-tail	7880885		62048	164240												web-Google	held-out
+224347	2	direct-rank	4699602		54368	164240												web-Google	held-out
+224347	3	support-repair	7947502		62048	164240												web-Google	held-out
+224347	3	ssrp-separator	11593059		69728	164240												web-Google	held-out
+224347	3	dso-near-tail	8017430		62048	164240												web-Google	held-out
+224347	3	direct-rank	4605891		54368	164240												web-Google	held-out
+224347	3	subtree-repair	7909375		62048	164240												web-Google	held-out
+224347	4	ssrp-separator	11665958		69728	164240												web-Google	held-out
+224347	4	dso-near-tail	8070510		62048	164240												web-Google	held-out
+224347	4	direct-rank	4683253		54368	164240												web-Google	held-out
+224347	4	subtree-repair	7953606		62048	164240												web-Google	held-out
+224347	4	support-repair	7479426		62048	164240												web-Google	held-out
+1453496	-1	direct-rank	693430746	70508782	443328	52249696	17259978977498115183	1228576	16663871									soc-Pokec	historical
+1453496	-1	subtree-repair	2997483581	76126682	384864	52249696	17259978977498115183	1228576										soc-Pokec	historical
+1453496	-1	support-repair	1559730431	75446856	369996	52249696	17259978977498115183	1228576		15699065	5851193	2781497	17160787	59314268	2494179	11175339	469170	soc-Pokec	historical
+1453496	-1	ssrp-separator	3177920490	74909070	904536	52249696	17259978977498115183	1228576										soc-Pokec	historical
+1453496	-1	dso-near-tail	5042905738	72578714	457328	52249696	17259978977498115183	1228576										soc-Pokec	historical
+1453496	0	subtree-repair	2730501044		384864	52249696												soc-Pokec	historical
+1453496	0	support-repair	1532821028		369996	52249696												soc-Pokec	historical
+1453496	0	ssrp-separator	3083129518		904536	52249696												soc-Pokec	historical
+1453496	0	dso-near-tail	4835363272		457328	52249696												soc-Pokec	historical
+1453496	0	direct-rank	601356913		443328	52249696												soc-Pokec	historical
+1453496	1	support-repair	1530857667		369996	52249696												soc-Pokec	historical
+1453496	1	ssrp-separator	3140343964		904536	52249696												soc-Pokec	historical
+1453496	1	dso-near-tail	5002499167		457328	52249696												soc-Pokec	historical
+1453496	1	direct-rank	606971078		443328	52249696												soc-Pokec	historical
+1453496	1	subtree-repair	2857373163		384864	52249696												soc-Pokec	historical
+1453496	2	ssrp-separator	3247542994		904536	52249696												soc-Pokec	historical
+1453496	2	dso-near-tail	5839425612		457328	52249696												soc-Pokec	historical
+1453496	2	direct-rank	695326374		443328	52249696												soc-Pokec	historical
+1453496	2	subtree-repair	2991450382		384864	52249696												soc-Pokec	historical
+1453496	2	support-repair	1776287420		369996	52249696												soc-Pokec	historical
+1453496	3	dso-near-tail	5447889909		457328	52249696												soc-Pokec	historical
+1453496	3	direct-rank	705306830		443328	52249696												soc-Pokec	historical
+1453496	3	subtree-repair	2972696267		384864	52249696												soc-Pokec	historical
+1453496	3	support-repair	1778151304		369996	52249696												soc-Pokec	historical
+1453496	3	ssrp-separator	3227605391		904536	52249696												soc-Pokec	historical
+1453496	4	direct-rank	634187585		443328	52249696												soc-Pokec	historical
+1453496	4	subtree-repair	3066496474		384864	52249696												soc-Pokec	historical
+1453496	4	support-repair	1690933558		369996	52249696												soc-Pokec	historical
+1453496	4	ssrp-separator	3418487383		904536	52249696												soc-Pokec	historical
+1453496	4	dso-near-tail	5462240087		457328	52249696												soc-Pokec	historical
+45931	-1	subtree-repair	4486666174	90894045	397928	52249696	14792438621060826354	1468451										soc-Pokec	historical
+45931	-1	support-repair	1824124890	81453044	377676	52249696	14792438621060826354	1468451		28917091	6230866	1786174	11697421	29443417	24217876	10208955	595984	soc-Pokec	historical
+45931	-1	ssrp-separator	5105897050	85479874	1184580	52249696	14792438621060826354	1468451										soc-Pokec	historical
+45931	-1	dso-near-tail	8113375273	88751130	479820	52249696	14792438621060826354	1468451										soc-Pokec	historical
+45931	-1	direct-rank	1124968895	56252864	457200	52249696	14792438621060826354	1468451	36676550									soc-Pokec	historical
+45931	0	support-repair	1780771777		377676	52249696												soc-Pokec	historical
+45931	0	ssrp-separator	5109068596		1184580	52249696												soc-Pokec	historical
+45931	0	dso-near-tail	8352257655		479820	52249696												soc-Pokec	historical
+45931	0	direct-rank	1126251631		457200	52249696												soc-Pokec	historical
+45931	0	subtree-repair	4408673631		397928	52249696												soc-Pokec	historical
+45931	1	ssrp-separator	5003209889		1184580	52249696												soc-Pokec	historical
+45931	1	dso-near-tail	8371300285		479820	52249696												soc-Pokec	historical
+45931	1	direct-rank	1100238896		457200	52249696												soc-Pokec	historical
+45931	1	subtree-repair	4546506951		397928	52249696												soc-Pokec	historical
+45931	1	support-repair	2112969728		377676	52249696												soc-Pokec	historical
+45931	2	dso-near-tail	8116342232		479820	52249696												soc-Pokec	historical
+45931	2	direct-rank	1017051190		457200	52249696												soc-Pokec	historical
+45931	2	subtree-repair	3914352124		397928	52249696												soc-Pokec	historical
+45931	2	support-repair	1770612546		377676	52249696												soc-Pokec	historical
+45931	2	ssrp-separator	5217559148		1184580	52249696												soc-Pokec	historical
+45931	3	direct-rank	1057161438		457200	52249696												soc-Pokec	historical
+45931	3	subtree-repair	4383565402		397928	52249696												soc-Pokec	historical
+45931	3	support-repair	2029277326		377676	52249696												soc-Pokec	historical
+45931	3	ssrp-separator	4992175531		1184580	52249696												soc-Pokec	historical
+45931	3	dso-near-tail	8234741451		479820	52249696												soc-Pokec	historical
+45931	4	subtree-repair	3990492602		397928	52249696												soc-Pokec	historical
+45931	4	support-repair	1781058596		377676	52249696												soc-Pokec	historical
+45931	4	ssrp-separator	4926704571		1184580	52249696												soc-Pokec	historical
+45931	4	dso-near-tail	8095321997		479820	52249696												soc-Pokec	historical
+45931	4	direct-rank	1012236825		457200	52249696												soc-Pokec	historical
+455220	-1	support-repair	1823771421	79527975	376140	52249696	1745699458936447529	1481546		29396941	5813173	1708071	9903110	25596434	23019440	8772939	598723	soc-Pokec	held-out
+455220	-1	ssrp-separator	4964338999	64001239	1204448	52249696	1745699458936447529	1481546										soc-Pokec	held-out
+455220	-1	dso-near-tail	7315076631	79368303	481356	52249696	1745699458936447529	1481546										soc-Pokec	held-out
+455220	-1	direct-rank	984434592	56519918	439828	52249696	1745699458936447529	1481546	36925226									soc-Pokec	held-out
+455220	-1	subtree-repair	3515045392	77782581	396404	52249696	1745699458936447529	1481546										soc-Pokec	held-out
+455220	0	ssrp-separator	4908802983		1204448	52249696												soc-Pokec	held-out
+455220	0	dso-near-tail	7526377153		481356	52249696												soc-Pokec	held-out
+455220	0	direct-rank	994036197		439828	52249696												soc-Pokec	held-out
+455220	0	subtree-repair	3508819521		396404	52249696												soc-Pokec	held-out
+455220	0	support-repair	1758153598		376140	52249696												soc-Pokec	held-out
+455220	1	dso-near-tail	7481121795		481356	52249696												soc-Pokec	held-out
+455220	1	direct-rank	937495156		439828	52249696												soc-Pokec	held-out
+455220	1	subtree-repair	3646219284		396404	52249696												soc-Pokec	held-out
+455220	1	support-repair	1788446949		376140	52249696												soc-Pokec	held-out
+455220	1	ssrp-separator	4819698075		1204448	52249696												soc-Pokec	held-out
+455220	2	direct-rank	937354187		439828	52249696												soc-Pokec	held-out
+455220	2	subtree-repair	3640175912		396404	52249696												soc-Pokec	held-out
+455220	2	support-repair	1655548000		376140	52249696												soc-Pokec	held-out
+455220	2	ssrp-separator	4814967720		1204448	52249696												soc-Pokec	held-out
+455220	2	dso-near-tail	7418260739		481356	52249696												soc-Pokec	held-out
+455220	3	subtree-repair	3617874484		396404	52249696												soc-Pokec	held-out
+455220	3	support-repair	1669633629		376140	52249696												soc-Pokec	held-out
+455220	3	ssrp-separator	4823022060		1204448	52249696												soc-Pokec	held-out
+455220	3	dso-near-tail	7353705713		481356	52249696												soc-Pokec	held-out
+455220	3	direct-rank	1086611449		439828	52249696												soc-Pokec	held-out
+455220	4	support-repair	1799567419		376140	52249696												soc-Pokec	held-out
+455220	4	ssrp-separator	4870653112		1204448	52249696												soc-Pokec	held-out
+455220	4	dso-near-tail	7215499156		481356	52249696												soc-Pokec	held-out
+455220	4	direct-rank	946596688		439828	52249696												soc-Pokec	held-out
+455220	4	subtree-repair	3425451322		396404	52249696												soc-Pokec	held-out
+611858	-1	ssrp-separator	20105343	91887	293964	306188	14774344921819236191	1										soc-Pokec	held-out
+611858	-1	dso-near-tail	12266673	77707	279372	306188	14774344921819236191	1										soc-Pokec	held-out
+611858	-1	direct-rank	7078160	190047	265548	306188	14774344921819236191	1	0									soc-Pokec	held-out
+611858	-1	subtree-repair	13284367	79558	279372	306188	14774344921819236191	1										soc-Pokec	held-out
+611858	-1	support-repair	11995724	80028	279372	306188	14774344921819236191	1		0	0	0	0	0	0	0	0	soc-Pokec	held-out
+611858	0	dso-near-tail	11821513		279372	306188												soc-Pokec	held-out
+611858	0	direct-rank	6810996		265548	306188												soc-Pokec	held-out
+611858	0	subtree-repair	11834020		279372	306188												soc-Pokec	held-out
+611858	0	support-repair	11876526		279372	306188												soc-Pokec	held-out
+611858	0	ssrp-separator	19088251		293964	306188												soc-Pokec	held-out
+611858	1	direct-rank	6904619		265548	306188												soc-Pokec	held-out
+611858	1	subtree-repair	11946194		279372	306188												soc-Pokec	held-out
+611858	1	support-repair	13187966		279372	306188												soc-Pokec	held-out
+611858	1	ssrp-separator	19203060		293964	306188												soc-Pokec	held-out
+611858	1	dso-near-tail	13089426		279372	306188												soc-Pokec	held-out
+611858	2	subtree-repair	12220281		279372	306188												soc-Pokec	held-out
+611858	2	support-repair	11853289		279372	306188												soc-Pokec	held-out
+611858	2	ssrp-separator	19071686		293964	306188												soc-Pokec	held-out
+611858	2	dso-near-tail	12897939		279372	306188												soc-Pokec	held-out
+611858	2	direct-rank	8047982		265548	306188												soc-Pokec	held-out
+611858	3	support-repair	11967566		279372	306188												soc-Pokec	held-out
+611858	3	ssrp-separator	19159187		293964	306188												soc-Pokec	held-out
+611858	3	dso-near-tail	11955775		279372	306188												soc-Pokec	held-out
+611858	3	direct-rank	6758283		265548	306188												soc-Pokec	held-out
+611858	3	subtree-repair	11830728		279372	306188												soc-Pokec	held-out
+611858	4	ssrp-separator	19035390		293964	306188												soc-Pokec	held-out
+611858	4	dso-near-tail	11975800		279372	306188												soc-Pokec	held-out
+611858	4	direct-rank	6758683		265548	306188												soc-Pokec	held-out
+611858	4	subtree-repair	11711802		279372	306188												soc-Pokec	held-out
+611858	4	support-repair	11875105		279372	306188												soc-Pokec	held-out
+0	-1	direct-rank	270115	34446	768	36896	10861802767622861831	1153	3648									lateral-192	synthetic
+0	-1	subtree-repair	321586	87252	768	36896	10861802767622861831	1153										lateral-192	synthetic
+0	-1	support-repair	291641	94204	768	36896	10861802767622861831	1153		2112	1152	4032	2880	6912	3840	2880	1152	lateral-192	synthetic
+0	-1	ssrp-separator	1388124	95905	768	36896	10861802767622861831	1153										lateral-192	synthetic
+0	-1	dso-near-tail	601491	87125	768	36896	10861802767622861831	1153										lateral-192	synthetic
+0	0	subtree-repair	309737		768	36896												lateral-192	synthetic
+0	0	support-repair	288273		768	36896												lateral-192	synthetic
+0	0	ssrp-separator	1322435		768	36896												lateral-192	synthetic
+0	0	dso-near-tail	596671		768	36896												lateral-192	synthetic
+0	0	direct-rank	223130		768	36896												lateral-192	synthetic
+0	1	support-repair	287092		768	36896												lateral-192	synthetic
+0	1	ssrp-separator	1449831		768	36896												lateral-192	synthetic
+0	1	dso-near-tail	601763		768	36896												lateral-192	synthetic
+0	1	direct-rank	222318		768	36896												lateral-192	synthetic
+0	1	subtree-repair	313084		768	36896												lateral-192	synthetic
+0	2	ssrp-separator	1341897		768	36896												lateral-192	synthetic
+0	2	dso-near-tail	595093		768	36896												lateral-192	synthetic
+0	2	direct-rank	220869		768	36896												lateral-192	synthetic
+0	2	subtree-repair	312918		768	36896												lateral-192	synthetic
+0	2	support-repair	282911		768	36896												lateral-192	synthetic
+0	3	dso-near-tail	593278		768	36896												lateral-192	synthetic
+0	3	direct-rank	266437		768	36896												lateral-192	synthetic
+0	3	subtree-repair	306713		768	36896												lateral-192	synthetic
+0	3	support-repair	282200		768	36896												lateral-192	synthetic
+0	3	ssrp-separator	1324510		768	36896												lateral-192	synthetic
+0	4	direct-rank	218038		768	36896												lateral-192	synthetic
+0	4	subtree-repair	303985		768	36896												lateral-192	synthetic
+0	4	support-repair	279059		768	36896												lateral-192	synthetic
+0	4	ssrp-separator	1324631		768	36896												lateral-192	synthetic
+0	4	dso-near-tail	600245		768	36896												lateral-192	synthetic
+0	-1	direct-rank	149996	6483	768	36896	2231999740456606131	1153	2112									forward-192	synthetic
+0	-1	subtree-repair	219104	23110	768	36896	2231999740456606131	1153										forward-192	synthetic
+0	-1	support-repair	124422	16121	768	36896	2231999740456606131	1153		2112	2112	192	384	192	0	384	192	forward-192	synthetic
+0	-1	ssrp-separator	1292812	31543	768	36896	2231999740456606131	1153										forward-192	synthetic
+0	-1	dso-near-tail	294257	22721	768	36896	2231999740456606131	1153										forward-192	synthetic
+0	0	subtree-repair	247055		768	36896												forward-192	synthetic
+0	0	support-repair	121655		768	36896												forward-192	synthetic
+0	0	ssrp-separator	1251230		768	36896												forward-192	synthetic
+0	0	dso-near-tail	289045		768	36896												forward-192	synthetic
+0	0	direct-rank	137174		768	36896												forward-192	synthetic
+0	1	support-repair	122924		768	36896												forward-192	synthetic
+0	1	ssrp-separator	1237110		768	36896												forward-192	synthetic
+0	1	dso-near-tail	295696		768	36896												forward-192	synthetic
+0	1	direct-rank	135060		768	36896												forward-192	synthetic
+0	1	subtree-repair	201517		768	36896												forward-192	synthetic
+0	2	ssrp-separator	1231576		768	36896												forward-192	synthetic
+0	2	dso-near-tail	286107		768	36896												forward-192	synthetic
+0	2	direct-rank	133837		768	36896												forward-192	synthetic
+0	2	subtree-repair	208090		768	36896												forward-192	synthetic
+0	2	support-repair	120143		768	36896												forward-192	synthetic
+0	3	dso-near-tail	285296		768	36896												forward-192	synthetic
+0	3	direct-rank	132301		768	36896												forward-192	synthetic
+0	3	subtree-repair	194857		768	36896												forward-192	synthetic
+0	3	support-repair	118726		768	36896												forward-192	synthetic
+0	3	ssrp-separator	1251615		768	36896												forward-192	synthetic
+0	4	direct-rank	142912		768	36896												forward-192	synthetic
+0	4	subtree-repair	194085		768	36896												forward-192	synthetic
+0	4	support-repair	125134		768	36896												forward-192	synthetic
+0	4	ssrp-separator	1232424		768	36896												forward-192	synthetic
+0	4	dso-near-tail	286994		768	36896												forward-192	synthetic
+0	-1	direct-rank	189196	8357	768	36896	11446010075164615179	1153	2496									early-192	synthetic
+0	-1	subtree-repair	236936	32025	768	36896	11446010075164615179	1153										early-192	synthetic
+0	-1	support-repair	160114	31904	768	36896	11446010075164615179	1153		2112	1536	1344	960	1920	384	960	768	early-192	synthetic
+0	-1	ssrp-separator	1365796	40851	768	36896	11446010075164615179	1153										early-192	synthetic
+0	-1	dso-near-tail	403032	31159	768	36896	11446010075164615179	1153										early-192	synthetic
+0	0	subtree-repair	229443		768	36896												early-192	synthetic
+0	0	support-repair	162471		768	36896												early-192	synthetic
+0	0	ssrp-separator	1298124		768	36896												early-192	synthetic
+0	0	dso-near-tail	400516		768	36896												early-192	synthetic
+0	0	direct-rank	168837		768	36896												early-192	synthetic
+0	1	support-repair	161828		768	36896												early-192	synthetic
+0	1	ssrp-separator	1324405		768	36896												early-192	synthetic
+0	1	dso-near-tail	396477		768	36896												early-192	synthetic
+0	1	direct-rank	167042		768	36896												early-192	synthetic
+0	1	subtree-repair	226955		768	36896												early-192	synthetic
+0	2	ssrp-separator	1286438		768	36896												early-192	synthetic
+0	2	dso-near-tail	399894		768	36896												early-192	synthetic
+0	2	direct-rank	166925		768	36896												early-192	synthetic
+0	2	subtree-repair	228641		768	36896												early-192	synthetic
+0	2	support-repair	165404		768	36896												early-192	synthetic
+0	3	dso-near-tail	391860		768	36896												early-192	synthetic
+0	3	direct-rank	166397		768	36896												early-192	synthetic
+0	3	subtree-repair	223760		768	36896												early-192	synthetic
+0	3	support-repair	160249		768	36896												early-192	synthetic
+0	3	ssrp-separator	1337417		768	36896												early-192	synthetic
+0	4	direct-rank	170590		768	36896												early-192	synthetic
+0	4	subtree-repair	232477		768	36896												early-192	synthetic
+0	4	support-repair	159562		768	36896												early-192	synthetic
+0	4	ssrp-separator	1319266		768	36896												early-192	synthetic
+0	4	dso-near-tail	402829		768	36896												early-192	synthetic
+0	-1	direct-rank	234000	28121	768	36896	10693073272352882479	1153	3648									late-192	synthetic
+0	-1	subtree-repair	297523	70690	768	36896	10693073272352882479	1153										late-192	synthetic
+0	-1	support-repair	205583	44505	768	36896	10693073272352882479	1153		2112	1536	1920	2688	3072	3456	2688	768	late-192	synthetic
+0	-1	ssrp-separator	1349898	50721	768	36896	10693073272352882479	1153										late-192	synthetic
+0	-1	dso-near-tail	533273	44439	768	36896	10693073272352882479	1153										late-192	synthetic
+0	0	subtree-repair	268028		768	36896												late-192	synthetic
+0	0	support-repair	209100		768	36896												late-192	synthetic
+0	0	ssrp-separator	1321567		768	36896												late-192	synthetic
+0	0	dso-near-tail	530297		768	36896												late-192	synthetic
+0	0	direct-rank	210821		768	36896												late-192	synthetic
+0	1	support-repair	220109		768	36896												late-192	synthetic
+0	1	ssrp-separator	1350485		768	36896												late-192	synthetic
+0	1	dso-near-tail	540467		768	36896												late-192	synthetic
+0	1	direct-rank	221111		768	36896												late-192	synthetic
+0	1	subtree-repair	263958		768	36896												late-192	synthetic
+0	2	ssrp-separator	1316184		768	36896												late-192	synthetic
+0	2	dso-near-tail	514646		768	36896												late-192	synthetic
+0	2	direct-rank	207072		768	36896												late-192	synthetic
+0	2	subtree-repair	266912		768	36896												late-192	synthetic
+0	2	support-repair	207795		768	36896												late-192	synthetic
+0	3	dso-near-tail	460262		768	36896												late-192	synthetic
+0	3	direct-rank	139244		768	36896												late-192	synthetic
+0	3	subtree-repair	184521		768	36896												late-192	synthetic
+0	3	support-repair	144824		768	36896												late-192	synthetic
+0	3	ssrp-separator	867073		768	36896												late-192	synthetic
+0	4	direct-rank	144085		768	36896												late-192	synthetic
+0	4	subtree-repair	187036		768	36896												late-192	synthetic
+0	4	support-repair	134503		768	36896												late-192	synthetic
+0	4	ssrp-separator	931393		768	36896												late-192	synthetic
+0	4	dso-near-tail	415794		768	36896												late-192	synthetic
+0	-1	direct-rank	813050	132818	1536	147488	14339030474363845273	4609	14592									lateral-768	synthetic
+0	-1	subtree-repair	1004968	241771	1536	147488	14339030474363845273	4609										lateral-768	synthetic
+0	-1	support-repair	943517	347463	768	147488	14339030474363845273	4609		8448	4608	16128	11520	27648	15360	11520	4608	lateral-768	synthetic
+0	-1	ssrp-separator	5499443	249513	2304	147488	14339030474363845273	4609										lateral-768	synthetic
+0	-1	dso-near-tail	1804741	217676	1536	147488	14339030474363845273	4609										lateral-768	synthetic
+0	0	subtree-repair	969163		1536	147488												lateral-768	synthetic
+0	0	support-repair	904069		768	147488												lateral-768	synthetic
+0	0	ssrp-separator	4922974		2304	147488												lateral-768	synthetic
+0	0	dso-near-tail	1709340		1536	147488												lateral-768	synthetic
+0	0	direct-rank	604532		1536	147488												lateral-768	synthetic
+0	1	support-repair	778389		768	147488												lateral-768	synthetic
+0	1	ssrp-separator	4623247		2304	147488												lateral-768	synthetic
+0	1	dso-near-tail	1637397		1536	147488												lateral-768	synthetic
+0	1	direct-rank	582724		1536	147488												lateral-768	synthetic
+0	1	subtree-repair	818152		1536	147488												lateral-768	synthetic
+0	2	ssrp-separator	4808576		2304	147488												lateral-768	synthetic
+0	2	dso-near-tail	1727889		1536	147488												lateral-768	synthetic
+0	2	direct-rank	623136		1536	147488												lateral-768	synthetic
+0	2	subtree-repair	867374		1536	147488												lateral-768	synthetic
+0	2	support-repair	809766		768	147488												lateral-768	synthetic
+0	3	dso-near-tail	1720154		1536	147488												lateral-768	synthetic
+0	3	direct-rank	671305		1536	147488												lateral-768	synthetic
+0	3	subtree-repair	949399		1536	147488												lateral-768	synthetic
+0	3	support-repair	906644		768	147488												lateral-768	synthetic
+0	3	ssrp-separator	5455276		2304	147488												lateral-768	synthetic
+0	4	direct-rank	648930		1536	147488												lateral-768	synthetic
+0	4	subtree-repair	862809		1536	147488												lateral-768	synthetic
+0	4	support-repair	817176		768	147488												lateral-768	synthetic
+0	4	ssrp-separator	4855158		2304	147488												lateral-768	synthetic
+0	4	dso-near-tail	1629163		1536	147488												lateral-768	synthetic
+0	-1	direct-rank	469813	75667	1536	147488	9786618776010580749	4609	8448									forward-768	synthetic
+0	-1	subtree-repair	603136	43516	768	147488	9786618776010580749	4609										forward-768	synthetic
+0	-1	support-repair	334288	54122	768	147488	9786618776010580749	4609		8448	8448	768	1536	768	0	1536	768	forward-768	synthetic
+0	-1	ssrp-separator	5181075	53020	2304	147488	9786618776010580749	4609										forward-768	synthetic
+0	-1	dso-near-tail	826061	39115	1536	147488	9786618776010580749	4609										forward-768	synthetic
+0	0	subtree-repair	533284		768	147488												forward-768	synthetic
+0	0	support-repair	316800		768	147488												forward-768	synthetic
+0	0	ssrp-separator	4428593		2304	147488												forward-768	synthetic
+0	0	dso-near-tail	740678		1536	147488												forward-768	synthetic
+0	0	direct-rank	350475		1536	147488												forward-768	synthetic
+0	1	support-repair	299781		768	147488												forward-768	synthetic
+0	1	ssrp-separator	4299009		2304	147488												forward-768	synthetic
+0	1	dso-near-tail	797141		1536	147488												forward-768	synthetic
+0	1	direct-rank	389988		1536	147488												forward-768	synthetic
+0	1	subtree-repair	592895		768	147488												forward-768	synthetic
+0	2	ssrp-separator	4952146		2304	147488												forward-768	synthetic
+0	2	dso-near-tail	862273		1536	147488												forward-768	synthetic
+0	2	direct-rank	398626		1536	147488												forward-768	synthetic
+0	2	subtree-repair	571023		768	147488												forward-768	synthetic
+0	2	support-repair	338729		768	147488												forward-768	synthetic
+0	3	dso-near-tail	839374		1536	147488												forward-768	synthetic
+0	3	direct-rank	386794		1536	147488												forward-768	synthetic
+0	3	subtree-repair	529716		768	147488												forward-768	synthetic
+0	3	support-repair	309899		768	147488												forward-768	synthetic
+0	3	ssrp-separator	4574956		2304	147488												forward-768	synthetic
+0	4	direct-rank	346036		1536	147488												forward-768	synthetic
+0	4	subtree-repair	484879		768	147488												forward-768	synthetic
+0	4	support-repair	291061		768	147488												forward-768	synthetic
+0	4	ssrp-separator	3932448		2304	147488												forward-768	synthetic
+0	4	dso-near-tail	682467		1536	147488												forward-768	synthetic
+0	-1	direct-rank	452654	24690	1536	147488	11263919905749145785	4609	9984									early-768	synthetic
+0	-1	subtree-repair	671469	72881	768	147488	11263919905749145785	4609										early-768	synthetic
+0	-1	support-repair	469137	122910	768	147488	11263919905749145785	4609		8448	6144	5376	3840	7680	1536	3840	3072	early-768	synthetic
+0	-1	ssrp-separator	5303983	93464	2304	147488	11263919905749145785	4609										early-768	synthetic
+0	-1	dso-near-tail	1019704	61224	1536	147488	11263919905749145785	4609										early-768	synthetic
+0	0	subtree-repair	561206		768	147488												early-768	synthetic
+0	0	support-repair	405218		768	147488												early-768	synthetic
+0	0	ssrp-separator	4072681		2304	147488												early-768	synthetic
+0	0	dso-near-tail	959289		1536	147488												early-768	synthetic
+0	0	direct-rank	358165		1536	147488												early-768	synthetic
+0	1	support-repair	409253		768	147488												early-768	synthetic
+0	1	ssrp-separator	4373484		2304	147488												early-768	synthetic
+0	1	dso-near-tail	1185958		1536	147488												early-768	synthetic
+0	1	direct-rank	423504		1536	147488												early-768	synthetic
+0	1	subtree-repair	668288		768	147488												early-768	synthetic
+0	2	ssrp-separator	5020525		2304	147488												early-768	synthetic
+0	2	dso-near-tail	1225432		1536	147488												early-768	synthetic
+0	2	direct-rank	443308		1536	147488												early-768	synthetic
+0	2	subtree-repair	698598		768	147488												early-768	synthetic
+0	2	support-repair	491133		768	147488												early-768	synthetic
+0	3	dso-near-tail	1187491		1536	147488												early-768	synthetic
+0	3	direct-rank	429745		1536	147488												early-768	synthetic
+0	3	subtree-repair	681830		768	147488												early-768	synthetic
+0	3	support-repair	490912		768	147488												early-768	synthetic
+0	3	ssrp-separator	5299902		2304	147488												early-768	synthetic
+0	4	direct-rank	435896		1536	147488												early-768	synthetic
+0	4	subtree-repair	667406		768	147488												early-768	synthetic
+0	4	support-repair	475509		768	147488												early-768	synthetic
+0	4	ssrp-separator	4738240		2304	147488												early-768	synthetic
+0	4	dso-near-tail	1061074		1536	147488												early-768	synthetic
+0	-1	direct-rank	521388	69040	1536	147488	5441050810935134269	4609	14592									late-768	synthetic
+0	-1	subtree-repair	627375	94868	1536	147488	5441050810935134269	4609										late-768	synthetic
+0	-1	support-repair	491611	127871	768	147488	5441050810935134269	4609		8448	6144	7680	10752	12288	13824	10752	3072	late-768	synthetic
+0	-1	ssrp-separator	4602955	102700	2304	147488	5441050810935134269	4609										late-768	synthetic
+0	-1	dso-near-tail	1419413	101909	1536	147488	5441050810935134269	4609										late-768	synthetic
+0	0	subtree-repair	707844		1536	147488												late-768	synthetic
+0	0	support-repair	610447		768	147488												late-768	synthetic
+0	0	ssrp-separator	4375974		2304	147488												late-768	synthetic
+0	0	dso-near-tail	1343013		1536	147488												late-768	synthetic
+0	0	direct-rank	494525		1536	147488												late-768	synthetic
+0	1	support-repair	544745		768	147488												late-768	synthetic
+0	1	ssrp-separator	4267582		2304	147488												late-768	synthetic
+0	1	dso-near-tail	1324970		1536	147488												late-768	synthetic
+0	1	direct-rank	496791		1536	147488												late-768	synthetic
+0	1	subtree-repair	665878		1536	147488												late-768	synthetic
+0	2	ssrp-separator	4471431		2304	147488												late-768	synthetic
+0	2	dso-near-tail	1635301		1536	147488												late-768	synthetic
+0	2	direct-rank	603612		1536	147488												late-768	synthetic
+0	2	subtree-repair	805885		1536	147488												late-768	synthetic
+0	2	support-repair	656699		768	147488												late-768	synthetic
+0	3	dso-near-tail	1627126		1536	147488												late-768	synthetic
+0	3	direct-rank	597404		1536	147488												late-768	synthetic
+0	3	subtree-repair	803184		1536	147488												late-768	synthetic
+0	3	support-repair	661357		768	147488												late-768	synthetic
+0	3	ssrp-separator	4663436		2304	147488												late-768	synthetic
+0	4	direct-rank	497239		1536	147488												late-768	synthetic
+0	4	subtree-repair	672448		1536	147488												late-768	synthetic
+0	4	support-repair	541819		768	147488												late-768	synthetic
+0	4	ssrp-separator	4028440		2304	147488												late-768	synthetic
+0	4	dso-near-tail	1260489		1536	147488												late-768	synthetic

@@ -1,6 +1,6 @@
-##### Direct-Rank 展示结果
+##### Direct-Rank 对照实验结果
 
-这些表对应静态有向无权图、固定源点集合、单边失效、$0\le k\le H\le 6$ 的精确可达判定。与 [方法、实验及复跑说明](../../../docs/research/failure-reachability.md#展示结果复查) 一起使用
+这些表对应静态有向无权图、固定源点集合、单边失效、$0\le k\le H\le 6$ 的精确可达判定。与 [方法、实验及复跑说明](../../../docs/research/failure-reachability.md#实验结果复查) 一起使用
 
 | 表 | 内容 |
 | --- | --- |

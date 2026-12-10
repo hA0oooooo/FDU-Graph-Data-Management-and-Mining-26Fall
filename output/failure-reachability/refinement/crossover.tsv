@@ -1,0 +1,49 @@
+stream	graph	group	profile	family	previous_failing_queries	first_verified_queries	confirmed_at_queries	max_queries	status
+original	email-Eu-core	1	flip-0	indexed	0	100	1000	7168	stable-observed
+original	email-Eu-core	1	flip-0	online				7168	right-censored
+original	email-Eu-core	1	flip-0	batch				7168	right-censored
+original	email-Eu-core	1	flip-50-clustered	indexed	0	100	1000	7168	stable-observed
+original	email-Eu-core	1	flip-50-clustered	online				7168	right-censored
+original	email-Eu-core	1	flip-50-clustered	batch				7168	right-censored
+original	email-Eu-core	1	flip-50	indexed	0	100	1000	7168	stable-observed
+original	email-Eu-core	1	flip-50	online				7168	right-censored
+original	email-Eu-core	1	flip-50	batch				7168	right-censored
+original	email-Eu-core	2	flip-0	indexed	0	100	1000	7700	stable-observed
+original	email-Eu-core	2	flip-0	online				7700	right-censored
+original	email-Eu-core	2	flip-0	batch				7700	right-censored
+original	email-Eu-core	2	flip-50-clustered	indexed	0	100	1000	7700	stable-observed
+original	email-Eu-core	2	flip-50-clustered	online				7700	right-censored
+original	email-Eu-core	2	flip-50-clustered	batch				7700	right-censored
+original	email-Eu-core	2	flip-50	indexed	0	100	1000	7700	stable-observed
+original	email-Eu-core	2	flip-50	online				7700	right-censored
+original	email-Eu-core	2	flip-50	batch				7700	right-censored
+original	web-Google	1	flip-0	indexed	0	100	1000	10000	stable-observed
+original	web-Google	1	flip-0	online	1000	5000	10000	10000	stable-observed
+original	web-Google	1	flip-0	batch	1000	5000	10000	10000	stable-observed
+original	web-Google	1	flip-50-clustered	indexed	0	100	1000	10000	stable-observed
+original	web-Google	1	flip-50-clustered	online	1000	5000	10000	10000	stable-observed
+original	web-Google	1	flip-50-clustered	batch	1000	5000	10000	10000	stable-observed
+original	web-Google	1	flip-50	indexed	0	100	1000	10000	stable-observed
+original	web-Google	1	flip-50	online	1000	5000	10000	10000	stable-observed
+original	web-Google	1	flip-50	batch	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-0	indexed	0	100	1000	10000	stable-observed
+original	web-Google	2	flip-0	online	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-0	batch	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-50-clustered	indexed	0	100	1000	10000	stable-observed
+original	web-Google	2	flip-50-clustered	online	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-50-clustered	batch	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-50	indexed	0	100	1000	10000	stable-observed
+original	web-Google	2	flip-50	online	1000	5000	10000	10000	stable-observed
+original	web-Google	2	flip-50	batch	1000	5000	10000	10000	stable-observed
+replay	web-Google	1	flip-50	indexed	0	100	1000	10000	stable-observed
+replay	web-Google	1	flip-50	online	2000	3500	5000	10000	stable-observed
+replay	web-Google	1	flip-50	batch	2000	3500	5000	10000	stable-observed
+replay	web-Google	2	flip-50	indexed	0	100	1000	10000	stable-observed
+replay	web-Google	2	flip-50	online	1000	2000	3500	10000	stable-observed
+replay	web-Google	2	flip-50	batch	1000	2000	3500	10000	stable-observed
+disjoint	web-Google	1	flip-50	indexed	0	100	1000	10000	stable-observed
+disjoint	web-Google	1	flip-50	online	1000	2000	3500	10000	stable-observed
+disjoint	web-Google	1	flip-50	batch	1000	2000	3500	10000	stable-observed
+disjoint	web-Google	2	flip-50	indexed	0	100	1000	10000	stable-observed
+disjoint	web-Google	2	flip-50	online	1000	2000	3500	10000	stable-observed
+disjoint	web-Google	2	flip-50	batch	1000	2000	3500	10000	stable-observed

@@ -1,0 +1,84 @@
+{
+  "methods": 5,
+  "real_sources": 12,
+  "synthetic_cells": 8,
+  "rounds": 5,
+  "diagnostic_rounds": 1,
+  "timing_rows": 500,
+  "diagnostic_rows": 100,
+  "layer_confirmation_timing_rows": 200,
+  "source_pool_seed": 41371,
+  "cpu_assignment": {
+    "email-Eu-core": 5,
+    "web-Google": 6,
+    "soc-Pokec": 7,
+    "synthetic": 8,
+    "work-diagnostic": 9,
+    "synthetic-confirmation": 22
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "compiler": "11.4.0",
+  "address_space_GiB": 8,
+  "shared_graph_read": "excluded; measured separately in subtree-work",
+  "timed": "per-source fresh allocation through same encoded RankRow; five methods rotate by round, forked from a parent with shared CSR",
+  "binary_sha256": "8a3a13c65ded112aded53fb33f005b60efce08c05a7e2a1ca3d3f2f957d300e7",
+  "diagnostic_binary_sha256": "e60afa94e1a8e2b200f8d650f3c6dcbe83e46e507fa5279a2b4a089147b5fd2a",
+  "initial_cpp_sources": {
+    "src/baselines/failure/replacement.hpp": "8c775a447bd2fcb41f593e35757959c91afd317e198fcffc88389cd4a45e288f",
+    "src/baselines/failure/subtree.hpp": "2bf416f2732a8705e0e48dedfbbb72032e5a3802eecd99916016c0a4f72af59a",
+    "src/baselines/failure/support_repair.hpp": "dc1b1264f86ec4b2e5b4ed170c5e762e9f3805611985ac3ebe5b25d9e2f0d1c4",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/mechanism.cpp": "666c4c72930ea74f672ef27611fa3319bfefad83eb93810eeba573de197e83bc",
+    "src/failure_reachability/rank.hpp": "e77768fc3ba250f27de6dc160c62b1df9a37f63ba9a2568bbf08c033e95eda46",
+    "src/failure_reachability/replacement_layout.hpp": "ed717f4e5f1182520dd7060cdf9696c3b44ebee0b5580018d8d1fb725aa5b26f",
+    "src/failure_reachability/review_build.cpp": "92e4c4b3b8b8a1d0b6e71fdbe69994da543c8fd8c1ed59b6f46f023be6d6f85a"
+  },
+  "diagnostic_dependencies": {
+    "src/failure_reachability/subtree_diagnostic.cpp": "ec6390a63db2c14a969acae0edbe9caa8eea060e8d3b6da78b60835cf19bd390",
+    "src/failure_reachability/mechanism_input.hpp": "bc21adaedbc87cd8d375e93ead187743cf26ed72d2b77fef910fab2ff816f1f8",
+    "src/baselines/failure/subtree.hpp": "2bf416f2732a8705e0e48dedfbbb72032e5a3802eecd99916016c0a4f72af59a",
+    "src/baselines/failure/support_repair.hpp": "936ac8c02095257af34ff49850302df22e191b709ef9154f6efc5bd642edb7cf",
+    "src/failure_reachability/rank.hpp": "e77768fc3ba250f27de6dc160c62b1df9a37f63ba9a2568bbf08c033e95eda46"
+  },
+  "verification": "The frozen source rebuilt the timed executable byte for byte. The maintained harness reproduced all five canonical digests on forward-192.",
+  "timed_input_and_raw_sha256": {
+    "early-192.tsv": "7d9fda32f2d570542b825a82df7256c0d445800f3f8fcd2204a18ba71c88fc8b",
+    "early-768.tsv": "8d81072ad1dcd37446aa7b22dde79f87eb099b316603edd93d827fe083483be2",
+    "email-Eu-core.tsv": "f8244eb91635656d00305cd1d3528a7484ec3ec985646b1e782724595ebeaff7",
+    "forward-192.tsv": "519b7c964928b9ebe519dc896e73886f1f4545bb927ce3ee585c94946dfb18ad",
+    "forward-768.tsv": "826ed4bf6396d0e8e82ef1e05cc99d9b33e3f7063e2883cfe2d089030c4891ab",
+    "late-192.tsv": "35c930af1baa6b25cf98d94e56c15d244554408be084819f4e0ba59672d9612a",
+    "late-768.tsv": "2bf774a786852c6aa84bb51db0a609130d5b31072f42f8b2bc7457600b6a35b9",
+    "lateral-192.tsv": "1613ff63523d0224e561fe4803ae224996d73b9117afa9702391d66ab20678ce",
+    "lateral-768.tsv": "d6fa4c406c2a6b3f7a1a7a362f7a6869b68d98e6b7caa08114d82e4a8abd7a6d",
+    "soc-Pokec.tsv": "b29a0b9ddbf841e580f486f5314dd412cd7d54538da4e1ffb9a33ace2b57ca92",
+    "web-Google.tsv": "ec7dbc1a5702a473e8ad7629df9d1753e2badcd4f2701c34c5dc7f315426e3ac"
+  },
+  "second_batch_raw_sha256": {
+    "early-192.tsv": "2b804555475c9293dbbfefc53dbdff68502545d475d797b8dd10003fabe1704e",
+    "early-768.tsv": "f14faaf40c3678104680fd9e1206317874b392594601e335f93f102d92c982c9",
+    "forward-192.tsv": "f50c3aa5ddbda8dec20d8fd64b50b923f844dfdc0cf1190d09c7a3eb1e8cece9",
+    "forward-768.tsv": "04526d8e2a1ef5bf95e311866f38970cf98413af8355ada8e021354613e049c9",
+    "late-192.tsv": "aa826b5d51b3de34d2f9626ca34d5798ae5f1d06959e0d89bde30926ffd9d027",
+    "late-768.tsv": "5c2ca251825fec79fc4c0977149c206462672708dffa85a8036c4b082288dfd1",
+    "lateral-192.tsv": "953692c9aa823c51d0efe839369f57ceb70709c1cd2f4a56be3830c293163fdc",
+    "lateral-768.tsv": "e97182ab3b131152a0006a560f1e35ff655b139582700dfb16dc387443232659"
+  },
+  "tests_sha256": "a64368a50dab38637848e5d6b3cf15b42ec626e70d6c0df24e47c756b4b0a7e3",
+  "subtree_raw_summary_sha256": "b1cff45227a346dd364919c05c110dcc36ab5570b9d2e0e38d9fda1b394e5240",
+  "tables_sha256": {
+    "mechanism-effects.tsv": "1582f72cf62a006266ed363798af764ebc1f3e77a7d2a21102e5d148d4af3bc3",
+    "mechanism-inputs.tsv": "42a6007371ec49638463e8614a77efcf1a1c1854ab56b1dc352cdf7012032a76",
+    "mechanism-layer-check.tsv": "319836c2f7cebb69836fb7b973438ebbc2f537f14ea9c0cab5add40c4596c92e",
+    "mechanism-rounds.tsv": "3b6b3c2f0707b3854cc91347bd19eb2868beeffd94579801c2f3d519f349ec68",
+    "subtree-work.tsv": "e741a0c3e0ea009f162eb7e944800a6b647233eb36d678c176fd4bde92b6cb7b"
+  }
+}

@@ -1,0 +1,7 @@
+graph	group	profile	family	previous_failing_queries	first_verified_queries	confirmed_at_queries	max_queries	status	source
+email-Eu-core	1	single-source	indexed	0	100	250	600	stable-observed	84
+email-Eu-core	1	single-source	online				600	right-censored	84
+email-Eu-core	1	single-source	batch				600	right-censored	84
+web-Google	1	single-source	indexed	0	100	250	2208	stable-observed	679830
+web-Google	1	single-source	online	500	1000	2208	2208	stable-observed	679830
+web-Google	1	single-source	batch	500	1000	2208	2208	stable-observed	679830

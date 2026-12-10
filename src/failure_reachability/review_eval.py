@@ -225,7 +225,7 @@ def main():
     out=a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     engine={}
-    sources=[HERE / "review_eval.py", HERE / "rank.hpp", HERE / "compact.hpp", HERE / "algorithm.hpp",
+    sources=[HERE / "review_eval.py", HERE / "replacement_layout.hpp", HERE / "rank.hpp", HERE / "compact.hpp", HERE / "algorithm.hpp",
              Path("src/benchmark/graph.hpp"), Path("src/baselines/failure/replacement.hpp"),
              Path("src/baselines/failure/subtree.hpp")]
     for name in ("build","queries"):

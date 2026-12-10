@@ -1,0 +1,105 @@
+protocol	graph	group	profile	queries	method	index_B	warm_ns	nondominated	dominated_by	frontier_rounds_of_5	build_ns	process_peak_kib
+four-additional-graphs	soc-LiveJournal1	1	flip-50	96	direct-rank	114042116	29.291666666666668	0	dso-near-tail,ssrp-separator,subtree-repair	1	2136991887	989060
+four-additional-graphs	soc-LiveJournal1	1	flip-50	96	dso-near-tail	75956864	28.09375	0	subtree-repair	0	16388556983	1079996
+four-additional-graphs	soc-LiveJournal1	1	flip-50	96	ssrp-separator	75956864	28.427083333333332	0	dso-near-tail,subtree-repair	2	10895364410	2419660
+four-additional-graphs	soc-LiveJournal1	1	flip-50	96	subtree-repair	75956864	28.083333333333332	1		3	7659936506	902676
+four-additional-graphs	soc-LiveJournal1	1	natural	512	direct-rank	114042116	20.826171875	0	dso-near-tail,ssrp-separator,subtree-repair	0	2099345933	989072
+four-additional-graphs	soc-LiveJournal1	1	natural	512	dso-near-tail	75956864	19.501953125	0	ssrp-separator	0	16099669712	1080004
+four-additional-graphs	soc-LiveJournal1	1	natural	512	ssrp-separator	75956864	19.193359375	1		4	10784429035	2420440
+four-additional-graphs	soc-LiveJournal1	1	natural	512	subtree-repair	75956864	19.875	0	dso-near-tail,ssrp-separator	1	7384088758	902676
+four-additional-graphs	soc-Pokec	1	flip-50	382	direct-rank	208999312	29.369109947643977	1		5	3105713116	609704
+four-additional-graphs	soc-Pokec	1	flip-50	382	dso-near-tail	117649440	35.88743455497382	1		2	27972993953	575180
+four-additional-graphs	soc-Pokec	1	flip-50	382	ssrp-separator	117649440	36.09947643979058	0	dso-near-tail,subtree-repair	1	17760081982	1322140
+four-additional-graphs	soc-Pokec	1	flip-50	382	subtree-repair	117649440	36.018324607329845	0	dso-near-tail	2	12933839603	468744
+four-additional-graphs	soc-Pokec	1	natural	1000	direct-rank	208999312	25.803	1		4	3947889529	609724
+four-additional-graphs	soc-Pokec	1	natural	1000	dso-near-tail	117649440	38.3	0	ssrp-separator	1	35727481403	575200
+four-additional-graphs	soc-Pokec	1	natural	1000	ssrp-separator	117649440	36.248	1		4	20919032947	1314640
+four-additional-graphs	soc-Pokec	1	natural	1000	subtree-repair	117649440	45.531	0	dso-near-tail,ssrp-separator	0	17700128628	468820
+four-additional-graphs	web-BerkStan	1	flip-50	312	direct-rank	1408640	36.49679487179487	1		5	8707968	74728
+four-additional-graphs	web-BerkStan	1	flip-50	312	dso-near-tail	11410976	36.48397435897436	0	ssrp-separator,subtree-repair	0	38554760	87784
+four-additional-graphs	web-BerkStan	1	flip-50	312	ssrp-separator	11410976	33.45192307692308	1		4	43412477	98536
+four-additional-graphs	web-BerkStan	1	flip-50	312	subtree-repair	11410976	35.24679487179487	0	ssrp-separator	1	25709788	86248
+four-additional-graphs	web-BerkStan	1	natural	1000	direct-rank	1408640	15.641	1		5	9022315	74728
+four-additional-graphs	web-BerkStan	1	natural	1000	dso-near-tail	11410976	14.595	0	ssrp-separator,subtree-repair	1	40129362	87784
+four-additional-graphs	web-BerkStan	1	natural	1000	ssrp-separator	11410976	13.725	1		2	44321118	98536
+four-additional-graphs	web-BerkStan	1	natural	1000	subtree-repair	11410976	13.815	0	ssrp-separator	2	26745050	86248
+four-additional-graphs	wiki-Talk	1	natural	1000	direct-rank	1796480	14.763	1		5	11781984	78976
+four-additional-graphs	wiki-Talk	1	natural	1000	dso-near-tail	38310432	8.321	0	subtree-repair	0	33443522	126592
+four-additional-graphs	wiki-Talk	1	natural	1000	ssrp-separator	38310432	9.761	0	dso-near-tail,subtree-repair	0	49307562	147328
+four-additional-graphs	wiki-Talk	1	natural	1000	subtree-repair	38310432	7.447	1		5	33809076	126592
+prior-three-graphs	cit-Patents	1	flip-50	589	direct-rank	11381728	42.44142614601019	1		5	23799713	200352
+prior-three-graphs	cit-Patents	1	flip-50	589	dso-near-tail	241613616	38.28183361629881	1		2	154886522	443040
+prior-three-graphs	cit-Patents	1	flip-50	589	ssrp-separator	241613616	39.444821731748725	0	dso-near-tail,subtree-repair	3	376624278	480304
+prior-three-graphs	cit-Patents	1	flip-50	589	subtree-repair	241613616	38.50933786078099	0	dso-near-tail	0	158203613	443040
+prior-three-graphs	cit-Patents	1	natural	50000	direct-rank	11381728	27.14244	1		5	23490271	201888
+prior-three-graphs	cit-Patents	1	natural	50000	dso-near-tail	241613616	29.42358	0	direct-rank	0	162659561	446880
+prior-three-graphs	cit-Patents	1	natural	50000	ssrp-separator	241613616	30.11706	0	direct-rank,dso-near-tail	1	391787650	480484
+prior-three-graphs	cit-Patents	1	natural	50000	subtree-repair	241613616	30.30554	0	direct-rank,dso-near-tail,ssrp-separator	0	165505154	446880
+prior-three-graphs	cit-Patents	1	repeated	1280	direct-rank	11381728	37.46015625	1		5	23967350	200352
+prior-three-graphs	cit-Patents	1	repeated	1280	dso-near-tail	241613616	37.190625	0	ssrp-separator,subtree-repair	1	163344468	443040
+prior-three-graphs	cit-Patents	1	repeated	1280	ssrp-separator	241613616	35.778125	0	subtree-repair	0	377361478	479892
+prior-three-graphs	cit-Patents	1	repeated	1280	subtree-repair	241613616	33.84140625	1		4	162958806	443040
+prior-three-graphs	cit-Patents	2	flip-50	576	direct-rank	11916256	42.635416666666664	1		5	30838655	201120
+prior-three-graphs	cit-Patents	2	flip-50	576	dso-near-tail	241880880	42.526041666666664	0	ssrp-separator	1	188214019	444576
+prior-three-graphs	cit-Patents	2	flip-50	576	ssrp-separator	241880880	41.484375	1		2	369347075	480544
+prior-three-graphs	cit-Patents	2	flip-50	576	subtree-repair	241880880	44.14756944444444	0	direct-rank,dso-near-tail,ssrp-separator	1	179431380	443808
+prior-three-graphs	cit-Patents	2	natural	50000	direct-rank	11916256	26.8164	1		5	29960484	203424
+prior-three-graphs	cit-Patents	2	natural	50000	dso-near-tail	241880880	29.68084	0	direct-rank,ssrp-separator,subtree-repair	0	181127454	446880
+prior-three-graphs	cit-Patents	2	natural	50000	ssrp-separator	241880880	29.47274	0	direct-rank,subtree-repair	0	411146605	481196
+prior-three-graphs	cit-Patents	2	natural	50000	subtree-repair	241880880	29.11618	0	direct-rank	0	181129934	446880
+prior-three-graphs	cit-Patents	2	repeated	1280	direct-rank	11916256	35.965625	1		5	30147074	201120
+prior-three-graphs	cit-Patents	2	repeated	1280	dso-near-tail	241880880	35.26640625	0	ssrp-separator	1	178082449	444576
+prior-three-graphs	cit-Patents	2	repeated	1280	ssrp-separator	241880880	34.8734375	1		3	371076636	480576
+prior-three-graphs	cit-Patents	2	repeated	1280	subtree-repair	241880880	38.44375	0	direct-rank,dso-near-tail,ssrp-separator	0	181499822	443808
+prior-three-graphs	email-Eu-core	1	flip-50	418	direct-rank	420864	40.86124401913876	1		2	2629613	1536
+prior-three-graphs	email-Eu-core	1	flip-50	418	dso-near-tail	265920	46.83253588516747	0	ssrp-separator,subtree-repair	1	17759032	1536
+prior-three-graphs	email-Eu-core	1	flip-50	418	ssrp-separator	265920	42.38755980861244	1		3	23863814	2304
+prior-three-graphs	email-Eu-core	1	flip-50	418	subtree-repair	265920	44.70095693779904	0	ssrp-separator	1	8006125	1536
+prior-three-graphs	email-Eu-core	1	natural	50000	direct-rank	420864	35.58978	0	dso-near-tail,subtree-repair	1	2449731	2940
+prior-three-graphs	email-Eu-core	1	natural	50000	dso-near-tail	265920	34.63506	0	subtree-repair	3	16077609	2940
+prior-three-graphs	email-Eu-core	1	natural	50000	ssrp-separator	265920	37.3435	0	dso-near-tail,subtree-repair	0	19980726	3708
+prior-three-graphs	email-Eu-core	1	natural	50000	subtree-repair	265920	34.2963	1		2	7490284	2940
+prior-three-graphs	email-Eu-core	1	repeated	1280	direct-rank	420864	44.83984375	0	dso-near-tail,ssrp-separator,subtree-repair	2	2914058	1536
+prior-three-graphs	email-Eu-core	1	repeated	1280	dso-near-tail	265920	44.1921875	0	ssrp-separator	1	16491756	1536
+prior-three-graphs	email-Eu-core	1	repeated	1280	ssrp-separator	265920	42.4453125	1		3	23278151	2304
+prior-three-graphs	email-Eu-core	1	repeated	1280	subtree-repair	265920	44.51484375	0	dso-near-tail,ssrp-separator	1	8213856	1536
+prior-three-graphs	email-Eu-core	2	flip-50	686	direct-rank	484736	42.23906705539358	0	ssrp-separator,subtree-repair	1	3295564	1536
+prior-three-graphs	email-Eu-core	2	flip-50	686	dso-near-tail	296768	46.2201166180758	0	ssrp-separator,subtree-repair	1	22118922	1536
+prior-three-graphs	email-Eu-core	2	flip-50	686	ssrp-separator	296768	40.25655976676385	1		3	27339025	2304
+prior-three-graphs	email-Eu-core	2	flip-50	686	subtree-repair	296768	40.58454810495627	0	ssrp-separator	1	9907142	1536
+prior-three-graphs	email-Eu-core	2	natural	50000	direct-rank	484736	40.41468	1		3	3502786	2940
+prior-three-graphs	email-Eu-core	2	natural	50000	dso-near-tail	296768	41.71958	1		1	23917810	2940
+prior-three-graphs	email-Eu-core	2	natural	50000	ssrp-separator	296768	43.02152	0	dso-near-tail	3	25150419	3708
+prior-three-graphs	email-Eu-core	2	natural	50000	subtree-repair	296768	47.69962	0	dso-near-tail,ssrp-separator	1	10750071	2940
+prior-three-graphs	email-Eu-core	2	repeated	1280	direct-rank	484736	46.6921875	0	ssrp-separator	1	3511328	1536
+prior-three-graphs	email-Eu-core	2	repeated	1280	dso-near-tail	296768	48.90078125	0	ssrp-separator	0	21672822	1536
+prior-three-graphs	email-Eu-core	2	repeated	1280	ssrp-separator	296768	42.90390625	1		4	25875538	2304
+prior-three-graphs	email-Eu-core	2	repeated	1280	subtree-repair	296768	51.22890625	0	dso-near-tail,ssrp-separator	1	10582862	1536
+prior-three-graphs	web-Google	1	flip-50	1000	direct-rank	4347808	48.7	1		5	22532432	59744
+prior-three-graphs	web-Google	1	flip-50	1000	dso-near-tail	56905648	50.874	0	direct-rank,ssrp-separator	0	116391639	115040
+prior-three-graphs	web-Google	1	flip-50	1000	ssrp-separator	56905648	49.771	0	direct-rank	1	107759769	125024
+prior-three-graphs	web-Google	1	flip-50	1000	subtree-repair	56905648	53.325	0	direct-rank,dso-near-tail,ssrp-separator	0	91081780	115040
+prior-three-graphs	web-Google	1	natural	50000	direct-rank	4347808	26.544	1		5	23587299	61280
+prior-three-graphs	web-Google	1	natural	50000	dso-near-tail	56905648	29.37956	0	direct-rank,subtree-repair	0	122945065	117344
+prior-three-graphs	web-Google	1	natural	50000	ssrp-separator	56905648	30.83388	0	direct-rank,dso-near-tail,subtree-repair	0	118836983	127328
+prior-three-graphs	web-Google	1	natural	50000	subtree-repair	56905648	29.02124	0	direct-rank	0	94200279	116576
+prior-three-graphs	web-Google	1	repeated	1280	direct-rank	4347808	48.978125	1		5	23508290	59744
+prior-three-graphs	web-Google	1	repeated	1280	dso-near-tail	56905648	47.0671875	0	ssrp-separator	2	116862137	115040
+prior-three-graphs	web-Google	1	repeated	1280	ssrp-separator	56905648	45.42578125	1		1	109729847	125024
+prior-three-graphs	web-Google	1	repeated	1280	subtree-repair	56905648	47.753125	0	dso-near-tail,ssrp-separator	0	91738940	115040
+prior-three-graphs	web-Google	2	flip-50	1000	direct-rank	4650080	51.806	1		5	25606250	59744
+prior-three-graphs	web-Google	2	flip-50	1000	dso-near-tail	57056784	52.644	0	direct-rank,ssrp-separator	1	128349952	114272
+prior-three-graphs	web-Google	2	flip-50	1000	ssrp-separator	57056784	51.685	1		0	118581717	125792
+prior-three-graphs	web-Google	2	flip-50	1000	subtree-repair	57056784	53.366	0	direct-rank,dso-near-tail,ssrp-separator	2	95234152	114272
+prior-three-graphs	web-Google	2	natural	50000	direct-rank	4650080	26.3715	1		5	25469409	62048
+prior-three-graphs	web-Google	2	natural	50000	dso-near-tail	57056784	28.4899	0	direct-rank,ssrp-separator	0	125304971	116576
+prior-three-graphs	web-Google	2	natural	50000	ssrp-separator	57056784	28.35972	0	direct-rank	0	120453970	125792
+prior-three-graphs	web-Google	2	natural	50000	subtree-repair	57056784	28.65598	0	direct-rank,dso-near-tail,ssrp-separator	0	98437548	116576
+prior-three-graphs	web-Google	2	repeated	1280	direct-rank	4650080	59.765625	1		5	25875371	59744
+prior-three-graphs	web-Google	2	repeated	1280	dso-near-tail	57056784	54.70859375	0	ssrp-separator,subtree-repair	3	125136923	115040
+prior-three-graphs	web-Google	2	repeated	1280	ssrp-separator	57056784	50.95390625	1		1	121985156	123488
+prior-three-graphs	web-Google	2	repeated	1280	subtree-repair	57056784	52.55	0	ssrp-separator	1	96883137	114272
+wiki-active-sensitivity	wiki-Talk	1	flip-50	192	direct-rank	154139144	25.536458333333332	1		5	1056358338	403040
+wiki-active-sensitivity	wiki-Talk	1	flip-50	192	dso-near-tail	113645248	33.510416666666664	0	ssrp-separator	2	3861651800	502352
+wiki-active-sensitivity	wiki-Talk	1	flip-50	192	ssrp-separator	113645248	33.479166666666664	1		1	17284926037	695288
+wiki-active-sensitivity	wiki-Talk	1	flip-50	192	subtree-repair	113645248	33.96875	0	dso-near-tail,ssrp-separator	2	1646668731	323924

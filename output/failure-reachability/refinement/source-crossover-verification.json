@@ -1,0 +1,177 @@
+{
+  "selection": "largest distinct request count in each original matched flip-50 group 1; tie broken by smallest numeric source ID; filter in original order",
+  "cohorts": [
+    {
+      "graph": "email-Eu-core",
+      "group": 1,
+      "source": 84,
+      "selection_counts": {
+        "84": 600,
+        "127": 570,
+        "161": 586,
+        "177": 598,
+        "182": 570,
+        "226": 528,
+        "245": 588,
+        "290": 544,
+        "504": 574,
+        "543": 514,
+        "556": 514,
+        "776": 476,
+        "991": 506
+      },
+      "prefixes": [
+        100,
+        250,
+        500,
+        600
+      ],
+      "requests": 600,
+      "flips": 306,
+      "warm": 10,
+      "nodes": 1005,
+      "edges": "dataset/prepared/email-Eu-core.edges",
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "parent_requests_sha256": "5bbfd189f36843234a573ff53d8a4560ebac848f85a79da0c65e439c11a4cdf3",
+      "parent_warm_sha256": "ac7f833d50dab971053b94061734e985678bc331e91e8c92e4b8b3b5f76c2272",
+      "selected_sha256": "e9deeaf8b6bf7938cb41d3f324b2449e1097429cc59fa9cfd12fce232149f6cd",
+      "warm_sha256": "6b04da9cd6439e257238570293eee21a2ef8b66d49ed77a21f4b52cbadce8eda"
+    },
+    {
+      "graph": "web-Google",
+      "group": 1,
+      "source": 679830,
+      "selection_counts": {
+        "79285": 778,
+        "102476": 106,
+        "114189": 4,
+        "167470": 220,
+        "176445": 710,
+        "177239": 722,
+        "467024": 368,
+        "476247": 24,
+        "534428": 1314,
+        "551504": 216,
+        "679830": 2208,
+        "689162": 620,
+        "736926": 740,
+        "869807": 1970
+      },
+      "prefixes": [
+        100,
+        250,
+        500,
+        1000,
+        2208
+      ],
+      "requests": 2208,
+      "flips": 1116,
+      "warm": 30,
+      "nodes": 875713,
+      "edges": "dataset/prepared/web-Google.edges",
+      "graph_sha256": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+      "parent_requests_sha256": "9f1806ac7cf28449eaf24cd402d31e8958e5700f94e925d589040b859da03393",
+      "parent_warm_sha256": "81e89f8c89685f3beec0ce8690d13725c1364ad5371ebd9ec4344b50bfb0ba6b",
+      "selected_sha256": "95edcb0cd2624f9ff6ca9432c9d7179524095a2ecf54171a4a4898b2857f0961",
+      "warm_sha256": "c063332a4e5faceb2dc94ef9a6ab2b342cd9c7603271a940e831174ace9c58a5"
+    }
+  ],
+  "binary_sha256": "ad57212a3e881e3cf7d7917783db1e9816b6ef7070328de779418031b7d3a847",
+  "esti_sha256": "6cc096666cac135bbcbfec4c02da74e957659c5ac71a800d217d82dd4c9dd1b2",
+  "parent_protocol_sha256": "b1597ae1d96d379f23d07989006500f9d2bd3a4bdc947fda46e356f2c3ce4905",
+  "suite": "all",
+  "rounds": 5,
+  "address_cap_bytes": 8589934592,
+  "threads": 1,
+  "seed_condition": "one historically frozen group per graph",
+  "runner_sha256": "c17352e818a7d7750009a3023ab4e8fe38deb7a49b3669f47b340a8a99631911",
+  "publisher_sha256": "196c188ff1110f490d02673bb46c141cc3a8b5a6c02e865caf1285ccc3d210ed",
+  "prefix_receipts": [
+    {
+      "graph": "email-Eu-core",
+      "source": 84,
+      "queries": 100,
+      "flips": 52,
+      "requests_sha256": "429d534e31392aee301bc18232a43e70f7e11936143444a172fa9fdbf612419a",
+      "answers_sha256": "db3bd120726de4d0c6bdc5bae4bf9ba58d360ab137f1d0f5d565a06d64c8008b",
+      "timings_sha256": "16cef245ca0ef90420c1739abbf351ade742cb8d30a2a5b7ee3c593f716cb870"
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 84,
+      "queries": 250,
+      "flips": 130,
+      "requests_sha256": "5828b8657e054b170c2416ab98695e18f1f944f8b8b029a493007550a59bf423",
+      "answers_sha256": "453db450e17e9471cc14095a3531ec6ad1a5d0d12729bf5c78e5512191506cdd",
+      "timings_sha256": "471815a74eba2d7db6c3a9ecdef99dbccc05187f23fc3e6a04e89fa51f5ada49"
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 84,
+      "queries": 500,
+      "flips": 244,
+      "requests_sha256": "827f2cf8df7144be485f721a72485cc1abf5da3586f226f0e8b6f6b91e4576d8",
+      "answers_sha256": "ed87df832566b8a27581df29fae348b6a676a90f4d5b5aa2d19e1f440464d67f",
+      "timings_sha256": "78a6333532fe278b0cb419013373618a0a3c11d5b29137e61410b17ada6c096d"
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 84,
+      "queries": 600,
+      "flips": 306,
+      "requests_sha256": "38a0f0a8fe6f29f18c5dd3f5c01ddd740118f3b9cfe4f20f4baee98c536d9e57",
+      "answers_sha256": "d5ebaa0dcfd9fb11a8bcaa48abde454c1fb707af40d090ea4ebd2a919727a2a3",
+      "timings_sha256": "c41a5cdbe40ae428b07a1741d826a78a0b0cf62105f18be393da734afcb566b6"
+    },
+    {
+      "graph": "web-Google",
+      "source": 679830,
+      "queries": 100,
+      "flips": 44,
+      "requests_sha256": "ba02ae78b9dbacec2a46aa191ef8ac919d5ac45d90f7278b3c1acafc8504466c",
+      "answers_sha256": "d586528ba09380bdac3f38fd3d728f30354fae595df1d5d35d016463668fefe8",
+      "timings_sha256": "17ddd4481e931c946621ed0285c38cba233df5277907deb4a22b986c22be1843"
+    },
+    {
+      "graph": "web-Google",
+      "source": 679830,
+      "queries": 250,
+      "flips": 132,
+      "requests_sha256": "470eacdfa17f91eb8d0f012fa184f113a6f5df684a4dac96d4937c313439205b",
+      "answers_sha256": "5dd6272c3b339757b25db31613325a9b3bc61dab84078ef5ef64b7f9d5e24319",
+      "timings_sha256": "b81fb998c47b0e58443f90d987576872e2288b8e832cf8a751c33381df9c42e5"
+    },
+    {
+      "graph": "web-Google",
+      "source": 679830,
+      "queries": 500,
+      "flips": 272,
+      "requests_sha256": "2095fd61a2b2442f6021ac330112928db0c6cb935e0ccb8c7a75c6742f68c379",
+      "answers_sha256": "3a98f00d86634ad80e4b959aa221652a11bed866615f5c7df41636e692337661",
+      "timings_sha256": "2cb2ea74f861a7038d4b5e103bc3a410173896e4eb877a6780450c49f1dd61fc"
+    },
+    {
+      "graph": "web-Google",
+      "source": 679830,
+      "queries": 1000,
+      "flips": 532,
+      "requests_sha256": "fcc55e056345c94d133f8f9557be835dd230d1d441da6329f3ed57481d5b5c90",
+      "answers_sha256": "fddde9d1f4d8fc7f9ec21ff0351d86a4de85b6993fe729822317a9094b29d9b9",
+      "timings_sha256": "7403aa0fb126bff93989c0524e50930ddd2f8bcf95302ca04f183fdd155a7462"
+    },
+    {
+      "graph": "web-Google",
+      "source": 679830,
+      "queries": 2208,
+      "flips": 1116,
+      "requests_sha256": "b7fd317a90d2c26a4edbbaa46b208f6a0bfc4a93d140a30e86daa4ad570b2a49",
+      "answers_sha256": "912009ae487df3ab2d94333e7c81bf65e47b7bf3df8c742c388658baf5e978c6",
+      "timings_sha256": "a4aba182dda75a3622f328114d72793e4775211e9e50dab1d12298bba005f51e"
+    }
+  ],
+  "tables_sha256": {
+    "source-crossover-curves.tsv": "04635575f7aad7ad207d1a6c17d37a3a262b62d95f19a1c1da9f0ecf4a70a939",
+    "source-crossover.tsv": "4475419970fa59f94eb7609aed6b91872cdc978f295dc44702e7f4ea59426ac9",
+    "source-crossover-methods.tsv": "805a393205f6dd0aacfa2acc8cd91f306825b7c9f3e3c5d360c0178070a8ed51"
+  }
+}

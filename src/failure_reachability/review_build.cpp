@@ -1,4 +1,4 @@
-#include "rank.hpp"
+#include "replacement_layout.hpp"
 #include "../baselines/failure/subtree.hpp"
 #include <filesystem>
 #include <iostream>
@@ -13,51 +13,6 @@ using Clock = steady_clock;
 
 template<class Duration>
 int64_t ns(Duration duration) { return duration_cast<nanoseconds>(duration).count(); }
-
-RankRow encode_replacements(const Graph& g, Node source,
-                            const fault_baseline::ReplacementTable& table,
-                            std::vector<Node>& reached) {
-    if (RankRow::sparse(g.n,reached.size())) std::sort(reached.begin(),reached.end());
-    return RankRow(g,source,max_hops,reached,[&](Node target) {
-        const auto& distance = table.rows[table.rank[target]];
-        Milestones entry;
-        entry.first = distance.original;
-        for (Node r=table.rank[target]; table.rows[r].original; r=table.rows[r].parent) {
-            const auto& step = table.rows[r];
-            const int after = distance.failed[step.original-1];
-            if (after <= distance.original) continue;
-            entry.edges[entry.size] = step.incoming;
-            entry.last[entry.size++] = after-1;
-        }
-        return entry;
-    });
-}
-
-uint64_t canonical(const std::vector<RankRow>& rows) {
-    uint64_t digest = 14695981039346656037ULL;
-    auto add = [&](uint32_t value) {
-        for (unsigned shift=0; shift<32; shift+=8) {
-            digest ^= (value>>shift)&255;
-            digest *= 1099511628211ULL;
-        }
-    };
-    for (const auto& row : rows) {
-        add(row.source);
-        add(row.cap);
-        for (Node v=0; v<row.nodes; ++v) {
-            const auto* entry = row.lookup(v);
-            if (!entry) continue;
-            add(v);
-            add(entry->first);
-            add(entry->size);
-            for (int i=0; i<entry->size; ++i) {
-                add(entry->edges[i]);
-                add(entry->last[i]);
-            }
-        }
-    }
-    return digest;
-}
 
 const std::array<std::string,9> methods{
     "sparse-full","sparse-delta","dense-full","dense-delta","sparse-empty","ssrp","dso","subtree","fresh-direct"
