@@ -25,21 +25,21 @@ struct RankRow {
         return directory + reached*sizeof(Milestones) < n*sizeof(Milestones)*3/4;
     }
 
+    static Milestones canonical(Milestones entry) {
+        for (int i=1; i<entry.size; ++i) {
+            for (int j=i; j>0 && entry.edges[j]<entry.edges[j-1]; --j) {
+                std::swap(entry.edges[j],entry.edges[j-1]);
+                std::swap(entry.last[j],entry.last[j-1]);
+            }
+        }
+        return entry;
+    }
+
     template<class Fetch>
     void encode(Node n,const std::vector<Node>& reached,Fetch fetch) {
-        auto canonical = [&](Node v) {
-            Milestones entry = fetch(v);
-            for (int i=1; i<entry.size; ++i) {
-                for (int j=i; j>0 && entry.edges[j]<entry.edges[j-1]; --j) {
-                    std::swap(entry.edges[j],entry.edges[j-1]);
-                    std::swap(entry.last[j],entry.last[j-1]);
-                }
-            }
-            return entry;
-        };
         if (!sparse(n,reached.size())) {
             packed = CompactTable(n,0);
-            for (Node v : reached) packed.rows[v] = canonical(v);
+            for (Node v : reached) packed.rows[v] = canonical(fetch(v));
             return;
         }
         masks.resize((size_t(n)+63)/64);
@@ -47,7 +47,7 @@ struct RankRow {
         values.reserve(reached.size());
         for (Node v : reached) {
             masks[v/64] |= uint64_t(1)<<(v%64);
-            values.push_back(canonical(v));
+            values.push_back(canonical(fetch(v)));
         }
         uint32_t offset = 0;
         for (size_t i=0; i<masks.size(); ++i) {
@@ -98,8 +98,8 @@ class RankBuilder {
 public:
     explicit RankBuilder(const Graph& graph):g(graph),scratch(g.n) {}
 
-    template<bool Delta=true,bool Dense=false,bool SkipEmpty=false,bool Measure=false>
-    RankRow build(Node root,int cap,RankBuildStats* stats=nullptr) {
+    template<bool Delta=true,bool Dense=false,bool SkipEmpty=false,bool Measure=false,class Output=RankRow>
+    Output build(Node root,int cap,RankBuildStats* stats=nullptr) {
         if (root >= g.n || cap < 0 || cap > max_hops)
             throw std::out_of_range("invalid Direct-Rank root or cap");
 
@@ -197,7 +197,7 @@ public:
         phase(&RankBuildStats::propagate);
         if (RankRow::sparse(g.n,reached.size())) std::sort(reached.begin(),reached.end());
         phase(&RankBuildStats::sort);
-        RankRow result(g,root,cap,reached,[&](Node v) -> const Milestones& { return state[slot(v)]; });
+        Output result(g,root,cap,reached,[&](Node v) -> const Milestones& { return state[slot(v)]; });
         phase(&RankBuildStats::encode);
         if constexpr (Measure) {
             stats->reached += reached.size();

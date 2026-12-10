@@ -1,0 +1,7 @@
+cohort	profile	queries	warm	fixed_ns	native_ns	paired_ratio	paired_min	paired_max
+email-Eu-core-1	natural	1280	256	53.516	56.826	1.079	0.953	1.1353
+email-Eu-core-1	pressure	412	256	59.114	59.951	1.022	0.9882	1.1436
+email-Eu-core-2	natural	1280	256	59.92	58.977	0.9876	0.9561	1.0581
+email-Eu-core-2	pressure	657	256	60.161	60.265	0.9975	0.9891	1.0095
+soc-Pokec-1	natural	320	64	66.412	77.728	1.128	1.0873	1.2806
+soc-Pokec-1	pressure	363	64	72.865	106.603	1.4558	1.4028	1.4795

@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "case": "pokec",
+      "cpu": 14,
+      "graph_sha256": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+      "sources_sha256": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+      "timing_sha256": "ecadd406e8a7db0ac7cc38348952b88a1f7a7625a55d60686da1894c6aa50930"
+    },
+    {
+      "case": "email-1",
+      "cpu": 14,
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "sources_sha256": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7",
+      "timing_sha256": "a35155fe98ded8f903767e9b9742681b2bcbab9ca652555ec6f4e4f68757fe0a"
+    },
+    {
+      "case": "wiki-active",
+      "cpu": 14,
+      "graph_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "sources_sha256": "5c81dc2c6ffa07356d33a4271099e1f8ccb72fbe4f696058b32c7c2785a92abb",
+      "timing_sha256": "caebb92b377ea50d3d97721c4c18488cdc764821d2216a1d190ad0803b088d10"
+    },
+    {
+      "case": "berkstan",
+      "cpu": 14,
+      "graph_sha256": "d49ff34c96e43e4b510b26d49967e92e541248328196ffaaf92925c23ef7bd09",
+      "sources_sha256": "788d1f2f6d4beea49548cedfe1079e92758fa7a57eb386332efadc2f4abba44b",
+      "timing_sha256": "5034deb46819fb01c325438b39aea3026716c61ae9802ab4f5ae86d8b85d33b4"
+    },
+    {
+      "case": "google",
+      "cpu": 14,
+      "graph_sha256": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+      "sources_sha256": "4389388aa94cd253f17602bc16278d0bda303c754f0a84301d30c9c491cd5f66",
+      "timing_sha256": "9d7444e418b9b057c34992a7203cfb6a19447e3cd253d98e402326b6234a3acd"
+    },
+    {
+      "case": "livejournal",
+      "cpu": 15,
+      "graph_sha256": "993aa0e6d7ad60e18590ee92513e2b9a48604f0d09b2cc40ba4b15f073f01d6b",
+      "sources_sha256": "0f2f8500dd72779d0e44d90e09c239368fcec8a7b9b635c1a80d3f610f410e65",
+      "timing_sha256": "4fc7f3178277c83696ba57a9c0fd085e5944b9044111d65f8fc8fb9cbbed5ff6"
+    },
+    {
+      "case": "email-2",
+      "cpu": 15,
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "sources_sha256": "afcbe9e1faa6958673bf4e686ece616fcfe27776c573e1cf604dfad45f36a0e8",
+      "timing_sha256": "0cf34520670459dd72e75d0f3b195a7f8ad4cfa1f7ced637f413e48ca369eebe"
+    },
+    {
+      "case": "patents",
+      "cpu": 15,
+      "graph_sha256": "a42e20dc3732fddc28b7056f3281d3fb0f722ccf067be240a92e3cb03fe9709e",
+      "sources_sha256": "a533a1149510e3263bcb5f6c7ef7a835e9a785412c13e356d088b4a932929cdc",
+      "timing_sha256": "830d37b238df947bf2142af6bc7c41b3592fcea47f7574ed723b9a7af0b36309"
+    },
+    {
+      "case": "wiki",
+      "cpu": 15,
+      "graph_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "sources_sha256": "685cdcd5cc189412b5914d101d08f0d1bc192b2ca7775d1f71458228c88acd6f",
+      "timing_sha256": "14756141d8767f58bfb6cde7d41844e1f7779781ddb43fdc5239eeb0ec8cb5a6"
+    }
+  ],
+  "files": {
+    "src/failure_reachability/inline_build.cpp": "0a7095cc7936d3f90732dfcee0d748d068fe9fa5be142b46aba61e772b94ec46",
+    "src/failure_reachability/inline_build.py": "b44b6b26cc8ffb4479a7d14bd225265503f12a09f48fcff4df816b5676539ffb",
+    "src/failure_reachability/inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504"
+  },
+  "binary": "98a4c320bd53163e29a3cc53d6ae58846df42c3ed9d5f687f37f0404c5e4187b",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "memory_B": 8589934592,
+  "table_sha256": {
+    "construction.tsv": "69e75bf45a9f64d388d92aacef3d9857211ef3dbe2e63cae22f93cee6b43350d",
+    "construction-rounds.tsv": "f01e34368443bdbfcf540667e8da21cd93205ccbd8cfadc830685f1d4e9c23de"
+  },
+  "measurement_driver_sha256": "5a5980e475fdb8b7a2e705b5359b6cddffe86e16a1c63b8cc9830a971115f02c"
+}

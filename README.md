@@ -4,6 +4,8 @@
 
 在三张真实图预先选定的 12 个源上，Direct-Rank 与四种精确构建器生成同一索引，五轮建表均领先。八个能到达其他顶点的源上，相对最快对照的配对加速为 1.41–2.55 倍。相同规模的受控分层图上，增加等长绕路可使局部修复取得更短的建表时间。建成后的查询延迟及回本取决于索引布局和请求分布。[方法与实验](docs/research/failure-reachability.md) · [机制与回本数据](output/failure-reachability/refinement/)
 
+同一份故障证书有不同的存储代价。紧凑布局在 email 两个源组节省 68%–69% 的索引空间并通过热查门槛，在 Pokec 四源节省 61%，但独立压力流慢 29%–32%。默认使用定长布局。最短路 DAG 可在传播前精确预测各个源的成品字节。[布局消融与首次访问](docs/research/failure-reachability.md#紧凑记录能否同时节省空间和查询时间) · [快照寿命与回本](docs/research/failure-reachability-limitations.md#多少次快照重建会改变方法排序)
+
 ##### 目录
 
 | 位置 | 内容 |

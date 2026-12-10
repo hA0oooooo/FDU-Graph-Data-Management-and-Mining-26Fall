@@ -1,0 +1,4 @@
+method	index_B	build_min_ms	first_min_ns_per_query	hot_min_ns_per_query	build_median_ms	first_median_ns_per_query	hot_median_ns_per_query	build_max_ms	first_max_ns_per_query	hot_max_ns_per_query	first_space_frontier	hot_space_frontier
+direct-fixed	208999312	3094.051	70.264	6.579	3386.689	72.829	6.627	3393.011	78.017	6.944	1	1
+direct-inline	81629760	3097.878	102.573	8.079	3393.323	103.22	8.171	3416.596	110.829	8.211	1	1
+subtree-native	117649504	13111.917	124.818	9.601	14030.606	125.501	9.623	14079.995	133.226	9.683	0	0

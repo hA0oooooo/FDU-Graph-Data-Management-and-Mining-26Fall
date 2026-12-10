@@ -56,7 +56,7 @@ $$
 | soc-Pokec | −35651.7% | −496.3% | −493.7% |
 | soc-LiveJournal1 | −27094.3% | −651.5% | −811.0% |
 
-降幅按同组最快对照的逐轮配对结果取中位数，正值代表耗时下降。计入构建后，候选在 4/21 组更快，均匀故障为 0/7。cit-Patents 是唯一达到预设条件的图，原路径组降幅至少 15%、至少四轮胜出，且独立路径组也更快。这轮证据支持固定源点上的低延迟热查，实际回本所需的请求量待测
+降幅按同组最快对照的逐轮配对结果取中位数，正值代表耗时下降。计入构建后，候选在 4/21 组更快，均匀故障为 0/7。cit-Patents 是唯一达到预设条件的图，原路径组降幅至少 15%、至少四轮胜出，且独立路径组也更快。固定源点的热查优势要与建表费用一起解释。后文用实测前缀计算每次建表需要服务多少请求 [回本区间](#匹配有效故障流的回本区间)
 
 [验收覆盖](../../output/failure-reachability/coverage.tsv) · [构建及冷启动](../../output/failure-reachability/summary.tsv) · [热查询与空间](../../output/failure-reachability/pareto.tsv)
 
@@ -105,7 +105,7 @@ python3 src/failure_reachability/review_eval.py --cpus 0 1 2 \
 
 [正确性与复杂度](failure-reachability-theory.md) 给出必经边递推、阈值区间等价、变化传播上界和实现代价。[适用范围与失利分析](failure-reachability-limitations.md) 记录对照口径、已观测的坏例和待核验机制
 
-旧 1,032 条协议中，若对照集合限定为两种原生限跳替代距离适配，Direct-Rank 在 19/21 组热查领先，逐组相对较快适配的加速比中位数为 1.48 倍。计入构建后在 21/21 组领先，各组总时间中位数之比为 3.55–7.04 倍。上一节的 4/21 将在线与缓存搜索纳入同组最快对照。两种比较分别回答精确故障索引如何取舍和在短批量下是否值得预建。新长流对强故障索引的回本数量仍待实测。[热查询表](../../output/failure-reachability/pareto.tsv) · [构建和冷启动表](../../output/failure-reachability/summary.tsv)
+旧 1,032 条协议中，若对照集合限定为两种原生限跳替代距离适配，Direct-Rank 在 19/21 组热查领先，逐组相对较快适配的加速比中位数为 1.48 倍。计入构建后在 21/21 组领先，各组总时间中位数之比为 3.55–7.04 倍。上一节的 4/21 将在线与缓存搜索纳入同组最快对照。两种比较分别回答精确故障索引如何取舍和在短批量下是否值得预建。较长请求流和单源的实测区间见后文。[热查询表](../../output/failure-reachability/pareto.tsv) · [构建和冷启动表](../../output/failure-reachability/summary.tsv)
 
 ##### 三种替代距离对照下的构建归因
 
@@ -282,3 +282,83 @@ python3 src/failure_reachability/mechanism.py summarize --work "$work" \
 单源按原流中相异请求数最多选取，过滤后保持顺序，实际翻转数为 1,116/2,208 和 306/600。这两例直接测量各建一源的费用，不能用组级区间除以 16 代替。在决定建原生索引的场景，上述单源和 Google 两组混合翻转流在预设首档 100 条即领先三个原生索引，并在下一档确认。支持修复属于相同最终布局的建表对照，只纳入前文的构建实验。对双向搜索用旧流五轮的建表差除以末档平均每请求耗时之差，web-Google 两组的线性预测约为 2,362 和 1,751 条，第一组处在请求构成能改变胜负的范围。两张图的差异限制了对业务查询率与故障分布的外推 [组级区间](../../output/failure-reachability/refinement/crossover.tsv) · [单源区间](../../output/failure-reachability/refinement/source-crossover.tsv)
 
 在已有匹配故障负载与冻结二进制的工作树里，可分别运行 crossover_refine.py、source_crossover.py 和 space_diagnostics.py。前两项测新前缀及单源，第三项重建按源占用和访问路径。各入口支持 --help 和独立缓存、结果路径，复跑应使用新缓存目录。首次生成匹配故障负载参照前文的 showcase_faults.py 入口
+
+##### 紧凑记录能否同时节省空间和查询时间
+
+Direct-Rank 已经为同一目标合并了多个跳数的答案，原成品仍为每个目标预留六条故障区间。这里改变的是同一份精确证书的内存布局。一个目标只有一条区间时，把失效边 ID 和末次有效层写入目标自己的 8 字节描述符；有多条时，描述符保存尾池偏移。在窄边 ID 域中把每条尾记录合为一个 32 位值。稀疏或稠密目录、传播与源点选择相同。原生构建直接从传播终态输出；另一条对照先逐源生成原成品再转换。初始记录的计算仍需工作空间，最终索引字节和构建期间峰值分别测量 [实现](../../src/failure_reachability/inline_records.hpp) · [正确性、反例与精确容量预测](failure-reachability-theory.md#在传播前预测每个目标的证书条数与索引大小)
+
+主试验选定 email 两个 16 源组及 Pokec 四源组，门槛为每组索引至少缩小 30%，独立自然与压力流在两批五轮的配对热查耗时中位比均不超过 1.10。门槛是预先选定的工程容差，五轮比值描述计时波动，不能充当对新图的统计等效性检验。每组用新种子生成请求，在同一源组内对历史请求、各确认流和预热流检查四元组交集，三个主要组共得到 4,312 条相异的留出查询。压力流主动构造会翻转的请求；自然流的三个留出组均零翻转。下表的耗时比为紧凑 / 定长，小于 1 表示紧凑更快。两批在相同请求上重新计时，重复访问只增加受测访问次数。每个布局子进程继承共同定长行，候选再转换成相应布局，因此表中索引字节只统计被查询的成品；原生单布局实验另测峰值和首次访问
+
+| 既定源组 | 固定 / 紧凑索引，字节 | 节省 | 独立自然热查比，两批 | 独立压力热查比，两批 | 原生建表后首次遍历，自然 / 压力 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| email 第一组 | 420,864 / 129,348 | 69.3% | 0.908 / 0.892 | 0.829 / 1.043 | 1.079 / 1.022 |
+| email 第二组 | 484,736 / 153,940 | 68.2% | 0.735 / 0.736 | 0.996 / 1.052 | 0.988 / 0.998 |
+| Pokec | 208,999,312 / 81,629,760 | 60.9% | 1.056 / 1.077 | 1.318 / 1.286 | 1.128 / 1.456 |
+
+email 两组通过预设门槛，Pokec 压力流两批均未通过，因此正式默认实现保留定长记录。首次遍历另开新进程，每种方法只保留本方法的原生索引，用相异请求预热后将留出请求逐条写回答案缓冲。Pokec 压力流两种布局的五轮中位数为 72.9 与 106.6 ns/条。反复回放小批请求与第一次访问不同目标是两种使用条件。上述数据描述固定源组和生成器的请求分布，不能估计线上用户流量或单请求尾延迟 [预设门槛与逐批结果](../../output/failure-reachability/inline/layout-gate.tsv) · [原生首次遍历](../../output/failure-reachability/inline/native-first-pass.tsv)
+
+##### 消融与原生构建
+
+单区间是否内联、尾池字段是否合并形成四格实验，另保留定长和此前的分列变长实现。在 Pokec 的 363 条相异留出压力请求中，177 条翻转，350 条进入多区间尾池，只有 13 条可以在描述符中完成单区间判断；320 条自然请求中只有 44 条进入尾池。在同一压力流上，两开关全关的分池实现已是定长的 1.189 / 1.174 倍。相对于分池实现，仅加内联的配对耗时比为 1.033 / 1.037，仅合并字段为 1.056 / 1.058。也就是说，回退中相当一部分在把记录拆到尾池时就已出现，两项细化分别也没有改善这组的热查。email 第一组压力流同样有 365/412 条进入尾池，却通过时延门槛。请求分层揭示的是每种代码路径被使用多少次，无法单独判定缓存缺失或处理器指令的耗时占比 [四格配对对照](../../output/failure-reachability/inline/layout-factorial.tsv) · [查询分层](../../output/failure-reachability/inline/layout-paths.tsv)
+
+在七张图的九个构建组上，直接输出紧凑记录与定长的五轮配对建表耗时中位比为 0.980–1.033。Pokec 的两者约为 3.85 与 3.79 秒；原生紧凑、逐源转换和原定长的进程峰值分别为 455,152、505,632、609,520 KiB，包含共同的驻留图与构建工作区。以变更编码的方式缩小最终产物，并没有按相同比例缩短建表时间。稀疏源也可能主要受目录大小支配：随机 Wiki 四源都只到达自身，紧凑布局总共省 64 字节；同一拓扑的活跃四源节省约 49.9%。全布局计时覆盖七图十一源组，随机 Wiki 缺少匹配压力请求，活跃 Wiki 是单列压力诊断 [构建与峰值](../../output/failure-reachability/inline/construction.tsv) · [七图覆盖](../../output/failure-reachability/inline/layout-support.tsv) · [逐布局结果](../../output/failure-reachability/inline/layout-summary.tsv)
+
+##### 相同查询的访问顺序
+
+同一份压力流中，查询本身和查询抵达索引的先后次序可以分开控制。两边都显式存储 32 份请求，每个四元组出现 32 次，一边循环同一排列，另一边使用 32 个各自打乱的排列。使用同一个计时内核做源定位和答案写出，每种布局单独原生建表。每个源组用两套互不重叠的 32 个排列，在相同二进制上分别复核五轮。选的是最先观察到问题的 Pokec 和作为参照的 email 第一组，结论限于这两个留出压力流
+
+| 源组 | 同一排列，紧凑 / 定长 | 不同排列，紧凑 / 定长 | 访序交互比，两批 |
+| --- | ---: | ---: | ---: |
+| Pokec 四源，363 条相异请求 | 1.264 / 1.265 | 1.046 / 1.043 | 0.830 / 0.836 |
+| email 第一组，412 条相异请求 | 1.167 / 1.162 | 0.997 / 0.978 | 0.855 / 0.836 |
+
+交互比是在同轮比较变序后的布局比与重复排列时的布局比。两图各十轮均小于 1。首批中，排列变化使 Pokec 定长和紧凑的绝对耗时分别上升约 3.55 倍和 2.92 倍，故两个布局之间的差距反而缩小。可归因到实验控制的访问次序；未测硬件性能计数器，不能把这个效应进一步分摊给缓存或分支预测。即使图、请求频率和翻转比例均固定，用同一小批反复回放仍可能给出不同的布局排序或差距。这个追加实验保留最初的晋级判定 [两组种子的结果](../../output/failure-reachability/inline/order.tsv) · [逐轮配对与交互](../../output/failure-reachability/inline/order-pairs.tsv)
+
+##### Pokec 上与原生替代距离索引同场比较
+
+紧凑布局在 Pokec 上慢于定长版，还需要问它与故障查询的其他索引相比如何。固定四源、相异预热 64 条、独立压力请求 363 条（177 条翻转），比较三种成品。每轮每种方法单独建表并只保留自己的索引。三者都定位源点、校验源、目标、故障边和阈值、写回答案并逐条核对；首次遍历之后在同一压力流上热回放。数字为五轮中位数，索引空间包括源目录、行对象和为记录分配的容量，单位 MB 为十进制
+
+| 原生成品 | 索引 MB | 建表秒数 | 首次遍历 ns/条 | 重复热查 ns/条 |
+| --- | ---: | ---: | ---: | ---: |
+| Direct-Rank 定长 | 209.00 | 3.387 | 72.83 | 6.63 |
+| Direct-Rank 紧凑 | 81.63 | 3.393 | 103.22 | 8.17 |
+| 子树修复替代距离表 | 117.65 | 14.031 | 125.50 | 9.62 |
+
+在这个源组和压力流上，紧凑成品比原生子树修复索引小 30.6%，重复热查的每条耗时低约 15.1%，建表时间约为其四分之一。定长成品热查最快，紧凑成品最小，因此两种 Direct-Rank 布局在本组三种被测实现的空间–时延平面上均非支配。五轮波动、其他图及其他请求分布需要分别检验 [五轮计时](../../output/failure-reachability/inline/peer-rounds.tsv) · [同口径空间与时延](../../output/failure-reachability/inline/peer.tsv)
+
+另外实际运行了分离器 SSRP 和近尾 DSO 两种限跳构建器。三种替代距离表共用同一个查询实现；对这个四源组逐项核对目标目录、父指针、入边、原距离和六个故障距离，保留容量相等。再把替代表解码成 8,825,240 个有效区间，与 Direct-Rank 在全部 6,531,212 个源与目标位置上核对一致。上表的建表与查询耗时分别属于表中三行；分离器与近尾构建器的原生存储等价性有直接验证，本次不把代表实现的时间填到那两种构建器名下 [逐源等价核对](../../output/failure-reachability/inline/peer-equivalence.tsv) · [校验与实现边界](../../output/failure-reachability/inline/peer.json)
+
+##### 复查记录布局实验
+
+从发布的逐轮表可直接重算各组的查询时延、空间收益、四格消融及晋级判定。运行下列命令将复算表写入独立目录
+
+~~~sh
+python3 src/failure_reachability/inline_eval.py audit --out cache/failure-reachability/inline/layout-audit
+~~~
+
+公开清单给出规范图指纹、有序源 ID、生成种子、抽样规则及每条流的文件指纹。图按数据准备说明放到相对目录后，可以只生成某个源组的请求和独立删边搜索答案。下面复跑 email 第一组，CPU 号选本机允许的一颗物理核。下列计时写入缓存中的 restored 源组目录。索引大小、规范证书与真值应一致，时钟读数随运行环境变化 [输入清单](../../output/failure-reachability/inline/layout-inputs.json) · [布局复跑入口](../../src/failure_reachability/inline_eval.py)
+
+~~~sh
+cpu=0
+case_id=email-Eu-core-1
+src=src/failure_reachability
+python3 "$src/inline_eval.py" restore "$case_id" --cpu "$cpu"
+python3 "$src/inline_eval.py" build
+python3 "$src/inline_eval.py" measure "$case_id" --cpu "$cpu" --restored
+~~~
+
+下面三个程序分别测九组原生建表试验中的一个单元、在已建索引上首次遍历独立请求，以及独立预测同源四种布局的容量。前两项要求目标 TSV 为新文件。单组首次遍历只适用于有独立自然流与压力流的三个主要源组。用于本轮统计的驱动分别为 inline_build.py、inline_first_pass.py、certificate_profile.py；直接调用底层入口可以从公开清单恢复的同组输入核验单元
+
+~~~sh
+inputs=cache/failure-reachability/inline/restored/email-Eu-core-1
+out=$(mktemp -d)
+edges=dataset/prepared/email-Eu-core.edges
+n=$(python3 -c 'import json; print(json.load(open("dataset/frozen/email-Eu-core.json"))["nodes"])')
+for program in inline_build inline_first_pass certificate_profile; do
+  g++ -O3 -std=c++20 -Wall -Wextra -Werror "$src/$program.cpp" -o "$out/$program"
+done
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_build" "$n" "$edges" "$inputs/sources.txt" "$out/build.tsv"
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_first_pass" "$n" "$edges" "$inputs/sources.txt" \
+  "$inputs/warm.tsv" "$inputs/holdout-natural.tsv" "$inputs/holdout-flip-50.tsv" "$out/first-pass.tsv"
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/certificate_profile" "$n" "$edges" "$inputs/sources.txt" > "$out/profile.tsv"
+~~~

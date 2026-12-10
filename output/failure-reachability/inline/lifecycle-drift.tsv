@@ -1,0 +1,5 @@
+graph	selection	removed_id	from	to	training	held_out	excluded_same_edge	old_yes	old_no	stale_yes	stale_no	extra_no	unresolved	unresolved_yes	unresolved_no
+email-Eu-core	uniform	15816	339	437	3549	3619	0	1834	1785	0	0	0	1834	1834	0
+email-Eu-core	training-max-flips	423	5	902	3549	3598	21	1821	1777	10	0	10	1811	1811	0
+web-Google	uniform	3157700	537697	288519	4955	5045	0	2534	2511	0	0	0	2534	2534	0
+web-Google	training-max-flips	3983855	679830	476183	4955	4908	137	2465	2443	254	0	254	2211	2211	0

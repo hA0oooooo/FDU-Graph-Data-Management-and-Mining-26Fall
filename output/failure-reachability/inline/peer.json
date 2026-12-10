@@ -1,0 +1,57 @@
+{
+  "binary_sha256": "a8a98479acf45fe405dbe6d4162bd202353459dc258b41335b6c49205f804baa",
+  "cap": 6,
+  "clock": "single-process monotonic wall clock, warmed input CSR, distinct warm-up then one unseen pass and at least a million replayed visits",
+  "cpu": 17,
+  "equality": "all rank IDs, parent, incoming, first and six replacement distances, retained capacities; all canonical intervals matched Direct-Rank",
+  "files": {
+    "src/baselines/failure/replacement.hpp": "8c775a447bd2fcb41f593e35757959c91afd317e198fcffc88389cd4a45e288f",
+    "src/baselines/failure/subtree.hpp": "2bf416f2732a8705e0e48dedfbbb72032e5a3802eecd99916016c0a4f72af59a",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/inline_eval.py": "0bc0b17069142cf06d4c08d31635a7d3ce0186392a24605e02285c5db054bec3",
+    "src/failure_reachability/inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+    "src/failure_reachability/peer_lookup.cpp": "922da8b8f82699d65150613c1da1bd292e983a2d6abdf0f509ba2ca75312e68c",
+    "src/failure_reachability/peer_lookup.py": "ce49b182c293c8ecaa1a12f09e1f8d08783bf90336260d3f6490046db60a62bb",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/replacement_layout.hpp": "ed717f4e5f1182520dd7060cdf9696c3b44ebee0b5580018d8d1fb725aa5b26f",
+    "src/failure_reachability/review_eval.py": "1d605e48dc1cae9e5b6c0aaadfa65cee4c678959bd9f04402be7ab97cb3e920f"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "flips": 177,
+  "graph": "soc-Pokec",
+  "graph_sha256": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+  "measurement_runner_sha256": "195b271fd1a8248496aac9435c4bf7a9428ceb4b9064c91fa22f97c6809b806e",
+  "memory_B": 8589934592,
+  "native_content_checked": [
+    "subtree-repair",
+    "ssrp-separator",
+    "dso-near-tail"
+  ],
+  "post_measurement_change": "Runner now also accepts public restored inputs and separate output paths; the C++ binary, original timing rows, and all four input hashes are unchanged.",
+  "pressure_sha256": "00ec0b610d0bdb280b9b3fc5614b217d0968dcb88f1418355d96837ec6e68912",
+  "rounds": 5,
+  "size": "source IDs, row objects including domain fields, and allocated index vector capacities; shared CSR excluded",
+  "source_sha256": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+  "sources": 4,
+  "table_sha256": {
+    "peer-equivalence.tsv": "00b9489661dd001fd084a9902248cc5044323596862aa70b3f7d3fd1644889ab",
+    "peer-rounds.tsv": "e6a1c2ac3fe39181636b90cd1b0b4e5b8825677de97777cf73ad6921cdb39e17",
+    "peer.tsv": "982c4c7d190d26e650f70515c3f2150571dfcaa827311274e610d77c63ecabef"
+  },
+  "timed_methods": [
+    "direct-fixed",
+    "direct-inline",
+    "subtree-native"
+  ],
+  "unique_pressure": 363,
+  "warm": 64,
+  "warm_sha256": "767f62fa63b1014620064d9cce932d6150371aac097bc615c65f9eb248edec1d"
+}

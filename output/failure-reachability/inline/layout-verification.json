@@ -1,0 +1,325 @@
+{
+  "aggregates": "Five paired round ratios per cohort, profile and batch. Extrema are observed spreads, not confidence bounds.",
+  "batches": 2,
+  "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+  "cap": 6,
+  "checked_cells": 1560,
+  "checked_profile_distinct_sum": 313075,
+  "cohorts": [
+    {
+      "batches": {
+        "0": "2cd6e795c4f731330f6e12cfd0e642b33d9eb69b3408fdb7080d934f4a7fd3da",
+        "1": "a3e5785a384f585cc4e5db6ead485b5b07a9b5322b916e7132b63adfa003cecd"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "email-Eu-core-1",
+      "cpu": 5,
+      "input_sha256": "73342c456a84cbfd3d9ee6689333fd2fb0991f9d20321b60d273072ec69515cd"
+    },
+    {
+      "batches": {
+        "0": "1981706de48dbc102d03c63554496c94f155e5b35ae5509a32f01a4206fa7dba",
+        "1": "cebf70340a4e27df32f63ac1eff72ffa70b5146ad13b41bbcda691d2351e5f00"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "email-Eu-core-2",
+      "cpu": 6,
+      "input_sha256": "fa845b561d7f1887e43c04a9104f75c7d7b9513eaad49592d11c55a1f3d317f0"
+    },
+    {
+      "batches": {
+        "0": "da410aab9f41a5e268afac3c56257bd32cb6f3d3c8eeb77e0d0d98142d55d550",
+        "1": "5f0056532b67f0cd0b28c1f4161532bb36471e3c0df4fa45d6e46374032432c2"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "web-Google-1",
+      "cpu": 7,
+      "input_sha256": "eab5e578d0493f6de3d2c535b9a977f31d7986c28984cc393b1d40a5d58f90e8"
+    },
+    {
+      "batches": {
+        "0": "06dadf702ea2b77a9cf968dc4dec3f7a4e05cec7cee95cc48177573f8012ddcc",
+        "1": "fa1afc983c410025b2e7494146d5df73d50ff67c57fef5b1e457e878bfcbf92c"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "web-Google-2",
+      "cpu": 8,
+      "input_sha256": "b99b77795678953657012761e9506dba06c646498673d2272709aea9486f3df9"
+    },
+    {
+      "batches": {
+        "0": "ce77acf12320e810e02274fe3c93d0b349bb229c2bb9ec30dee42300c7ad4497",
+        "1": "8d86210a914673d1e720d0d7c7adacf3da02310ae6d035463349a9ef0c289007"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "cit-Patents-1",
+      "cpu": 8,
+      "input_sha256": "ace2ab1cff65a1be828178efb50ac3c2ba38dd3054e8e65888de53b82f63e227"
+    },
+    {
+      "batches": {
+        "0": "da6308a81459d9fffd0f01d72be634d90b5796c4f2fe7d996ba90f92b4e138d9",
+        "1": "0181e2ca14f5e2deb0653111f4eed6bc94cba4d5894203f5a7797266fbf03433"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "cit-Patents-2",
+      "cpu": 5,
+      "input_sha256": "e583ea56d63fd51c6626e3a60617400bcde1c3b75a52714b9cf5d0cec7cd92fd"
+    },
+    {
+      "batches": {
+        "0": "dd2e24328738f10cee03b5b551e641b1816091d4200f537500fe83c01761c8fb",
+        "1": "0ad45f82a09a819ecc0f47c67cfc08682ed5a1f6077c9cb2832d4336b25f163d"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "soc-Pokec-1",
+      "cpu": 5,
+      "input_sha256": "3ebe54c9acbbb649804e79ee915e6a1804c779b0d04120bcd067dbf35150d655"
+    },
+    {
+      "batches": {
+        "0": "646165844c7596b156df910932ea213fd8d3b252dbde473f7b361bb5ccc892be",
+        "1": "5d44a2b82f760996d4ed7c9f69e28dcc8923deaa1138e4436e468b956d67afe5"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "web-BerkStan-1",
+      "cpu": 5,
+      "input_sha256": "9cee70e9076d4eb308d1fc95877a2175f6afa0a4358057e2c35c5d41fbd06d84"
+    },
+    {
+      "batches": {
+        "0": "9f25203f3ccade0ece666131a7787da1e75d8699df3334e69baa08d2a170d4b6",
+        "1": "9db90b4a6341dd4d3e3051b8a4865d04d330329a5e2479f3ec1d60bf9d056371"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "soc-LiveJournal1-1",
+      "cpu": 6,
+      "input_sha256": "0f8aadc348270e5a0c2bbbc89b251762fd25288e6b2285167db007717e5ea3f7"
+    },
+    {
+      "batches": {
+        "0": "e9138115a1543ccff5939c5eae99f38ee8942515ac6d2efb0db7218f0f65ccfe",
+        "1": "348d0783b3f60ffc52d9ec5459c212d2d554e00b7b580e8845a818a0948da878"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "wiki-Talk-1",
+      "cpu": 7,
+      "input_sha256": "36dfb3cc86a248f138e8c110ef41810fb06304f61b366cc59db1b15a0ce2b461"
+    },
+    {
+      "batches": {
+        "0": "9d40ed009da41c2585d159805de70b8d95d5c05d5d594650c3c537195dd879b3",
+        "1": "30f2110f8d52018687138fd31bb09e5fc28893678f7d57b0d31d9ce3dd618d4f"
+      },
+      "binary_sha256": "2f724bab22e7098efb3c69aa01a1779b1a1b9af6e3f608d5cf9a0fbaa910bda2",
+      "case": "wiki-active",
+      "cpu": 6,
+      "input_sha256": "7d8e294b03c4cbc9252942c0cde2d6b782a411d337141c8d89e37b206c01988b"
+    }
+  ],
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "coverage": [
+    {
+      "cohort": "email-Eu-core-1",
+      "graph": "email-Eu-core",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-1",
+      "graph": "email-Eu-core",
+      "profile": "holdout-flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-1",
+      "graph": "email-Eu-core",
+      "profile": "holdout-natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-1",
+      "graph": "email-Eu-core",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-2",
+      "graph": "email-Eu-core",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-2",
+      "graph": "email-Eu-core",
+      "profile": "holdout-flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-2",
+      "graph": "email-Eu-core",
+      "profile": "holdout-natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "email-Eu-core-2",
+      "graph": "email-Eu-core",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-Google-1",
+      "graph": "web-Google",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-Google-1",
+      "graph": "web-Google",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-Google-2",
+      "graph": "web-Google",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-Google-2",
+      "graph": "web-Google",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "cit-Patents-1",
+      "graph": "cit-Patents",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "cit-Patents-1",
+      "graph": "cit-Patents",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "cit-Patents-2",
+      "graph": "cit-Patents",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "cit-Patents-2",
+      "graph": "cit-Patents",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-Pokec-1",
+      "graph": "soc-Pokec",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-Pokec-1",
+      "graph": "soc-Pokec",
+      "profile": "holdout-flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-Pokec-1",
+      "graph": "soc-Pokec",
+      "profile": "holdout-natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-Pokec-1",
+      "graph": "soc-Pokec",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-BerkStan-1",
+      "graph": "web-BerkStan",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "web-BerkStan-1",
+      "graph": "web-BerkStan",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-LiveJournal1-1",
+      "graph": "soc-LiveJournal1",
+      "profile": "flip-50",
+      "status": "verified"
+    },
+    {
+      "cohort": "soc-LiveJournal1-1",
+      "graph": "soc-LiveJournal1",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "wiki-Talk-1",
+      "graph": "wiki-Talk",
+      "profile": "flip-50",
+      "status": "unsupported-no-matched-queries"
+    },
+    {
+      "cohort": "wiki-Talk-1",
+      "graph": "wiki-Talk",
+      "profile": "natural",
+      "status": "verified"
+    },
+    {
+      "cohort": "wiki-active",
+      "graph": "wiki-Talk",
+      "profile": "natural",
+      "status": "not-in-cohort"
+    },
+    {
+      "cohort": "wiki-active",
+      "graph": "wiki-Talk",
+      "profile": "flip-50",
+      "status": "verified"
+    }
+  ],
+  "cpu": "One pinned physical CPU per process; four concurrent layout workers at most",
+  "decision": "keep-fixed-default",
+  "factorial": "Conditional ratios and interaction are per round. Main effects are geometric means of the two conditional ratios within the same round; take the median across rounds.",
+  "first_traversal": "One traversal after disjoint warm-up in a shared-graph benchmark; profile order rotates. Hardware caches are not flushed.",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "frozen_plan_sha256": "706be008e72fd2ec09c2b1e9ed21dba9be89beb2afa20274f481ce38050106a6",
+  "gate": "All three primary cohorts require savings >=0.30 and replay ratio <=1.10 in each natural and pressure batch. Historical and disjoint held-out results reported separately.",
+  "holdouts": "New RNG seed; remove any exact request seen in either development stream or preceding holdout. Sources fixed.",
+  "input_manifest_sha256": "21afeac63d95b64041ca2a213b0d2fe59fe518940ebe7cb6cca1a6f497f6ccfa",
+  "layout_order": [
+    "fixed",
+    "legacy",
+    "split",
+    "inline",
+    "packed",
+    "inline-packed"
+  ],
+  "memory_limit_B": 8589934592,
+  "raw_query_files": "Seven frozen directed graphs, fixed existing roots. Source, target, k and failed-edge ID define a request.",
+  "replay": "At least one million visits to this exact stream after at least 250000 same-stream warm visits; not independent observations.",
+  "rounds_per_batch": 5,
+  "source_sha256": {
+    "inline_eval.cpp": "890bd21aa2811191a5a07d60608eca41a3c610a5843c2c5741b5aec454af73e8",
+    "inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+    "rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "variable_records.hpp": "1110c33734ba488aaf4ba5ad8264545ad38ea7906f4fdbf31cd4f4a3412adeb0"
+  },
+  "timing": "Per cohort and batch, rebuild a shared fixed index. Fork a fresh child per layout per round; old and new encodings may coexist. Layout order rotates."
+}

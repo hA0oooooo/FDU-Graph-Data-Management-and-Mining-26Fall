@@ -1,0 +1,594 @@
+{
+  "cap": 6,
+  "cases": {
+    "cit-Patents-1": {
+      "case": "cit-Patents-1",
+      "graph": "cit-Patents",
+      "graph_sha256": "a42e20dc3732fddc28b7056f3281d3fb0f722ccf067be240a92e3cb03fe9709e",
+      "profiles": {
+        "flip-50": {
+          "distinct": 589,
+          "flips": 295,
+          "raw_distinct": 589,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "edf8c5bfe5a92c6fd6aa31406bbc11cb3d9c4d2cfd310869c722f9a5d8220628",
+          "rows": 589,
+          "sha256": "edf8c5bfe5a92c6fd6aa31406bbc11cb3d9c4d2cfd310869c722f9a5d8220628"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "6ca9a5c174fe3680d4e3cd49ba50c420e962fd39edfce3823430d80d3ba1bcf8",
+          "rows": 50000,
+          "sha256": "6ca9a5c174fe3680d4e3cd49ba50c420e962fd39edfce3823430d80d3ba1bcf8"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 783007,
+        "pressure_seed": 964398,
+        "source_ids": [
+          2043447,
+          379845,
+          3728208,
+          455209,
+          3186226,
+          611842,
+          99543,
+          1917008,
+          137621,
+          2042821,
+          682081,
+          2740213,
+          252126,
+          688974,
+          1848265,
+          2843749
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "a533a1149510e3263bcb5f6c7ef7a835e9a785412c13e356d088b4a932929cdc",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "9729850d5fe2d5840145398f6979a85d198394b67a288c5642402943e52cd192"
+    },
+    "cit-Patents-2": {
+      "case": "cit-Patents-2",
+      "graph": "cit-Patents",
+      "graph_sha256": "a42e20dc3732fddc28b7056f3281d3fb0f722ccf067be240a92e3cb03fe9709e",
+      "profiles": {
+        "flip-50": {
+          "distinct": 576,
+          "flips": 288,
+          "raw_distinct": 576,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "fe15f019098c729bc62f90cab566e49a54f84b9562f5ed6391e82094bb94bb21",
+          "rows": 576,
+          "sha256": "fe15f019098c729bc62f90cab566e49a54f84b9562f5ed6391e82094bb94bb21"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "9a68ec6e5011809124f49301ab4360fab22702d38e0f2a8f108b387d1bb6bb62",
+          "rows": 50000,
+          "sha256": "9a68ec6e5011809124f49301ab4360fab22702d38e0f2a8f108b387d1bb6bb62"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 783008,
+        "pressure_seed": 964399,
+        "source_ids": [
+          2938612,
+          2435218,
+          1032569,
+          1323948,
+          3222507,
+          201391,
+          1937315,
+          1017243,
+          3464052,
+          810146,
+          1607090,
+          3058867,
+          436207,
+          2279822,
+          3257233,
+          1105917
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "8ffaefa465008551898642df29bf198bded0f40fcce76004547066aacdfe5468",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "7dc3aa911186b7a56c6731e9d2fd7900175d30150787bc5f45b7e1401750b57b"
+    },
+    "email-Eu-core-1": {
+      "case": "email-Eu-core-1",
+      "graph": "email-Eu-core",
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "holdout_seed": 873571,
+      "profiles": {
+        "flip-50": {
+          "distinct": 418,
+          "flips": 210,
+          "raw_distinct": 418,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "00c012fb584a7329c9e5c10dd068d42e815c0e53d969da58f5f959cde460f6f3",
+          "rows": 418,
+          "sha256": "00c012fb584a7329c9e5c10dd068d42e815c0e53d969da58f5f959cde460f6f3"
+        },
+        "holdout-flip-50": {
+          "distinct": 412,
+          "flips": 204,
+          "raw_distinct": 418,
+          "raw_overlap_with_earlier": 6,
+          "raw_sha256": "8971b683a0d918cf464820a0c68c4140558f52d5636f272e700cd5fb507cb469",
+          "rows": 412,
+          "sha256": "509703dcb1c1509aeb6ff4d910987211aaa3e880f56c08f25352f1c92ce2a6d0"
+        },
+        "holdout-natural": {
+          "distinct": 1280,
+          "flips": 0,
+          "raw_distinct": 1280,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "2c5d985bbe3a7d17e3948889f522ac0eb96b7b9212dd1aa9c44b16b3f1b697be",
+          "rows": 1280,
+          "sha256": "2c5d985bbe3a7d17e3948889f522ac0eb96b7b9212dd1aa9c44b16b3f1b697be"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "afe5107f4c78173b44a4d4fb092f78719070cccaedf9189df0c93ecee5a0896e",
+          "rows": 50000,
+          "sha256": "afe5107f4c78173b44a4d4fb092f78719070cccaedf9189df0c93ecee5a0896e"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 782945,
+        "pressure_seed": 964336,
+        "source_ids": [
+          556,
+          177,
+          991,
+          182,
+          776,
+          226,
+          84,
+          532,
+          127,
+          543,
+          245,
+          670,
+          161,
+          290,
+          504,
+          675
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "fed4fcdd71776f22e2adf1b48f76666ac708a68da3edcc00a62bb0004de6d8d2"
+    },
+    "email-Eu-core-2": {
+      "case": "email-Eu-core-2",
+      "graph": "email-Eu-core",
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "holdout_seed": 873593,
+      "profiles": {
+        "flip-50": {
+          "distinct": 686,
+          "flips": 344,
+          "raw_distinct": 686,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "9c4119977de4a4c6304370e5e2fae446f16923d5c1c8b08773d106dd6a21324c",
+          "rows": 686,
+          "sha256": "9c4119977de4a4c6304370e5e2fae446f16923d5c1c8b08773d106dd6a21324c"
+        },
+        "holdout-flip-50": {
+          "distinct": 657,
+          "flips": 315,
+          "raw_distinct": 686,
+          "raw_overlap_with_earlier": 29,
+          "raw_sha256": "d6b26916275616558b3af668eb7d06792b2d723c1c608f3621cbc6c1387ae17b",
+          "rows": 657,
+          "sha256": "66d85d8b2ca732dccea9aeb8fed3011a45b80d709d91317ae0d618e32eca769c"
+        },
+        "holdout-natural": {
+          "distinct": 1280,
+          "flips": 0,
+          "raw_distinct": 1280,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "78f522be68a898f627550426f8edf177d727df21c155b76de9d95216d3518c9b",
+          "rows": 1280,
+          "sha256": "78f522be68a898f627550426f8edf177d727df21c155b76de9d95216d3518c9b"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "5e700fc0753f670657f03023f82451107273ce56b032bc9fc5a50217be28e82f",
+          "rows": 50000,
+          "sha256": "5e700fc0753f670657f03023f82451107273ce56b032bc9fc5a50217be28e82f"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 782946,
+        "pressure_seed": 964337,
+        "source_ids": [
+          738,
+          617,
+          430,
+          461,
+          805,
+          136,
+          538,
+          413,
+          922,
+          298,
+          477,
+          741,
+          179,
+          616,
+          823,
+          435
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "afcbe9e1faa6958673bf4e686ece616fcfe27776c573e1cf604dfad45f36a0e8",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "ab4d31f820ec5a04bb3998e577f1481e6d72ee58dc47b30058a12e688e259cfa"
+    },
+    "soc-LiveJournal1-1": {
+      "case": "soc-LiveJournal1-1",
+      "graph": "soc-LiveJournal1",
+      "graph_sha256": "993aa0e6d7ad60e18590ee92513e2b9a48604f0d09b2cc40ba4b15f073f01d6b",
+      "profiles": {
+        "flip-50": {
+          "distinct": 96,
+          "flips": 48,
+          "raw_distinct": 96,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "9ee3087e7fc66ee2f558caa4f8d6defa8263b9e8cffdaad35ace4a08f4db6741",
+          "rows": 96,
+          "sha256": "9ee3087e7fc66ee2f558caa4f8d6defa8263b9e8cffdaad35ace4a08f4db6741"
+        },
+        "natural": {
+          "distinct": 512,
+          "flips": 0,
+          "raw_distinct": 512,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "c3e0d981c964ae9e6c6e528977bbb95ab9398d59b92eb3e46d27c2a5ca8eba25",
+          "rows": 512,
+          "sha256": "c3e0d981c964ae9e6c6e528977bbb95ab9398d59b92eb3e46d27c2a5ca8eba25"
+        }
+      },
+      "recipe": {
+        "family": "cross",
+        "natural_per_source": 520,
+        "natural_seed": 168594,
+        "pressure_seed": 262608,
+        "source_ids": [
+          1937316
+        ]
+      },
+      "sources": 1,
+      "sources_sha256": "0f2f8500dd72779d0e44d90e09c239368fcec8a7b9b635c1a80d3f610f410e65",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 64,
+      "warm_sha256": "2bebc55b128ed22eaff962660df811e6c9944ed52a314f9cf26aa045224efd7e"
+    },
+    "soc-Pokec-1": {
+      "case": "soc-Pokec-1",
+      "graph": "soc-Pokec",
+      "graph_sha256": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+      "holdout_seed": 873553,
+      "profiles": {
+        "flip-50": {
+          "distinct": 382,
+          "flips": 192,
+          "raw_distinct": 382,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "d32c14f3e3dc7b649dac5b88eec753286dc2cd91d0c8995f5579ae08c0c1657a",
+          "rows": 382,
+          "sha256": "d32c14f3e3dc7b649dac5b88eec753286dc2cd91d0c8995f5579ae08c0c1657a"
+        },
+        "holdout-flip-50": {
+          "distinct": 363,
+          "flips": 177,
+          "raw_distinct": 372,
+          "raw_overlap_with_earlier": 9,
+          "raw_sha256": "4b1b83e6e886e09aa7a99335b7063cc2b704e35a7ab8734c2f34bb990ebb76b6",
+          "rows": 363,
+          "sha256": "00ec0b610d0bdb280b9b3fc5614b217d0968dcb88f1418355d96837ec6e68912"
+        },
+        "holdout-natural": {
+          "distinct": 320,
+          "flips": 0,
+          "raw_distinct": 320,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "11112e59b8b07cb9d25064e01f9b59351cf0fbf0b80337228ee4b2bb2d447060",
+          "rows": 320,
+          "sha256": "11112e59b8b07cb9d25064e01f9b59351cf0fbf0b80337228ee4b2bb2d447060"
+        },
+        "natural": {
+          "distinct": 1000,
+          "flips": 0,
+          "raw_distinct": 1000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "4732a24fefcc28c716117981ae44a5b5cfe56ee97fbc79ad5628dd5f06fd57ca",
+          "rows": 1000,
+          "sha256": "4732a24fefcc28c716117981ae44a5b5cfe56ee97fbc79ad5628dd5f06fd57ca"
+        }
+      },
+      "recipe": {
+        "family": "cross",
+        "natural_per_source": 258,
+        "natural_seed": 168528,
+        "pressure_seed": 262542,
+        "source_ids": [
+          1120580,
+          1105950,
+          99545,
+          13591
+        ]
+      },
+      "sources": 4,
+      "sources_sha256": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 64,
+      "warm_sha256": "767f62fa63b1014620064d9cce932d6150371aac097bc615c65f9eb248edec1d"
+    },
+    "web-BerkStan-1": {
+      "case": "web-BerkStan-1",
+      "graph": "web-BerkStan",
+      "graph_sha256": "d49ff34c96e43e4b510b26d49967e92e541248328196ffaaf92925c23ef7bd09",
+      "profiles": {
+        "flip-50": {
+          "distinct": 312,
+          "flips": 156,
+          "raw_distinct": 312,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "509eedea93cd99fdb59c1e47e733eaf8ba60c01869f351000f3ef5cb536e2bf6",
+          "rows": 312,
+          "sha256": "509eedea93cd99fdb59c1e47e733eaf8ba60c01869f351000f3ef5cb536e2bf6"
+        },
+        "natural": {
+          "distinct": 1000,
+          "flips": 0,
+          "raw_distinct": 1000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "6a7549c743ede89b0588e03930cec56c9ea524871154e2921cbc0f1339a67546",
+          "rows": 1000,
+          "sha256": "6a7549c743ede89b0588e03930cec56c9ea524871154e2921cbc0f1339a67546"
+        }
+      },
+      "recipe": {
+        "family": "cross",
+        "natural_per_source": 258,
+        "natural_seed": 168496,
+        "pressure_seed": 262510,
+        "source_ids": [
+          66003,
+          177878,
+          612063,
+          551131
+        ]
+      },
+      "sources": 4,
+      "sources_sha256": "788d1f2f6d4beea49548cedfe1079e92758fa7a57eb386332efadc2f4abba44b",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 64,
+      "warm_sha256": "c0f7141efe44ee54dc138c20d814260f6897c300e544a0b2def7b5e50142cc55"
+    },
+    "web-Google-1": {
+      "case": "web-Google-1",
+      "graph": "web-Google",
+      "graph_sha256": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+      "profiles": {
+        "flip-50": {
+          "distinct": 1000,
+          "flips": 500,
+          "raw_distinct": 1000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "72e69838e677f5f810f33f106b622b68f81c5320faa092fd07df393380c91a17",
+          "rows": 1000,
+          "sha256": "72e69838e677f5f810f33f106b622b68f81c5320faa092fd07df393380c91a17"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "22af1bcd9e8ca1a1567a1bff899006d3add2f99ca084576c0468a96460db9e86",
+          "rows": 50000,
+          "sha256": "22af1bcd9e8ca1a1567a1bff899006d3add2f99ca084576c0468a96460db9e86"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 782976,
+        "pressure_seed": 964367,
+        "source_ids": [
+          551504,
+          114189,
+          869807,
+          120791,
+          736926,
+          167470,
+          67088,
+          476247,
+          79285,
+          534428,
+          176445,
+          679830,
+          102476,
+          177239,
+          467024,
+          689162
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "4389388aa94cd253f17602bc16278d0bda303c754f0a84301d30c9c491cd5f66",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "aa94c6adef4bfa97ea2ca1a196fc0d136ba87aae58031abb31ad6bc08fdbf3fc"
+    },
+    "web-Google-2": {
+      "case": "web-Google-2",
+      "graph": "web-Google",
+      "graph_sha256": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+      "profiles": {
+        "flip-50": {
+          "distinct": 1000,
+          "flips": 500,
+          "raw_distinct": 1000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "5ded241e821900baa03b8386b18b9a05b74c66d859565fe208840afcb09079f8",
+          "rows": 1000,
+          "sha256": "5ded241e821900baa03b8386b18b9a05b74c66d859565fe208840afcb09079f8"
+        },
+        "natural": {
+          "distinct": 50000,
+          "flips": 0,
+          "raw_distinct": 50000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "5ff56f85d815dbab581ca2e038b12c62e6b72a523d4651789a64421ef92649b7",
+          "rows": 50000,
+          "sha256": "5ff56f85d815dbab581ca2e038b12c62e6b72a523d4651789a64421ef92649b7"
+        }
+      },
+      "recipe": {
+        "family": "curves",
+        "natural_per_source": 3160,
+        "natural_seed": 782977,
+        "pressure_seed": 964368,
+        "source_ids": [
+          727221,
+          608592,
+          335142,
+          436323,
+          740044,
+          99569,
+          503387,
+          252201,
+          811668,
+          194630,
+          455331,
+          730751,
+          115829,
+          605935,
+          785099,
+          341114
+        ]
+      },
+      "sources": 16,
+      "sources_sha256": "4e375fdda02d2056f98bda93cb100c0364b734287b699eea44671c3563e1a922",
+      "unavailable": {},
+      "warm_exact_overlap": 0,
+      "warm_rows": 256,
+      "warm_sha256": "64a4ceed5911e83b4a379ff5796e0c128b56f817d1a9ff77794be5a15e47f919"
+    },
+    "wiki-Talk-1": {
+      "case": "wiki-Talk-1",
+      "graph": "wiki-Talk",
+      "graph_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "profiles": {
+        "natural": {
+          "distinct": 1000,
+          "flips": 0,
+          "raw_distinct": 1000,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "c3761c82b2a18c04ae81937b945deec7a9b26867ed36aa1170a8010c91700fb4",
+          "rows": 1000,
+          "sha256": "c3761c82b2a18c04ae81937b945deec7a9b26867ed36aa1170a8010c91700fb4"
+        }
+      },
+      "recipe": {
+        "family": "cross",
+        "natural_per_source": 258,
+        "natural_seed": 168552,
+        "pressure_seed": 262566,
+        "source_ids": [
+          682115,
+          193236,
+          208288,
+          99558
+        ]
+      },
+      "sources": 4,
+      "sources_sha256": "685cdcd5cc189412b5914d101d08f0d1bc192b2ca7775d1f71458228c88acd6f",
+      "unavailable": {
+        "flip-50": "unsupported-no-matched-queries"
+      },
+      "warm_exact_overlap": 0,
+      "warm_rows": 64,
+      "warm_sha256": "bbd00786bfa295d79a5c7198ad0dfd4100dd31e26c2281200088031a6772cf63"
+    },
+    "wiki-active": {
+      "case": "wiki-active",
+      "graph": "wiki-Talk",
+      "graph_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "profiles": {
+        "flip-50": {
+          "distinct": 192,
+          "flips": 96,
+          "raw_distinct": 192,
+          "raw_overlap_with_earlier": 0,
+          "raw_sha256": "46dc58205a16fcfad1e0281384ee3806de7c0fbc49fff3e75510ca993a28e6a4",
+          "rows": 192,
+          "sha256": "46dc58205a16fcfad1e0281384ee3806de7c0fbc49fff3e75510ca993a28e6a4"
+        }
+      },
+      "recipe": {
+        "family": "cross",
+        "natural_per_source": 0,
+        "natural_seed": null,
+        "pressure_seed": 81104,
+        "source_ids": [
+          45938,
+          784915,
+          514108,
+          1005600
+        ]
+      },
+      "sources": 4,
+      "sources_sha256": "5c81dc2c6ffa07356d33a4271099e1f8ccb72fbe4f696058b32c7c2785a92abb",
+      "unavailable": {
+        "natural": "not-in-cohort"
+      },
+      "warm_exact_overlap": 0,
+      "warm_rows": 64,
+      "warm_sha256": "380e030ec65e5354dfa0feb4f88fcb7bafa8c347adce5fe9518216f369829130"
+    }
+  },
+  "historical_oracle_binary_sha256": "19aea9c55744e9d965831afcc75258b947f4c234b2ead085b21b9b6164d48d4a",
+  "oracle": "review_queries.cpp, forward bounded BFS on original and deleted graphs",
+  "oracle_source_sha256": "3f74c0a0f0a0a37d2f5b67f786347a49f3ba075c35d72a44757339e259a94752",
+  "plan_sha256": "706be008e72fd2ec09c2b1e9ed21dba9be89beb2afa20274f481ce38050106a6"
+}

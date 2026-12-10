@@ -1,0 +1,60 @@
+{
+  "binary_sha256": "58f4e19d233877e21c0e597afe782d53484994d4d4a8650a07d39ebcdb0c71f2",
+  "cases": [
+    {
+      "case": "email-Eu-core-1",
+      "cpu": 14,
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "input_sha256": [
+        "fed4fcdd71776f22e2adf1b48f76666ac708a68da3edcc00a62bb0004de6d8d2",
+        "2c5d985bbe3a7d17e3948889f522ac0eb96b7b9212dd1aa9c44b16b3f1b697be",
+        "509703dcb1c1509aeb6ff4d910987211aaa3e880f56c08f25352f1c92ce2a6d0"
+      ],
+      "rows_sha256": "e67df895ed7edbb60a0724b4e8fcc58d6fe815fa3d64a70e53153bebab3e744e",
+      "sources_sha256": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7"
+    },
+    {
+      "case": "email-Eu-core-2",
+      "cpu": 14,
+      "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "input_sha256": [
+        "ab4d31f820ec5a04bb3998e577f1481e6d72ee58dc47b30058a12e688e259cfa",
+        "78f522be68a898f627550426f8edf177d727df21c155b76de9d95216d3518c9b",
+        "66d85d8b2ca732dccea9aeb8fed3011a45b80d709d91317ae0d618e32eca769c"
+      ],
+      "rows_sha256": "ed897adf6946634cd135f200bf0c352d724aecead781a6911046048bec50f370",
+      "sources_sha256": "afcbe9e1faa6958673bf4e686ece616fcfe27776c573e1cf604dfad45f36a0e8"
+    },
+    {
+      "case": "soc-Pokec-1",
+      "cpu": 14,
+      "graph_sha256": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+      "input_sha256": [
+        "767f62fa63b1014620064d9cce932d6150371aac097bc615c65f9eb248edec1d",
+        "11112e59b8b07cb9d25064e01f9b59351cf0fbf0b80337228ee4b2bb2d447060",
+        "00ec0b610d0bdb280b9b3fc5614b217d0968dcb88f1418355d96837ec6e68912"
+      ],
+      "rows_sha256": "e66a40c6d7aa24ddd4cc8b72ef0b7420a30e9bbdd490157f1437d86887c7890a",
+      "sources_sha256": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb"
+    }
+  ],
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "source_sha256": {
+    "algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "inline_first_pass.cpp": "119248b01c386298c22c7359776a452d375bdf2756b73468173888526bfd4d4c",
+    "inline_first_pass.py": "b96cf330c03cf03bc230016da08d5c5e4de6ff4be4e6eb9eeeaf30212e0a4098",
+    "inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+    "rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+  },
+  "table_sha256": {
+    "native-first-pass-rounds.tsv": "c0c918a911b1c98616327fade0201b63f7bd2fcd841bc2d786811ea7ca211f66",
+    "native-first-pass.tsv": "bddf54d6f35ad3aa5b0e6a68642b761f9fc04435e0e49b096e2151f1af83e48d"
+  }
+}

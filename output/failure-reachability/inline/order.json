@@ -1,0 +1,229 @@
+{
+  "binary_sha256": "bdb4e3346bd0c94dd717c94ac5c08e336584cf6c0e864710085f5f0ac3f27f0d",
+  "compiler": "11.4.0",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "input_manifest_sha256": "21afeac63d95b64041ca2a213b0d2fe59fe518940ebe7cb6cca1a6f497f6ccfa",
+  "interaction": "(native_shuffled / fixed_shuffled) / (native_repeated / fixed_repeated) within round",
+  "native": "direct-native inline plus packed row; one separately forked process per method and round",
+  "order": "32 blocks in both treatments, same first block. Per-method order alternates by round. Both materialized then copied into the same measured buffer",
+  "reproduction": "Run inline_eval.py restore for each cohort, then run native_order.py. Both frozen seed sets use one freshly built native_order.cpp executable.",
+  "runner_sha256": "e5f7f1d17648d9e18fe6f844c146f3b0f4ccdfd1d27dc7d62bbe1326ba179d28",
+  "seed_sets": {
+    "1943639": {
+      "original_receipt": {
+        "cases": {
+          "email-Eu-core-1": {
+            "graph": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+            "held_out": "509703dcb1c1509aeb6ff4d910987211aaa3e880f56c08f25352f1c92ce2a6d0",
+            "sources": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7",
+            "tape_file_bytes": 359376,
+            "tape_sha256": {
+              "repeated-block.tsv": "5921eae1aedc118fbc2a39b63dae3ad31ec59e8ecbccd79d9c66894573081a81",
+              "shuffled-blocks.tsv": "7dcb70d36fc1d499147c753b5f6fd5e281e2b759aef1b0b319dce885e36cda50"
+            },
+            "unique": 412,
+            "warm": "fed4fcdd71776f22e2adf1b48f76666ac708a68da3edcc00a62bb0004de6d8d2"
+          },
+          "soc-Pokec-1": {
+            "graph": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+            "held_out": "00ec0b610d0bdb280b9b3fc5614b217d0968dcb88f1418355d96837ec6e68912",
+            "sources": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+            "tape_file_bytes": 488528,
+            "tape_sha256": {
+              "repeated-block.tsv": "a4a3d47fe3f5692c81df351ceedc97c5e9b53139c411be2b753d305779f07b81",
+              "shuffled-blocks.tsv": "bae32af04a4be986b8eaa40214c83c162f580a1fff2f884ad16aa86e057591aa"
+            },
+            "unique": 363,
+            "warm": "767f62fa63b1014620064d9cce932d6150371aac097bc615c65f9eb248edec1d"
+          }
+        },
+        "design_sha256": "ee427cb1b62d55c1adac180cb0634d73cbd4602afc6ddeeb9d0fe998d00fc8d3",
+        "endpoint": "same per-round layout ratios, order ratios, and ratio of ratios as the first study",
+        "executable_sha256": "bdb4e3346bd0c94dd717c94ac5c08e336584cf6c0e864710085f5f0ac3f27f0d",
+        "original_code_sha256": {
+          "benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+          "failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+          "failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+          "failure_reachability/inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+          "failure_reachability/native_order.cpp": "06c40e6276cb6a570e79c1118b95976fbeedcdb5f90c71bc113694fe8c59003a",
+          "failure_reachability/native_order.py": "d39114fb61c8fd974f98e6f1ad3fcdc8042e726917513ba13476fe0c6eee1b33",
+          "failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+        },
+        "original_table_sha256": {
+          "order-pairs.tsv": "8606575231cfbaaa00cfc26a4b48f8268128e27649d909612d5dd1402496f992",
+          "order-rounds.tsv": "22b578f6522f5d2c3f5472e8d0bf99f02e564e0ac3b16137f5f83d17ba1fcf80",
+          "order.json": "9ed460448ad41b1cc473ca418a88f65fbde146d82bfe0d76b4a70b9b42ec263a",
+          "order.tsv": "969223ad461c09b09d5cce2b29fa80f3de0159d13a2efb2664143674e7c0cdaa"
+        },
+        "runner_sha256": "13775b81fd8a330931039847e9a65bc0f0ed3dfb174797f01f42ea25fd4d4b2a",
+        "seeds": [
+          1943639,
+          1943740,
+          1943841,
+          1943942,
+          1944043,
+          1944144,
+          1944245,
+          1944346,
+          1944447,
+          1944548,
+          1944649,
+          1944750,
+          1944851,
+          1944952,
+          1945053,
+          1945154,
+          1945255,
+          1945356,
+          1945457,
+          1945558,
+          1945659,
+          1945760,
+          1945861,
+          1945962,
+          1946063,
+          1946164,
+          1946265,
+          1946366,
+          1946467,
+          1946568,
+          1946669,
+          1946770
+        ],
+        "table_sha256": {
+          "order-confirmation-pairs.tsv": "32b2e07c06db9077da34a9b8c7e9767954c995dbe89c547140c663c4a8425ba0",
+          "order-confirmation-rounds.tsv": "cd114068bec56add06a28e027a7b4229a13b0c23065be70c287d889dcf463e4f",
+          "order-confirmation.tsv": "e18a7794e37b133c201d93be684e280cfa1b309f138d14418375638771906229"
+        }
+      },
+      "original_receipt_name": "order-confirmation.json",
+      "original_receipt_sha256": "fcc017d06a951a0cf0dd3a48cff38b9a7cac14298d906d827c18a7ae17057de7",
+      "original_tables_sha256": {
+        "order-confirmation-pairs.tsv": "32b2e07c06db9077da34a9b8c7e9767954c995dbe89c547140c663c4a8425ba0",
+        "order-confirmation-rounds.tsv": "cd114068bec56add06a28e027a7b4229a13b0c23065be70c287d889dcf463e4f",
+        "order-confirmation.tsv": "e18a7794e37b133c201d93be684e280cfa1b309f138d14418375638771906229"
+      },
+      "table_names": {
+        "order-pairs.tsv": "order-confirmation-pairs.tsv",
+        "order-rounds.tsv": "order-confirmation-rounds.tsv",
+        "order.tsv": "order-confirmation.tsv"
+      }
+    },
+    "934671": {
+      "original_receipt": {
+        "binary_sha256": "bdb4e3346bd0c94dd717c94ac5c08e336584cf6c0e864710085f5f0ac3f27f0d",
+        "cases": {
+          "email-Eu-core-1": {
+            "graph": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+            "held_out": "509703dcb1c1509aeb6ff4d910987211aaa3e880f56c08f25352f1c92ce2a6d0",
+            "sources": "0c856572d409720185b9a5371a4bf8e270202727866b4c07c9d3019a87c17ad7",
+            "tape_file_bytes": 359376,
+            "tape_sha256": {
+              "repeated-block.tsv": "b34a20d7f9e6cf162d6fc56bd4540175781527378d9c089e7b28f932d54600c7",
+              "shuffled-blocks.tsv": "71970af408e2c92dfcc3c5554cb2811e8f26ec7b7cc0ebe49fa43d64d6d85e75"
+            },
+            "unique": 412,
+            "warm": "fed4fcdd71776f22e2adf1b48f76666ac708a68da3edcc00a62bb0004de6d8d2"
+          },
+          "soc-Pokec-1": {
+            "graph": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+            "held_out": "00ec0b610d0bdb280b9b3fc5614b217d0968dcb88f1418355d96837ec6e68912",
+            "sources": "79337987b72a3b89bb3a2d8bae43dbc1ff74ffb17a3cf0ee0248039063abedbb",
+            "tape_file_bytes": 488528,
+            "tape_sha256": {
+              "repeated-block.tsv": "7104c21c6b27400739720a736292f5abe51a77aee817c94ea2f817e0641577d2",
+              "shuffled-blocks.tsv": "8b429d0f6f73a6fdf3068b6f90b46afa6e87157a31a16aa8fed1761e53c86b6e"
+            },
+            "unique": 363,
+            "warm": "767f62fa63b1014620064d9cce932d6150371aac097bc615c65f9eb248edec1d"
+          }
+        },
+        "code_sha256": {
+          "benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+          "failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+          "failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+          "failure_reachability/inline_records.hpp": "5f4fbe332a19518512215565a297ff1b1ab8ba5b7fe480738ebf66a7f0635037",
+          "failure_reachability/native_order.cpp": "06c40e6276cb6a570e79c1118b95976fbeedcdb5f90c71bc113694fe8c59003a",
+          "failure_reachability/native_order.py": "d39114fb61c8fd974f98e6f1ad3fcdc8042e726917513ba13476fe0c6eee1b33",
+          "failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+        },
+        "compiler": "11.4.0",
+        "flags": [
+          "-O3",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Werror"
+        ],
+        "interaction": "(native_shuffled / fixed_shuffled) / (native_repeated / fixed_repeated) within round",
+        "native": "direct-native inline plus packed row; one separately forked process per method and round",
+        "order": "32 blocks in both treatments, same first block. Per-method order alternates by round. Both materialized then copied into the same measured buffer",
+        "seeds": [
+          934671,
+          934772,
+          934873,
+          934974,
+          935075,
+          935176,
+          935277,
+          935378,
+          935479,
+          935580,
+          935681,
+          935782,
+          935883,
+          935984,
+          936085,
+          936186,
+          936287,
+          936388,
+          936489,
+          936590,
+          936691,
+          936792,
+          936893,
+          936994,
+          937095,
+          937196,
+          937297,
+          937398,
+          937499,
+          937600,
+          937701,
+          937802
+        ],
+        "tables_sha256": {
+          "order-pairs.tsv": "8606575231cfbaaa00cfc26a4b48f8268128e27649d909612d5dd1402496f992",
+          "order-rounds.tsv": "22b578f6522f5d2c3f5472e8d0bf99f02e564e0ac3b16137f5f83d17ba1fcf80",
+          "order.tsv": "969223ad461c09b09d5cce2b29fa80f3de0159d13a2efb2664143674e7c0cdaa"
+        },
+        "timing": "source binary search + exact query + one output byte per visit. Each measured byte independently checked after timing. Five paired rounds per cohort"
+      },
+      "original_receipt_name": "order.json",
+      "original_receipt_sha256": "9ed460448ad41b1cc473ca418a88f65fbde146d82bfe0d76b4a70b9b42ec263a",
+      "original_tables_sha256": {
+        "order-pairs.tsv": "8606575231cfbaaa00cfc26a4b48f8268128e27649d909612d5dd1402496f992",
+        "order-rounds.tsv": "22b578f6522f5d2c3f5472e8d0bf99f02e564e0ac3b16137f5f83d17ba1fcf80",
+        "order.tsv": "969223ad461c09b09d5cce2b29fa80f3de0159d13a2efb2664143674e7c0cdaa"
+      },
+      "table_names": {
+        "order-pairs.tsv": "order-pairs.tsv",
+        "order-rounds.tsv": "order-rounds.tsv",
+        "order.tsv": "order.tsv"
+      }
+    }
+  },
+  "source": "Two measured seed sets. Partition by seed_base, remove that column, preserve row order and LF TSV encoding to recover each original table SHA-256.",
+  "tables_sha256": {
+    "order-pairs.tsv": "da3309a1e63cd51cedef74724b0a48a7c1c8058540a44398862b377e60112302",
+    "order-rounds.tsv": "9641a88782ab5362f6ae3ceffc9c1f24cfdcc36f4644778ee0f35e340352fc66",
+    "order.tsv": "384245777cd68fc5882c330986e3dd8c4279d149e90151d50faba2e1bcca917d"
+  },
+  "timing": "source binary search + exact query + one output byte per visit. Each measured byte independently checked after timing. Five paired rounds per cohort"
+}

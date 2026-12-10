@@ -1,0 +1,163 @@
+method	round	build_ns	peak_kib	index_B	digest	slots	directory_B	intervals	singletons	long_records	graph	cohort	sources
+fixed	-1	3575640293	609520	208999312	292816964566525704	6531212	0	8825240	1480364	1888031	soc-Pokec	pokec	4
+convert	-1	3860773155	505632	81629760	292816964566525704	6531212	0	8825240	1480364	1888031	soc-Pokec	pokec	4
+native	-1	3945461031	455152	81629760	292816964566525704	6531212	0	8825240	1480364	1888031	soc-Pokec	pokec	4
+convert	0	3907363264	505632	81629760							soc-Pokec	pokec	4
+native	0	3846595972	455152	81629760							soc-Pokec	pokec	4
+fixed	0	3887767905	609520	208999312							soc-Pokec	pokec	4
+native	1	3863724657	455152	81629760							soc-Pokec	pokec	4
+fixed	1	3792437511	609520	208999312							soc-Pokec	pokec	4
+convert	1	3981777728	505632	81629760							soc-Pokec	pokec	4
+fixed	2	3900478420	609520	208999312							soc-Pokec	pokec	4
+convert	2	3925566570	505632	81629760							soc-Pokec	pokec	4
+native	2	3920739426	455152	81629760							soc-Pokec	pokec	4
+convert	3	3805746386	505632	81629760							soc-Pokec	pokec	4
+native	3	3704848048	455152	81629760							soc-Pokec	pokec	4
+fixed	3	3645172075	609520	208999312							soc-Pokec	pokec	4
+native	4	3536969742	455152	81629760							soc-Pokec	pokec	4
+fixed	4	3574351040	609520	208999312							soc-Pokec	pokec	4
+convert	4	3691481342	505632	81629760							soc-Pokec	pokec	4
+fixed	-1	2911171	2304	420864	11490250718808008269	13068	576	7103	1606	2532	email-Eu-core	email-1	16
+convert	-1	2856840	1536	129348	11490250718808008269	13068	576	7103	1606	2532	email-Eu-core	email-1	16
+native	-1	2239117	1536	129348	11490250718808008269	13068	576	7103	1606	2532	email-Eu-core	email-1	16
+convert	0	2323884	1536	129348							email-Eu-core	email-1	16
+native	0	2204747	1536	129348							email-Eu-core	email-1	16
+fixed	0	2290457	2304	420864							email-Eu-core	email-1	16
+native	1	2213945	1536	129348							email-Eu-core	email-1	16
+fixed	1	2253368	2304	420864							email-Eu-core	email-1	16
+convert	1	2260761	1536	129348							email-Eu-core	email-1	16
+fixed	2	2244792	2304	420864							email-Eu-core	email-1	16
+convert	2	2228428	1536	129348							email-Eu-core	email-1	16
+native	2	2360477	1536	129348							email-Eu-core	email-1	16
+convert	3	2290950	1536	129348							email-Eu-core	email-1	16
+native	3	2208483	1536	129348							email-Eu-core	email-1	16
+fixed	3	2254690	2304	420864							email-Eu-core	email-1	16
+native	4	2207475	1536	129348							email-Eu-core	email-1	16
+fixed	4	2289961	2304	420864							email-Eu-core	email-1	16
+convert	4	2241194	1536	129348							email-Eu-core	email-1	16
+fixed	-1	971388587	407892	154139144	5073618714189239553	4788772	897912	10291979	772526	3935900	wiki-Talk	wiki-active	4
+convert	-1	1097263548	403832	77286460	5073618714189239553	4788772	897912	10291979	772526	3935900	wiki-Talk	wiki-active	4
+native	-1	1069359250	328532	77286460	5073618714189239553	4788772	897912	10291979	772526	3935900	wiki-Talk	wiki-active	4
+convert	0	1065864779	403832	77286460							wiki-Talk	wiki-active	4
+native	0	1053888668	328532	77286460							wiki-Talk	wiki-active	4
+fixed	0	1020191846	407892	154139144							wiki-Talk	wiki-active	4
+native	1	1052158605	328532	77286460							wiki-Talk	wiki-active	4
+fixed	1	973139044	407892	154139144							wiki-Talk	wiki-active	4
+convert	1	1107414879	403832	77286460							wiki-Talk	wiki-active	4
+fixed	2	1033153670	407892	154139144							wiki-Talk	wiki-active	4
+convert	2	1057917556	403832	77286460							wiki-Talk	wiki-active	4
+native	2	1050770002	328532	77286460							wiki-Talk	wiki-active	4
+convert	3	1090903799	403832	77286460							wiki-Talk	wiki-active	4
+native	3	1030398372	328532	77286460							wiki-Talk	wiki-active	4
+fixed	3	979455964	407892	154139144							wiki-Talk	wiki-active	4
+native	4	1040106426	328532	77286460							wiki-Talk	wiki-active	4
+fixed	4	1026025092	407892	154139144							wiki-Talk	wiki-active	4
+convert	4	1108357414	403832	77286460							wiki-Talk	wiki-active	4
+fixed	-1	8775795	75496	1408640	1898230918747474276	27943	513936	77078	5447	19392	web-BerkStan	berkstan	4
+convert	-1	8548037	75496	1024564	1898230918747474276	27943	513936	77078	5447	19392	web-BerkStan	berkstan	4
+native	-1	8078517	74728	1024564	1898230918747474276	27943	513936	77078	5447	19392	web-BerkStan	berkstan	4
+convert	0	8331266	75496	1024564							web-BerkStan	berkstan	4
+native	0	7934157	74728	1024564							web-BerkStan	berkstan	4
+fixed	0	7928672	75496	1408640							web-BerkStan	berkstan	4
+native	1	7883345	74728	1024564							web-BerkStan	berkstan	4
+fixed	1	7915916	75496	1408640							web-BerkStan	berkstan	4
+convert	1	8230830	75496	1024564							web-BerkStan	berkstan	4
+fixed	2	7954649	75496	1408640							web-BerkStan	berkstan	4
+convert	2	8241485	75496	1024564							web-BerkStan	berkstan	4
+native	2	8021669	74728	1024564							web-BerkStan	berkstan	4
+convert	3	8360984	75496	1024564							web-BerkStan	berkstan	4
+native	3	7926962	74728	1024564							web-BerkStan	berkstan	4
+fixed	3	9436484	75496	1408640							web-BerkStan	berkstan	4
+native	4	8977073	74728	1024564							web-BerkStan	berkstan	4
+fixed	4	7973837	75496	1408640							web-BerkStan	berkstan	4
+convert	4	8307154	75496	1024564							web-BerkStan	berkstan	4
+fixed	-1	23508194	59744	4347808	12018992744649163967	53699	2627328	213117	3836	48528	web-Google	google	16
+convert	-1	23826907	59744	3896284	12018992744649163967	53699	2627328	213117	3836	48528	web-Google	google	16
+native	-1	23589747	59744	3896284	12018992744649163967	53699	2627328	213117	3836	48528	web-Google	google	16
+convert	0	23658049	59744	3896284							web-Google	google	16
+native	0	23330340	59744	3896284							web-Google	google	16
+fixed	0	22675814	59744	4347808							web-Google	google	16
+native	1	23550566	59744	3896284							web-Google	google	16
+fixed	1	23041479	59744	4347808							web-Google	google	16
+convert	1	23383212	59744	3896284							web-Google	google	16
+fixed	2	22623327	59744	4347808							web-Google	google	16
+convert	2	23461945	59744	3896284							web-Google	google	16
+native	2	25125264	59744	3896284							web-Google	google	16
+convert	3	25398598	59744	3896284							web-Google	google	16
+native	3	24009452	59744	3896284							web-Google	google	16
+fixed	3	22859551	59744	4347808							web-Google	google	16
+native	4	23093224	59744	3896284							web-Google	google	16
+fixed	4	22610618	59744	4347808							web-Google	google	16
+convert	4	23004118	59744	3896284							web-Google	google	16
+fixed	-1	2261313799	989812	114042116	16929806922215584576	3535408	908928	7775074	1756524	1681881	soc-LiveJournal1	livejournal	1
+convert	-1	2339871501	1041268	53266532	16929806922215584576	3535408	908928	7775074	1756524	1681881	soc-LiveJournal1	livejournal	1
+native	-1	2297995746	930676	53266532	16929806922215584576	3535408	908928	7775074	1756524	1681881	soc-LiveJournal1	livejournal	1
+convert	0	2359497268	1041268	53266532							soc-LiveJournal1	livejournal	1
+native	0	2340248176	930676	53266532							soc-LiveJournal1	livejournal	1
+fixed	0	2277050967	989812	114042116							soc-LiveJournal1	livejournal	1
+native	1	2357460613	930676	53266532							soc-LiveJournal1	livejournal	1
+fixed	1	2263667986	989812	114042116							soc-LiveJournal1	livejournal	1
+convert	1	2356252818	1041268	53266532							soc-LiveJournal1	livejournal	1
+fixed	2	2280690665	989812	114042116							soc-LiveJournal1	livejournal	1
+convert	2	2334679776	1041268	53266532							soc-LiveJournal1	livejournal	1
+native	2	2356029001	930676	53266532							soc-LiveJournal1	livejournal	1
+convert	3	2333722204	1041268	53266532							soc-LiveJournal1	livejournal	1
+native	3	2406029115	930676	53266532							soc-LiveJournal1	livejournal	1
+fixed	3	2292957718	989812	114042116							soc-LiveJournal1	livejournal	1
+native	4	2307702923	930676	53266532							soc-LiveJournal1	livejournal	1
+fixed	4	2282881665	989812	114042116							soc-LiveJournal1	livejournal	1
+convert	4	2323859157	1041268	53266532							soc-LiveJournal1	livejournal	1
+fixed	-1	3583376	2304	484736	17733484696531946336	15076	192	10085	2360	3297	email-Eu-core	email-2	16
+convert	-1	3229382	1536	153940	17733484696531946336	15076	192	10085	2360	3297	email-Eu-core	email-2	16
+native	-1	2800753	1536	153940	17733484696531946336	15076	192	10085	2360	3297	email-Eu-core	email-2	16
+convert	0	3428219	1536	153940							email-Eu-core	email-2	16
+native	0	3455885	1536	153940							email-Eu-core	email-2	16
+fixed	0	3667010	2304	484736							email-Eu-core	email-2	16
+native	1	3484514	1536	153940							email-Eu-core	email-2	16
+fixed	1	2976908	2304	484736							email-Eu-core	email-2	16
+convert	1	2820217	1536	153940							email-Eu-core	email-2	16
+fixed	2	2897303	2304	484736							email-Eu-core	email-2	16
+convert	2	2792230	1536	153940							email-Eu-core	email-2	16
+native	2	2791548	1536	153940							email-Eu-core	email-2	16
+convert	3	2794973	1536	153940							email-Eu-core	email-2	16
+native	3	2769813	1536	153940							email-Eu-core	email-2	16
+fixed	3	2779939	2304	484736							email-Eu-core	email-2	16
+native	4	2766235	1536	153940							email-Eu-core	email-2	16
+fixed	4	2802374	2304	484736							email-Eu-core	email-2	16
+convert	4	2810264	1536	153940							email-Eu-core	email-2	16
+fixed	-1	27432796	200352	11381728	10780973299868523255	1727	11324352	5141	206	1398	cit-Patents	patents	16
+convert	-1	26577018	201120	11360148	10780973299868523255	1727	11324352	5141	206	1398	cit-Patents	patents	16
+native	-1	25340707	200352	11360148	10780973299868523255	1727	11324352	5141	206	1398	cit-Patents	patents	16
+convert	0	26118377	201120	11360148							cit-Patents	patents	16
+native	0	25434101	200352	11360148							cit-Patents	patents	16
+fixed	0	25917679	200352	11381728							cit-Patents	patents	16
+native	1	25850954	200352	11360148							cit-Patents	patents	16
+fixed	1	25695023	200352	11381728							cit-Patents	patents	16
+convert	1	26233834	201120	11360148							cit-Patents	patents	16
+fixed	2	25677115	200352	11381728							cit-Patents	patents	16
+convert	2	25823424	201120	11360148							cit-Patents	patents	16
+native	2	25246737	200352	11360148							cit-Patents	patents	16
+convert	3	25680895	201120	11360148							cit-Patents	patents	16
+native	3	25060345	200352	11360148							cit-Patents	patents	16
+fixed	3	25082890	200352	11381728							cit-Patents	patents	16
+native	4	25257275	200352	11360148							cit-Patents	patents	16
+fixed	4	24953891	200352	11381728							cit-Patents	patents	16
+convert	4	25944333	201120	11360148							cit-Patents	patents	16
+fixed	-1	11829694	79744	1796480	9291462750053109923	4	1795824	0	0	0	wiki-Talk	wiki	4
+convert	-1	12210474	80512	1796416	9291462750053109923	4	1795824	0	0	0	wiki-Talk	wiki	4
+native	-1	11961276	79744	1796416	9291462750053109923	4	1795824	0	0	0	wiki-Talk	wiki	4
+convert	0	12194374	80512	1796416							wiki-Talk	wiki	4
+native	0	13672359	79744	1796416							wiki-Talk	wiki	4
+fixed	0	11840018	79744	1796480							wiki-Talk	wiki	4
+native	1	11772277	79744	1796416							wiki-Talk	wiki	4
+fixed	1	11777691	79744	1796480							wiki-Talk	wiki	4
+convert	1	12002008	80512	1796416							wiki-Talk	wiki	4
+fixed	2	11791779	79744	1796480							wiki-Talk	wiki	4
+convert	2	12017870	80512	1796416							wiki-Talk	wiki	4
+native	2	11831479	79744	1796416							wiki-Talk	wiki	4
+convert	3	12020390	80512	1796416							wiki-Talk	wiki	4
+native	3	11877848	79744	1796416							wiki-Talk	wiki	4
+fixed	3	11826639	79744	1796480							wiki-Talk	wiki	4
+native	4	11821181	79744	1796416							wiki-Talk	wiki	4
+fixed	4	11890073	79744	1796480							wiki-Talk	wiki	4
+convert	4	12259642	80512	1796416							wiki-Talk	wiki	4
