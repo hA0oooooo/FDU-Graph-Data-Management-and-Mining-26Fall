@@ -362,3 +362,58 @@ taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_first_pass" "$n" "$edg
   "$inputs/warm.tsv" "$inputs/holdout-natural.tsv" "$inputs/holdout-flip-50.tsv" "$out/first-pass.tsv"
 taskset -c "$cpu" prlimit --as=8589934592 -- "$out/certificate_profile" "$n" "$edges" "$inputs/sources.txt" > "$out/profile.tsv"
 ~~~
+
+##### 新源盲测的同布局构建
+
+每张开发图取 12 个正出度新源，三张确认图各取 8 个，按正出度中位数分层并排除已知历史源；每图另测一个零出度源。直接传播、支持修复、子树修复都生成相同的定长 RankRow。独立诊断轮核对六图 66 个源的规范化记录指纹、可达目标数和索引字节，并对样本查询运行删边 BFS。每个正式单元在同一物理核五轮轮换，图读取在计时外 [源与图清单](../../output/failure-reachability/selection/inputs.json) · [逐轮计时与诊断](../../output/failure-reachability/selection/construction-rounds.tsv)
+
+三个开发图的 36 个正出度源在 180/180 轮均由 Direct-Rank 最快。即便允许在每轮事后免费挑最快构建器，按预定图间等权指标也没有额外收益。实验因此走预设的停止分支，未拟合两层 BFS 或出度阈值，冻结 Direct-Rank 后测确认图。三图另外 24 个正出度源的 120/120 轮均由 Direct-Rank 最快 [冻结决定](../../output/failure-reachability/selection/construction-rule.json) · [确认汇总](../../output/failure-reachability/selection/construction.tsv)
+
+| 确认图 | 源数 | 支持修复耗时 / Direct-Rank | 子树修复耗时 / Direct-Rank |
+| --- | ---: | ---: | ---: |
+| cit-Patents | 8 | 1.704 | 1.704 |
+| web-BerkStan | 8 | 1.947 | 2.189 |
+| wiki-Talk | 8 | 1.293 | 1.634 |
+
+比值先取单源五轮配对中位数，再按图对各源取几何均值。用每个源最快的修复对照比较，确认集上的最小到最大比值为 1.166–2.584。Wiki 的支持修复最接近直接传播，源 158973 的可达域超过 235 万点，支持修复与 Direct-Rank 分别约 820.57、703.57 ms。与受控分层图结合，证据支持随机分层源组上的稳定优势，也保留了等长绕路足以翻转排名的构造。这个样本的对照范围为两种局部修复构建器，早期另有四种构建器的同布局比较 [逐源强弱与扫描数](../../output/failure-reachability/selection/construction-sources.tsv)
+
+新源实验也区分了两类耗时。Patents 的源 1691970 只到达 7 个目标，直接传播仅扫描 6 条弧，整次建表仍约 19.54 ms。限跳球大小描述传播负载，初始化走的仍是全图工作区。Wiki 的局部修复相对更接近直接传播，图间排序还取决于后续层在删边后失去最短路径的范围 [逐源诊断](../../output/failure-reachability/selection/construction-sources.tsv) · [建表时间分解](failure-reachability-theory.md#传播次数与建表时间)
+
+两层探测的一个明确限制来自已有合成图。宽度 768 的侧向图和仅改末两层的图在前两跳具有完全相同的拓扑。源出度、两跳扫边数及多紧前驱目标比例因此相同。但两图的支持修复分别有 16,128 和 7,680 个受影响的故障–目标对。浅层探测看不到这部分工作量差异，不能把早期层的统计量当成全六跳的修复负载 [合成图定义](../../src/failure_reachability/mechanism_input.hpp) · [独立计数](../../output/failure-reachability/refinement/subtree-work.tsv)
+
+##### 研究主张与证据范围
+
+| 主张 | 可以复核的证据 | 写作范围 |
+| --- | --- | --- |
+| 单边故障判定可用首达跳数和必经边的最后有效层表达 | 必经边递推、删环归约、区间等价、层同步不变式，另有穷举、随机图和删边 BFS 回归 [理论与实现](failure-reachability-theory.md) · [回归入口](../../tests/) | 固定源、静态有向无权图，当前实现 $0\le k\le H\le6$ |
+| 直接传播可以更快地产出同一份索引 | 定长同布局比较控制查询代码、输出记录和有效字节。早期三图的八个非平凡源相对最快适配有 1.41–2.55 倍的建表加速 [四种构建对照](../../output/failure-reachability/refinement/mechanism-effects.tsv) · [新源同布局](../../output/failure-reachability/selection/construction.tsv) | 对照是限跳适配。性能结论写明具体源群、图与实现 |
+| 结构变化能翻转构建器排名 | 点边数、出度、原距离不变的分层图控制等长绕路，两种宽度和两批计时均复核，实图用扫描及受影响点对定位代价 [受控反例](../../output/failure-reachability/refinement/mechanism-layer-check.tsv) · [源级代价](../../output/failure-reachability/refinement/subtree-work.tsv) | 受控结构变化有直接证据，推广到未测源的选型以盲测为准 |
+| 证书可压缩，空间收益与查询收益可分开验证 | 最短路 DAG 的计数公式在七图 81 个源吻合；四格布局、首轮访序和两组排序种子用于区分空间、间接读取与请求顺序 [容量预测](../../output/failure-reachability/inline/profile.tsv) · [布局门槛](../../output/failure-reachability/inline/layout-gate.tsv) · [访序对照](../../output/failure-reachability/inline/order.tsv) | 定长是默认查询布局。布局的空间前沿、首次查询和重复热查须按各自的输入和协议报告 |
+| 性能优势取决于累计使用成本 | 七图原生索引前沿、长流回本、原生替代距离同场比较、快照重建和真实删边检查分别给出直接证据 [空间–热查](../../output/failure-reachability/refinement/space-pareto.tsv) · [回本](../../output/failure-reachability/refinement/crossover.tsv) · [同场强索引](../../output/failure-reachability/inline/peer.tsv) · [重建](../../output/failure-reachability/inline/lifecycle.tsv) · [删边后旧表](../../output/failure-reachability/inline/lifecycle-drift.tsv) · [盲测准入](failure-reachability-limitations.md#只看上一快照的请求量能否决定建表) | 累计成本按源、请求和版本计量。热查批均值描述单线程协议，线上故障率、服务尾延迟和路径恢复保留各自的评价条件 |
+
+相关工作的联系可以落在两个清楚的地方。单源替代距离可导出完全相同的阈值区间，因此它适合做同布局构建对照。EVE 使用限跳简单路径上的共有顶点及分层传播，这里针对的是固定源的故障边判定。工作主张是用共有边变化直接构建全部目标的故障阈值记录，并用同输出实验检验代价。DISO 的目标是故障集合下的距离查询，本项目将其作为故障索引背景与实验规模参考。现有实测对照是六跳适配、原生替代表及逐条搜索 [有向 SSRP](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2020.81) · [EVE](https://arxiv.org/abs/2304.12656) · [DISO](https://islab.kaist.ac.kr/chungcw/interJournal_papers/tkde%202021.pdf)
+
+##### 复跑新源与快照实验
+
+在 Linux 仓库根目录准备规范图，使用评测随附的有序源 ID、图指纹和生成种子。正式清单中的历史排除项已经固定，复查时可直接复制这份清单。先完成开发图和规则冻结，再运行确认图。下面的 CPU 编号按可用物理核替换 [冻结输入](../../output/failure-reachability/selection/inputs.json) · [构建器规则](../../output/failure-reachability/selection/construction-rule.json) · [建表准入规则](../../output/failure-reachability/selection/window-rule.json)
+
+~~~sh
+src=src/failure_reachability
+work=cache/failure-reachability/selection-recheck
+mkdir -p "$work/results"
+cp output/failure-reachability/selection/inputs.json "$work/results/inputs.json"
+python3 "$src/selection_run.py" compile --work "$work"
+python3 "$src/selection_run.py" construct --work "$work" --part dev --cpus 0 1 2
+python3 "$src/selection_construction.py" train --work "$work" --out "$work/results"
+python3 "$src/selection_run.py" construct --work "$work" --part test --rules "$work/rules.tsv" --cpus 0 1 2
+python3 "$src/selection_construction.py" evaluate --work "$work" --out "$work/results"
+python3 "$src/selection_run.py" generate --work "$work" --cpus 0 1 2 3
+python3 "$src/selection_run.py" window --work "$work" --part dev --cpus 0 1
+python3 "$src/selection_windows.py" train --work "$work" --out "$work/results"
+threshold=$(python3 -c 'import json,sys; x=json.load(open(sys.argv[1]))["threshold"]; print(x if x is not None else 4294967295)' "$work/results/window-rule.json")
+taskset -c 0 "$work/selection" decision "$threshold" "$work/decision-cost.tsv"
+python3 "$src/selection_run.py" window --work "$work" --part test --shard-windows --cpus 0 1 2 3 4
+python3 "$src/selection_windows.py" assess --work "$work" --out "$work/results"
+~~~
+
+复跑以各配置的答案校验、输入指纹和条件覆盖为准。若要严格复核本次选择器，使用随结果冻结的两个规则及其对应开发表。重新计时可能改变开发阈值，需当作另一次完整实验。查询到达规则使用实测配对成本做重放，同一个后窗前缀在不同流量场景间复用。十二键 LRU 的最坏代价是填充许多六跳距离球，Wiki-Talk 占大部分运行时间。当前入口统一采用确认阶段的 LRU 连续前缀计时，整批分组对单例键用双向搜索。归档的开发局部计时来自课程实验中先前运行的逐前缀 LRU 和全距离球分组，冻结的准入线以直接建表和双向搜索的开发计时计算

@@ -1,0 +1,14 @@
+{
+  "candidate": null,
+  "fixed": "direct",
+  "promotion": false,
+  "default_builder": 0,
+  "estimated_rule_scores": {
+    "direct": 1.0,
+    "support": 1.6478073824460369,
+    "subtree": 1.842488272220745,
+    "free-oracle": 1.0
+  },
+  "sources": 27,
+  "positive_sources": 24
+}

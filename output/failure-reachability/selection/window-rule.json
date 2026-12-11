@@ -1,0 +1,107 @@
+{
+  "online": "bidirectional",
+  "fixed": "bidirectional",
+  "threshold": 549,
+  "fixed_dev_ratio": {
+    "build": 1.457330503865033,
+    "bidirectional": 1.0,
+    "online-lru": 41.31413569999539
+  },
+  "cost_ns": 261029.0,
+  "savings_per_query_ns": 476.02880859375,
+  "calibration": [
+    {
+      "graph": "email-Eu-core",
+      "source": 808,
+      "cost_ns": 12599,
+      "savings_per_query_ns": 28.05908203125
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 202,
+      "cost_ns": 338205,
+      "savings_per_query_ns": 192.96435546875
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 455,
+      "cost_ns": 242035.5,
+      "savings_per_query_ns": 320.232421875
+    },
+    {
+      "graph": "email-Eu-core",
+      "source": 419,
+      "cost_ns": 234724.0,
+      "savings_per_query_ns": 257.892822265625
+    },
+    {
+      "graph": "web-Google",
+      "source": 687664,
+      "cost_ns": 2032150.5,
+      "savings_per_query_ns": 6615.927734375
+    },
+    {
+      "graph": "web-Google",
+      "source": 68466,
+      "cost_ns": 166819,
+      "savings_per_query_ns": 631.8251953125
+    },
+    {
+      "graph": "web-Google",
+      "source": 800766,
+      "cost_ns": 3396681.0,
+      "savings_per_query_ns": 11539.0537109375
+    },
+    {
+      "graph": "web-Google",
+      "source": 741111,
+      "cost_ns": 280022.5,
+      "savings_per_query_ns": 2754.937255859375
+    }
+  ],
+  "build_mode": "direct",
+  "support": "balanced k prefix, natural and witness pressure; hash-partition witness supply between windows",
+  "primary": "natural workload with common support in both windows; witness pressure reported separately",
+  "retention_gate": {
+    "min_gain": 0.05,
+    "max_graph_loss": 0.1
+  },
+  "development_input_sha256": {
+    "email-Eu-core/808-0-0.tsv": "551bf53086d3df6bd28d628b4889fa94dc750a59eb7883d0aa9f4aee828b60b8",
+    "email-Eu-core/808-0-1.tsv": "ba54459e8766e6387f169a94f87591fc4c99679bfa9b9c3a485fcdeb26384f79",
+    "email-Eu-core/808-1-0.tsv": "8a590cbfdd5dc6ece8943decbfa6c2e7165e50f6f6f69cbf2b5da43ed5a8339b",
+    "email-Eu-core/808-1-1.tsv": "8a590cbfdd5dc6ece8943decbfa6c2e7165e50f6f6f69cbf2b5da43ed5a8339b",
+    "email-Eu-core/202-0-0.tsv": "4c26c6f6a5efde35acf815320ecea4cd03eff8c2ac88ee97805a56f84da591a2",
+    "email-Eu-core/202-0-1.tsv": "ab8d583e6250c0e107db967782ac3cf60358494d2fa732e123770fea1c0ed3d6",
+    "email-Eu-core/202-1-0.tsv": "95921f1280efa5d8a0e64a4a41acb3de4a2d8075667c93f286a1a7898e7056df",
+    "email-Eu-core/202-1-1.tsv": "a71f62e914e25cacd9f51671a6a9b347d1e62c4414294fcd564b147e9cdd463c",
+    "email-Eu-core/455-0-0.tsv": "09a99db83338a7b1b558310561a427043bd696daf5aaf7eaa3bf2e6213e6447b",
+    "email-Eu-core/455-0-1.tsv": "64885b9fced4334d30a4c0c079ea92a1cfea8741dd32ffe1cf7af764b4b8ec27",
+    "email-Eu-core/455-1-0.tsv": "abe5868e07d492f12c339c4c1dfd8a03d420a7d87fdfc7c3e5690f31ae3001c5",
+    "email-Eu-core/455-1-1.tsv": "ef87c5fa565cb1fa65b59c21539c94cf68035d6024efc6a3c2e84e06aca5c8e2",
+    "email-Eu-core/419-0-0.tsv": "21f4dbeeca7819417c50d86bb3f7b8f5d93537c5183d51f9202cf0fa5f77a141",
+    "email-Eu-core/419-0-1.tsv": "ba82d3ab177dadef2aca684d351a2c1f235e7e5061fcc911ce783e4319faeef2",
+    "email-Eu-core/419-1-0.tsv": "b33fd667b1f79aa77b320d514d311e11b47c2be9780a6e8a26606a84d7ff7e71",
+    "email-Eu-core/419-1-1.tsv": "3436fcfc52003c544d4703b41f4a1e293ccdac9dbdcc33acf401fe4f589eda43",
+    "web-Google/687664-0-0.tsv": "55860b44f35908b87dc9a7081257bfb3aa1fcda6ec78bd4f067ea1027a075899",
+    "web-Google/687664-0-1.tsv": "2360779b5ca8c8283d083bd1bfa2f2336d50c789fc8e74d60c9568a72a85fef2",
+    "web-Google/687664-1-0.tsv": "16839dfd3463234151b1c1bebc40515cf271920470cb400e8a1546e9fd03b652",
+    "web-Google/687664-1-1.tsv": "5d89189ff4607c3c5f6e7c58b5bc5a78125b6ec22ccd7b676b107821d1030499",
+    "web-Google/68466-0-0.tsv": "1c26928cec2dc018f0a44d0f5b45648782a151b7a09584d6aaabb6d42319e03d",
+    "web-Google/68466-0-1.tsv": "a1e5c4d07a125cb56f439503c690907ce98257eee5bbea4f29110bf51112f0ce",
+    "web-Google/68466-1-0.tsv": "0aa8e915c78f916459b77696b3999fbdc330cc30685fcf15a596e3b495149bbe",
+    "web-Google/68466-1-1.tsv": "7576ed5089340f1a707daaf05ebacd1e032e24e75ae822c88e9aee1767af3a23",
+    "web-Google/800766-0-0.tsv": "ab7419434cd1ec698191f4c4426909f5083525f7ad4dc6dc9d880f828a2d9f8c",
+    "web-Google/800766-0-1.tsv": "dc1c76d51a18a84130784beb2a8af57a9ed4079dc9dd51a4bc8d8ff722acc47e",
+    "web-Google/800766-1-0.tsv": "4d3c739e46d960c485e29045948c6e3350f48d14546a59dd27db5dfe54d2f2a7",
+    "web-Google/800766-1-1.tsv": "f97d1aa52429b6cd02111af699496a5c1d2c82bba89f5719aec2613ad6de4be1",
+    "web-Google/741111-0-0.tsv": "efb3a4fca6ba77b0e3ff473f0a28f617e0b342f5db3fa887afa40966265786bc",
+    "web-Google/741111-0-1.tsv": "3dc3f8fc6e6f0397051b3088ccd302c286a6d98336cfa3fe2717033071eb6279",
+    "web-Google/741111-1-0.tsv": "e54d4dbc57af5d22a517f3462ba262f94618a785d57bafe1b14b82fdb6e52da1",
+    "web-Google/741111-1-1.tsv": "2236e88f227ce7e2ea4c741ccef5fe5a485a140f59e58b557c1ba1d3dd9e81bb"
+  },
+  "development_timing_sha256": {
+    "email-Eu-core": "b8405020d7511c304045f10918788fb10a6ee94673311247eb4f4a28ad7b2088",
+    "web-Google": "d3b244a1e6185a141aee2375f4fca56ce73ce247a5cfb263dd61eba5b2e6672d"
+  }
+}

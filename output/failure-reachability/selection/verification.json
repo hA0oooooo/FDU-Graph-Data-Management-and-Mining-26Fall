@@ -1,0 +1,59 @@
+{
+  "construction": {
+    "sources": 66,
+    "development_graphs": [
+      "email-Eu-core",
+      "web-Google",
+      "soc-Pokec"
+    ],
+    "confirmation_graphs": [
+      "cit-Patents",
+      "web-BerkStan",
+      "wiki-Talk"
+    ],
+    "diagnostic_rows": 198,
+    "distinct_timed_pairs": 198,
+    "oracle_comparisons": 3240
+  },
+  "windows": {
+    "generated_streams": 64,
+    "unique_requests": 92699,
+    "flips": 11666,
+    "timed_cells": 140,
+    "method_round_rows": 2800,
+    "checked_queries": 2255360,
+    "joined_policy_rows": 3045
+  },
+  "source_sha256": {
+    "src/failure_reachability/online_fault_cache.hpp": "eaff4933fad0f46bb5762a6b5aac49bee0354ddbd979d2c09396f8fcd4ecff2e",
+    "src/failure_reachability/selection.cpp": "a18ab12567f5c27aa0a19a5ac303923bbfdde5493465499488b7d3fdec5faf2c",
+    "src/failure_reachability/selection_construction.py": "63d8cf3dc320a03178aaba5e8ad1df833f0d61f8e8c5552b41a76f2104cfd4e2",
+    "src/failure_reachability/selection_inputs.py": "025d8813f2c8a42eaef6b68ca8f1d501df8e950c42f905b2195505ef77401a0f",
+    "src/failure_reachability/selection_run.py": "85dd2beb99e0aa1ad18ccacae06c229e1072567eccc4a2f0cfd4c467f08f3abb",
+    "src/failure_reachability/selection_verify.py": "cd74a31f4e5038b168292f4de147c50bab1b034923a9a112abf6462ceba561f8",
+    "src/failure_reachability/selection_windows.py": "98616d8a8f6e55c13f459bd6f349d7df4dfa4b9b3ac1e5757c406e8e6bc213ce"
+  },
+  "measured_versions_sha256": {
+    "development_construction_binary": "892793632674f43da86987cbe482da452287203bc221f313c78afd1c5ff63451",
+    "development_construction_source": "1d831d32ac36440d37e5d22aebeff02b866ed5ddea9bb253c850a4c76236b318",
+    "workload_and_development_window_binary": "1853fe2ef7e9f196ab961eae22de68ffc146cf0822c965d5ed5446c92c8bf3bc",
+    "workload_and_development_window_source": "6019abe978d257d99b18e2f1636da529bec8fdf52b171fc568a381b48110ddc0",
+    "confirmation_and_decision_binary": "07e77c6aca81bb0d2d6393f5f4c99953b63f726a1da22cdb3bbfa77c1deaab9b",
+    "confirmation_and_decision_source": "8e8a210f346040b5525c1dcd10a2444119b89554fa55bd58159554ca1c902e44"
+  },
+  "published_sha256": {
+    "construction-decision.json": "37f9802e1b62cf6e58c27dd2f5ea493b0207543f11b225fffcd0b80738dde7fe",
+    "construction-rounds.tsv": "261d80529be0cfaba4d93cfb913b8aac379c3474f19c5a1c06322218db86b22f",
+    "construction-rule.json": "1a7d756bab43a35a698fc238e09e727825f8d96919dab6aefae55c3d1ce673ae",
+    "construction-sources.tsv": "3be7e90e6a6f948ccde5ab1d81db0d9b748572c323b12c217c00094c42cc27b0",
+    "construction.tsv": "d12220f57cbcf6f5da7f91bc63763b45c49c46f4c842aae5f5f802893bab014a",
+    "inputs.json": "f5862e77bbe23dc554d004d957bb04fc3983096e88dec256571854af7f4564f0",
+    "window-decision.json": "9ad6da0a117d165e004c2a1dcb81eeba00acdd0606cdedb1d18b8c3dd9f54cec",
+    "window-decisions.tsv": "7232a1260a1f5fe82d4dff119172c192ecdb513a7ce5c4864974bbe89a31819e",
+    "window-errors.tsv": "95e355d4f9a480c8757139f7c2781edad99121f9f063351a8781f95e09f24143",
+    "window-inputs.tsv": "92c87e1e6c510e533e2d61fa0ecbee14933bf54950e2b2ef13d44c400da850bf",
+    "window-rounds.tsv": "0f5fe4be499871e3cf655a3f24426e0329e97a077408c6e022aab60b11b63db7",
+    "window-rule.json": "110c480ef2016d7b5e90dcddd42a49da4b8be76b1ad0eef1a99a59a7aba33ac9",
+    "window.tsv": "4f2fcade714acb327ae9113d8c36711361b8b7d59717a03c8d8a3424e04c1f55"
+  }
+}

@@ -22,7 +22,7 @@ def compile_tools(directory):
     run(["g++", *FLAGS, HERE/"break_even.cpp", LIB, "-o", bench])
     run(["g++", *FLAGS, HERE/"showcase_faults.cpp", "-o", generator])
     sources = [HERE/f for f in ("showcase_faults.cpp", "showcase_faults.py", "break_even.cpp",
-                                "break_even.py", "review_eval.py", "rank.hpp", "compact.hpp",
+                                "break_even.py", "review_eval.py", "online_fault_cache.hpp", "rank.hpp", "compact.hpp",
                                 "algorithm.hpp")]
     sources += [Path(f) for f in ("src/benchmark/graph.hpp",
                                  "src/baselines/failure/replacement.hpp",

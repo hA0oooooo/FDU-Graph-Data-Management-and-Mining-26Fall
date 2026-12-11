@@ -1,0 +1,25 @@
+{
+  "fixed": "direct",
+  "fixed_id": 0,
+  "free_oracle_by_graph": {
+    "email-Eu-core": 1.0,
+    "web-Google": 1.0,
+    "soc-Pokec": 1.0
+  },
+  "free_oracle_gain": 0.0,
+  "stop_fitting": true,
+  "folds": [],
+  "rules": [],
+  "candidate": null,
+  "development_tables": {
+    "email-Eu-core": "6adab18c30c65c1b0b99953194d79e3f022d4d9631c4a0db3354712b9d7c9529",
+    "web-Google": "d3a46ccd87812f3169702dd41f90102885e7e80580420d27b1309a0ce09adcfb",
+    "soc-Pokec": "4592327ff0e77ad014eef8b702a0121a1b0e741291bd8341993ed12b5444e5f6"
+  },
+  "candidate_cost": "ratio uses median probe cost from three diagnostic children on each development source",
+  "gate": {
+    "min_gain": 0.05,
+    "min_graph_wins": 2,
+    "max_graph_loss": 0.1
+  }
+}

@@ -128,3 +128,22 @@ Google 的混合流从每次重建服务 2,500 条请求缩短到 1,250 条时�
 python3 src/failure_reachability/lifecycle.py --cpus "$CPU_A" "$CPU_B" --work "$WORK/replay" --out "$RESULTS"
 python3 src/failure_reachability/lifecycle_drift.py --cpu "$CPU_A" --work "$WORK/drift" --out "$RESULTS"
 ```
+
+##### 只看上一快照的请求量能否决定建表
+
+用 email 和 Google 的八个正出度新源校准统一的回本阈值。双向搜索是开发集上较快的固定在线方法。开发样本中位数给出约 0.261 ms 的额外初始化成本和约 476 ns 的逐条节省，对应每源 549 条的准入线。阈值冻结之后，在 BerkStan 与 Wiki 各四个未用于校准的源上核验。前后窗独立生成并逐源去重，固定后窗请求，改变规则能看到的前窗请求数。所有方法使用相同的图快照，按窗口重置索引和搜索工作区。自然查询进入主判定，见证故障按两窗都有足够相异请求的档位单列 [阈值冻结](../../output/failure-reachability/selection/window-rule.json) · [请求覆盖和指纹](../../output/failure-reachability/selection/window-inputs.tsv)
+
+| 确认图与流量变化 | 用前窗量决定，后窗累计耗时 | 始终双向搜索，后窗累计耗时 | 配对耗时比 |
+| --- | ---: | ---: | ---: |
+| BerkStan，持平 | 64.17 ms | 70.81 ms | 0.911 |
+| BerkStan，增长四倍 | 56.00 ms | 56.00 ms | 1.000 |
+| BerkStan，下降四倍 | 44.95 ms | 34.74 ms | 1.289 |
+| Wiki，持平 | 2,987.71 ms | 177.37 ms | 16.832 |
+| Wiki，增长四倍 | 125.76 ms | 125.76 ms | 1.000 |
+| Wiki，下降四倍 | 2,953.42 ms | 107.57 ms | 26.952 |
+
+表中的每格先按轮合计该类所有可支持的源与前后窗组合，再对五轮取中位。策略的后窗总成本使用该轮实际执行并逐条验真的方法成本，加上实测选择开销。前窗默认在线，两窗合计另报。三种流量变化在图内等权后，规则相对始终双向搜索在 BerkStan 慢 6.69%，在 Wiki 为 14.93 倍；图间等权为约 8.00 倍，未过晋级门槛 [累计成本与逐窗配对](../../output/failure-reachability/selection/window.tsv) · [准入判定](../../output/failure-reachability/selection/window-decision.json)
+
+BerkStan 的增长场景既有选择在线后错过节省，也有流量下降后多付建表成本。用上一窗口决策，增长组的错过收益中位损失合计约 6.67 ms，下降组的误建损失约 10.72 ms，其中源 7823 在 2,048→512 条时多花约 7.64 ms。Wiki 的失败还源于阈值无法跨图迁移。即便准确告知后窗请求量，Wiki 增长组仍因误建达到始终在线的 23.31 倍；免费事后逐窗挑选两种方法时，该图所有自然组合都由双向搜索胜出。源 158973 在 2,048→512 条时的误建损失中位数约 733 ms。两图放在一起可以区分流量预报失准和实际建表回本线不同 [错误分类成本](../../output/failure-reachability/selection/window-errors.tsv) · [逐窗决策](../../output/failure-reachability/selection/window-decisions.tsv)
+
+两种在线方法都实测，分组搜索只用于看得到完整请求批次的对照。确认阶段的十二键 LRU 以一次连续执行测量各个累计前缀；离线分组对单例故障键用双向搜索，重复键复用一个删除该边后的距离球。测得的准入结论以截至 2,048 条的受控窗口为范围。结果支持按源和快照报告实际回本，单一跨图请求数阈值未通过。时间顺序来自受控输入，真实业务流量和版本变更频率的证据仍需时间戳查询及图版本记录 [四方法逐轮计时](../../output/failure-reachability/selection/window-rounds.tsv) · [校验回执](../../output/failure-reachability/selection/verification.json)

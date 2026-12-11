@@ -29,7 +29,7 @@ def compile_run(directory):
     run(["g++", *FLAGS, HERE / "break_even.cpp", LIB, "-o", bench], env=env)
     run(["g++", *FLAGS, HERE / "review_queries.cpp", "-o", gen], env=env)
     sources = [
-        HERE / f for f in ("break_even.cpp", "break_even.py", "review_queries.cpp",
+        HERE / f for f in ("break_even.cpp", "break_even.py", "review_queries.cpp", "online_fault_cache.hpp",
                           "review_eval.py", "rank.hpp", "compact.hpp", "algorithm.hpp")
     ]
     sources += [Path("src/baselines/failure/replacement.hpp"), Path("src/baselines/failure/subtree.hpp"),
