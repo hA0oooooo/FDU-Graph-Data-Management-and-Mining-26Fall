@@ -15,20 +15,13 @@
     "cache/failure-reachability/showcase/faults/paired/summary.tsv": "20367f02203f0bddd393e48d921eb3f550868880cbc416e0067a0f83eb561915",
     "cache/failure-reachability/showcase/faults/paired/coverage.json": "ed54f40fb046d845e1499eb2bccb559e0f2f9bbf7202ed76c786779a87746d84",
     "cache/failure-reachability/showcase/faults/reproduced/receipt.json": "d5bacea0e4419cfe2ef628029e9417a4e1e21e7370e57b8b84302bfb17ebaabc",
-    "cache/failure-reachability/showcase/reproduce/prefix-receipt.json": "a1a8724febe537e66f72ecff37a71a7647b0d7fd96f178e96db239df5ab67252",
-    "cache/failure-reachability/showcase/faults/paired/matching.tsv": "9845082b36e4942c00f3dc24aeb6988bc33e17a5fa373a1e4f3454cfcf2e3cab",
-    "cache/failure-reachability/showcase/fresh-build/summary.tsv": "81f4bf663b0de465097d7fafa0b14a53583325d9e2cb29c6c1c8ed51f8cb03ec",
-    "cache/failure-reachability/showcase/fair-lookup/summary.tsv": "37861fd3ef5f086d417afdf28b295fa6c70ca333410efa65524be6f41ba1eea7",
-    "cache/failure-reachability/showcase/horizon/summary.tsv": "06078c2f9f5236b180b3b3478aa54cddd4d22567c3ae0acf867a23c7138a2f04"
+    "cache/failure-reachability/showcase/faults/paired/matching.tsv": "9845082b36e4942c00f3dc24aeb6988bc33e17a5fa373a1e4f3454cfcf2e3cab"
   },
   "tables_sha256": {
     "indexed.tsv": "58e65c7d67d57cdae8f3eebea6d0758dabcde093509f47fadacbe64b2fd44a63",
     "cross-coverage.tsv": "74a48a5e37265995aad03b5e63a581b1e492a8107b3d271ce6ad0b96f2393a17",
     "cross-effects.tsv": "1044f1578fbd5f1142e84570f0453cd8ed0fbaa618318bec77a07e37f882fbc7",
     "effective-faults.tsv": "e376f4632b4b3ac577f67b0838d92a46abf61ed1fdea16cedd64a635bcfc74a5",
-    "effective-support.tsv": "f6d9fc2a62de4f4d2e7f3351ff5c86bc5f9e16ed5c784f7a55bc7c40a76842d9",
-    "workspace-control.tsv": "7696b79613d5f15d9c7346e04c3a3ab1bd68b6942b5bbb4eb33f026b2a55b660",
-    "fault-lookup.tsv": "3a0d29a26e7a9cfcd1b35aad0a2747abbb07d0b987250776c3c7141c1b00105c",
-    "horizon.tsv": "9fd41c472a21cbccaf0df27fac40c452a785194073a10915152dd0a28b9574b8"
+    "effective-support.tsv": "f6d9fc2a62de4f4d2e7f3351ff5c86bc5f9e16ed5c784f7a55bc7c40a76842d9"
   }
 }

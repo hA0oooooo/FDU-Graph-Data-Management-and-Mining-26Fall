@@ -136,7 +136,13 @@ def main():
         if args.graph or args.profile:
             parser.error("--summarize-from includes every recorded cell")
         output.mkdir(parents=True, exist_ok=True)
-        summarize({}, args.summarize_from.resolve(), output)
+        data = args.summarize_from.resolve()
+        ledger = read_rows(data / "coverage.tsv")
+        results = {(row["graph"], row["profile"]): row["status"] for row in ledger}
+        if (len(results) != len(ledger) or not set(results) <= set(product(GRAPHS, PROFILES))
+                or any(int(row["methods"]) != len(METHODS) or int(row["queries"]) != REQUESTS for row in ledger)):
+            raise ValueError(f"{data}: invalid measured coverage")
+        summarize(results, data, output)
         return 0
     cells = tuple(product((args.graph,) if args.graph else GRAPHS,
                           (args.profile,) if args.profile else PROFILES))
