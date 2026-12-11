@@ -16,9 +16,11 @@ struct SupportRepairStats {
 class SupportRepair {
     const Graph& graph;
     Node source;
+    Depth cap;
 
 public:
-    SupportRepair(const Graph& g, Node s):graph(g),source(s) {}
+    SupportRepair(const Graph& g,Node s,int limit=max_hops)
+        :graph(g),source(s),cap(checked_hops(limit)) {}
 
     template<bool Measure=false, bool TimeStages=false>
     ReplacementTable build(std::vector<Node>* reached=nullptr, SupportRepairStats* stats=nullptr) const {
@@ -37,7 +39,7 @@ public:
                 checkpoint=now;
             }
         };
-        Tree tree(graph,source,max_hops);
+        Tree tree(graph,source,cap);
         const auto& out=graph.side[1];
         const auto& in=graph.side[0];
         const auto& nodes=tree.queue;
@@ -62,7 +64,7 @@ public:
         for (size_t i=0;i<n;++i) {
             const Node u=nodes[i];
             const int depth=tree.distance[u];
-            if (depth<max_hops) {
+            if (depth<cap) {
                 for (Edge e=out.offsets[u];e<out.offsets[u+1];++e) {
                     const Node v=out.neighbors[e];
                     if (tree.distance[v]!=depth+1) continue;
@@ -124,11 +126,11 @@ public:
                     if (rank==absent || epoch[rank]==head) continue;
                     best=std::min(best,Depth(index.rows[rank].original+1));
                 }
-                repair[v]=best;
-                if (best<max_hops) buckets[best].push_back(v);
+                repair[v]=best<=cap ? best : infinity;
+                if (best<cap) buckets[best].push_back(v);
             }
 
-            for (Depth depth=1;depth<max_hops;++depth) {
+            for (Depth depth=1;depth<cap;++depth) {
                 for (Node rank:buckets[depth]) {
                     if (repair[rank]!=depth) continue;
                     const Node u=nodes[rank];
@@ -137,7 +139,7 @@ public:
                         const Node v=index.rank[out.neighbors[e]];
                         if (v==absent || epoch[v]!=head || repair[v]<=depth+1) continue;
                         repair[v]=depth+1;
-                        if (repair[v]<max_hops) buckets[repair[v]].push_back(v);
+                        if (repair[v]<cap) buckets[repair[v]].push_back(v);
                     }
                 }
                 buckets[depth].clear();

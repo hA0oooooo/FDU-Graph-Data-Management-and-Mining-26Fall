@@ -6,9 +6,9 @@
 namespace failure_reach {
 inline RankRow encode_replacements(const Graph& g, Node source,
                             const fault_baseline::ReplacementTable& table,
-                            std::vector<Node>& reached) {
+                            std::vector<Node>& reached,int cap=max_hops) {
     if (RankRow::sparse(g.n,reached.size())) std::sort(reached.begin(),reached.end());
-    return RankRow(g,source,max_hops,reached,[&](Node target) {
+    return RankRow(g,source,cap,reached,[&](Node target) {
         const auto& distance = table.rows[table.rank[target]];
         Milestones entry;
         entry.first = distance.original;
@@ -17,7 +17,7 @@ inline RankRow encode_replacements(const Graph& g, Node source,
             const int after = distance.failed[step.original-1];
             if (after <= distance.original) continue;
             entry.edges[entry.size] = step.incoming;
-            entry.last[entry.size++] = after-1;
+            entry.last[entry.size++] = std::min(cap,after-1);
         }
         return entry;
     });

@@ -1,0 +1,16 @@
+{
+  "source_pairs": 30,
+  "formal_method_rounds": 900,
+  "diagnostic_method_rounds": 180,
+  "unique_source_request_positions": 1440,
+  "compiled_sha256": "11c7fef8b8974fe14e5aba596559ccc150a220ef0340173e14ed5d5cd40d9974",
+  "workers": 3,
+  "compiler": "11.4.0",
+  "file_sha256": {
+    "factorial-inputs.json": "93beb215834ebf3ca11cd8cc078de5521989a5dc488adbf009446e34c6da820b",
+    "factorial-rounds.tsv": "d8a9bd70e32ab6d452264d66cac3f045d3902b03db3a58bce8aedd35c7bda12c",
+    "factorial-sources.tsv": "bcdd14acc461b8b80f5d9e7dcae987dd17195931d87b896e70b5fbedc10f2f3c",
+    "factorial-pairs.tsv": "5c6dfd29f39828d21dc5adb710f0c470ad87a504c89728d86cc7d60c711b5b18",
+    "factorial-summary.tsv": "f9417f7e6130e99cf9e2ec2e6d19c6004890c5bd37d35333a3a7bfc7a62d83d4"
+  }
+}

@@ -15,6 +15,11 @@ using Depth = uint8_t;
 constexpr Depth infinity = max_hops + 1;
 constexpr Node absent = UINT32_MAX;
 
+inline Depth checked_hops(int cap) {
+    if (cap < 0 || cap > max_hops) throw std::out_of_range("invalid repair hop limit");
+    return Depth(cap);
+}
+
 struct ReplacementRow {
     Node parent;
     Edge incoming;
@@ -47,12 +52,14 @@ struct ReplacementTable {
 struct RootedBall {
     const Graph& graph;
     Node root;
+    Depth cap;
     Tree tree;
     ReplacementTable index;
     std::vector<std::vector<Node>> children;
     std::vector<Node> first, end, preorder;
 
-    RootedBall(const Graph& g,Node s):graph(g),root(s),tree(g,s,max_hops) {
+    RootedBall(const Graph& g,Node s,int limit=max_hops)
+        :graph(g),root(s),cap(checked_hops(limit)),tree(g,s,cap) {
         index.rank.assign(g.n,absent);
         index.rows.reserve(tree.queue.size());
         for (Node v:tree.queue) {

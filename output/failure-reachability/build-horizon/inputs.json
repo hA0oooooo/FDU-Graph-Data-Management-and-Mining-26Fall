@@ -1,0 +1,113 @@
+{
+  "cases": {
+    "cit-Patents": {
+      "kind": "file",
+      "nodes": 3774768,
+      "sha256": "a42e20dc3732fddc28b7056f3281d3fb0f722ccf067be240a92e3cb03fe9709e",
+      "sources": [
+        1823837,
+        1973375,
+        1824573,
+        1691970,
+        2691339,
+        3490402,
+        3259899,
+        3171785
+      ]
+    },
+    "web-BerkStan": {
+      "kind": "file",
+      "nodes": 685230,
+      "sha256": "d49ff34c96e43e4b510b26d49967e92e541248328196ffaaf92925c23ef7bd09",
+      "sources": [
+        584704,
+        130249,
+        159724,
+        130377,
+        7823,
+        361254,
+        634475,
+        622502
+      ]
+    },
+    "wiki-Talk": {
+      "kind": "file",
+      "nodes": 2394385,
+      "sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "sources": [
+        1896054,
+        51503,
+        95672,
+        51583,
+        1881,
+        158973,
+        5852,
+        1335730
+      ]
+    },
+    "lateral-192": {
+      "kind": "layered",
+      "width": 192,
+      "pattern": "lateral",
+      "sources": [
+        0
+      ]
+    },
+    "lateral-768": {
+      "kind": "layered",
+      "width": 768,
+      "pattern": "lateral",
+      "sources": [
+        0
+      ]
+    },
+    "forward-192": {
+      "kind": "layered",
+      "width": 192,
+      "pattern": "forward",
+      "sources": [
+        0
+      ]
+    },
+    "forward-768": {
+      "kind": "layered",
+      "width": 768,
+      "pattern": "forward",
+      "sources": [
+        0
+      ]
+    }
+  },
+  "horizons": [
+    2,
+    4,
+    6
+  ],
+  "rounds": 5,
+  "sample_pairs_per_source_cap": 12,
+  "oracle_seed": 512443,
+  "byte_limit": 8589934592,
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "source_sha256": {
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/baselines/failure/subtree.hpp": "cd606b723286656f38844f4a18791b887123f50e985e164dc90c70fc9714293e",
+    "src/baselines/failure/support_repair.hpp": "1f6efd49393963d034cf22680a25addf02eda362ec4238927c195fef6d0df100",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/failure_reachability/bounded_build.py": "a259c77555a24609b348336454581aa2cc58479cf5dfdaddcadd33b091e51082",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/horizon_study.cpp": "50b9443e332ac1b733417e7a7e00130bfbd8fad96fa4db765f0b740227373fd7",
+    "src/failure_reachability/horizon_study.py": "8d4c82926d3dbbb91af7af7fab40084dacac0a87ef1e6c9a424a45f6e73372e6",
+    "src/failure_reachability/mechanism_input.hpp": "bc21adaedbc87cd8d375e93ead187743cf26ed72d2b77fef910fab2ff816f1f8",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/replacement_layout.hpp": "7300d0ee567afd975451a031e4b31dc9b048b3ff1aa1a22b3e955d7d90cdf270"
+  },
+  "source_pool_sha256": "f5862e77bbe23dc554d004d957bb04fc3983096e88dec256571854af7f4564f0",
+  "prior_construction_rounds_sha256": "261d80529be0cfaba4d93cfb913b8aac379c3474f19c5a1c06322218db86b22f"
+}
