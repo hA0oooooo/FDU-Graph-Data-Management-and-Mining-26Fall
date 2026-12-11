@@ -1,0 +1,78 @@
+{
+  "oracle_stream_sha256": {
+    "email-Eu-core": {
+      "808": "00e47f2d4a35d6f4668019ca0d7894bcf1f25da5f4a39b2bba6869474a01bf3d",
+      "793": "e1e328bb002e5dee424e4187a1b2e5aa93814c038e96d38d24f7be66b387b8ac",
+      "898": "8b7d633e3b8ed3fedaf202e2e541812706d68f3d630d598cdb66e4894b47302b",
+      "455": "357dd687b447be0ecfa2ed36c722e9a6e9a8f6b0c07f806f3cc59276310c7d51",
+      "409": "d0108b8c8be49c19e026eb3aaa6b17fec6c42aee7b6c6dda86f2cc758198918a",
+      "35": "eb32d64210d3d3efa854fa83070dc89b9caad34e0083aae2bd8cb599559c8785"
+    },
+    "web-Google": {
+      "687664": "0c413adc15f35740336385adf33c9dedb8452941873cbd514bfda848cf83be4c",
+      "59782": "0454e5d41c05fd9e7d087ed551f0d55752f348654267be9a546e408b5fd36425",
+      "271509": "c98ff691cabe0cd72bf7a65376816ecd1e7950df7a04a275a2ea72e9df4a1c65",
+      "800766": "6976486e2d5ad7a3a322ef644ba0f57232ad2015b8975af6d74d8d305e358bbb",
+      "761056": "d43fd5eca054fe7ce2d82253e540da82e1ccb24d8e21ee44c04f5fa69ad8063c",
+      "543682": "843adeb2024c905cc492b6c4125c5d256ddde90f829c0966e96a272ce7699b83"
+    },
+    "soc-Pokec": {
+      "1451644": "036f490175f6fcf5544c77a13b264040b53df0b5cd7ef5890b78ab65e5f09b70",
+      "385167": "ac53c7beff460e397fc39d2f2bde9fc019d53d9fb6ad4eff3b2c76414e69b834",
+      "1522113": "8db0ecae3fa6b05a530ee58c3c0c02c04bf7d553b4e8e668ce8b70d5266777d6",
+      "1017373": "a522d17c9ccec6697a4628a8954043e65709ddc0909fb10bb893e0e33f9ce245",
+      "838030": "4ec11678f485425f3bd7fee8b13b567b773be730e02db713afbf3043ccb98c47",
+      "71929": "8f67c684752d97c5acbb1cd86aeb60d627bd0c712b5acef3d1ab5af5bdf8a7f4"
+    },
+    "cit-Patents": {
+      "1823837": "a6379c00d59cdae5141d1fda2ce4e61869c09c05b83b99ecf52506e7c780ef07",
+      "3680381": "7e22b92845c14ca6392a4bdcffc1652d5218f053a43be79dc57583377f268536",
+      "3044226": "af13f18bdf1e85e92d89adb964c6b341fd294b1ade47962f5f505de24307efbd",
+      "2691339": "e48827078c6b3dbc1f740409786f699ff695d58e16d25922bba31d8031b7ec7d",
+      "3717863": "2247442e6b5c214c5358340892fb37c14ac5aac56f64781a0f0c214b4807732f",
+      "2144936": "827c810fbf87659200af988353986fc8d2664f4ef46d0541b1422ae48abb7185",
+      "1691970": "6c2031f49f7bb2cfa53f4bf22de27952b39fce707e11bac6205a6b666ea470f5"
+    },
+    "web-BerkStan": {
+      "584704": "b689c3f17344ec4f6f115b4f64d2c434bad32a91fae1f4b71739760ea36a0d1b",
+      "192583": "10e68d95157956af14626c65bb62158d9cd9eb58e4ba89bf403c5170e5d07f7f",
+      "376453": "f22436dfd58f66f9881247801e95b4388b45d3cbd0bc34bcfe8d1d794fa8db52",
+      "7823": "16dc01d9eb4f9f8e43358e67ab0b62b41210fb83e94e10aed59809bf8c6f0aab",
+      "59782": "b8c4a045fa0a7e24bcce351fd554db1e2ae0d8c8dcec8664a6fb1d79bbdd2925",
+      "419015": "e3b49de1ec48eb48422ff2dd5d59651f9dd08f9e324df7f7917714d080f94699"
+    },
+    "wiki-Talk": {
+      "1896054": "c5fcf1c9cb144dcf3d73968575d5b65147c2b38c8875d7b0160221051fc37b93",
+      "143858": "b5725fbca404bb84fdcf86b96ec6b3dc507019a19288c92b5f5f9bfec6e3a66d",
+      "261260": "7737f32d7856ddff333d8c28b40cb486f311e90d6433ee096ed16b436aa2415c",
+      "1881": "4d8409a3b53173c8c9e345a5e7f49ac183578758d988a9ec914110479a3b8fd3",
+      "116224": "c04bd4779a108d5f70e33a4facc7294492a4134e59129ebce4546b4e05c57127",
+      "62766": "f523055cf8aeb3a1f21d74aabe6a0d80dabcb7514056e6b551d4c4d43e5d11a4",
+      "158973": "390f892a4e46cbf30cea7d9ac8470c3bbdd78834ae0a225edd138619c2c60ba0"
+    }
+  },
+  "binary_sha256": "29d0b212865d019e6ca3a77eb59c9d999549b1d4d068ce725ecae75361cb994a",
+  "compiler": "11.4.0",
+  "source_sha256": {
+    "src/failure_reachability/bounded_build.py": "a259c77555a24609b348336454581aa2cc58479cf5dfdaddcadd33b091e51082",
+    "src/failure_reachability/bounded_build.cpp": "f5a6aa1b242bf391a37d5ad0c8428e6bea58b428977c0e82f4afbbf9cb6499e1",
+    "src/failure_reachability/sparse_build.hpp": "ddc2e30844d82156c164eba9b086b3439881f829b1d579ac2b273444616c711a",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/replacement_layout.hpp": "ed717f4e5f1182520dd7060cdf9696c3b44ebee0b5580018d8d1fb725aa5b26f",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/baselines/failure/subtree.hpp": "2bf416f2732a8705e0e48dedfbbb72032e5a3802eecd99916016c0a4f72af59a",
+    "src/baselines/failure/support_repair.hpp": "936ac8c02095257af34ff49850302df22e191b709ef9154f6efc5bd642edb7cf",
+    "src/baselines/failure/replacement.hpp": "8c775a447bd2fcb41f593e35757959c91afd317e198fcffc88389cd4a45e288f"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "graph_workers": 3,
+  "method_threads": 1
+}

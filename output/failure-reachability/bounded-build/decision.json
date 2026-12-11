@@ -1,0 +1,28 @@
+{
+  "sources": 38,
+  "method_rounds": 760,
+  "oracle_request_positions": 1824,
+  "new_confirmation_sources": 12,
+  "new_confirmation_local_count": 1,
+  "new_confirmation_local_graphs": [
+    "cit-Patents"
+  ],
+  "new_confirmation_local_median_build_ratio": 0.034389085703002115,
+  "confirmation_build_ratio": {
+    "cit-Patents": 0.4318319745490708,
+    "web-BerkStan": 1.0119081857074168,
+    "wiki-Talk": 1.0042997581953528
+  },
+  "confirmation_fallback_ratio": {
+    "cit-Patents": 1.003720632504957,
+    "web-BerkStan": 1.0119081857074168,
+    "wiki-Talk": 1.0042997581953528
+  },
+  "confirmation_hot_ratio": {
+    "cit-Patents": 1.0159393767365494,
+    "web-BerkStan": 1.0043995390617297,
+    "wiki-Talk": 1.006856523283587
+  },
+  "all_local_count": 4,
+  "passed": false
+}

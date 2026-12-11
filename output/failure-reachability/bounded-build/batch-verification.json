@@ -1,0 +1,31 @@
+{
+  "inputs_sha256": "fc858accd82de45ff36ca0b53c8e28e50a043d3f53c5bb2dfa52c80d620db8c9",
+  "rounds_sha256": "1be7c90f9921a5e2e7f2bf472dcc4ba435c05966a0429cae99ab420118064d58",
+  "summary_sha256": "b205302bf972cc2db43e2409ae6fd9b16c8d0fe887b41d376bc510140856d2f3",
+  "source_sha256": {
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/sparse_batch.cpp": "8a69237eaa58712b84fe86571b469c2e830a0f39c8e379d0c020ec054a706e43",
+    "src/failure_reachability/sparse_batch.py": "150eb864bc03d8773702c8b9eb00b45f37f71b7612506afffa6ff2a8a75196ea",
+    "src/failure_reachability/sparse_build.hpp": "ddc2e30844d82156c164eba9b086b3439881f829b1d579ac2b273444616c711a"
+  },
+  "binary_sha256": "b6bd10aa3e276b9ac2d36fd35233556e2ea1562699f68b50767b5ad1e1d4cd54",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "worker_cores": 3,
+  "per_job_bytes": 8589934592,
+  "method_order": "rotate by round and first source; separate process per method-batch",
+  "timing": "first source through release of final row and workspace, graph loading excluded",
+  "sources": 38,
+  "graphs": 6,
+  "rounds": 5,
+  "finished_batches": 90
+}

@@ -16,13 +16,10 @@
     "cache/failure-reachability/showcase/faults/paired/coverage.json": "ed54f40fb046d845e1499eb2bccb559e0f2f9bbf7202ed76c786779a87746d84",
     "cache/failure-reachability/showcase/faults/reproduced/receipt.json": "d5bacea0e4419cfe2ef628029e9417a4e1e21e7370e57b8b84302bfb17ebaabc",
     "cache/failure-reachability/showcase/reproduce/prefix-receipt.json": "a1a8724febe537e66f72ecff37a71a7647b0d7fd96f178e96db239df5ab67252",
-    "cache/failure-reachability/showcase/variable-records/verdict.json": "2ef498304fad9ae4bc563d36b638ccfa1c2c3cd04294196a2f093fec6bc2224b",
     "cache/failure-reachability/showcase/faults/paired/matching.tsv": "9845082b36e4942c00f3dc24aeb6988bc33e17a5fa373a1e4f3454cfcf2e3cab",
     "cache/failure-reachability/showcase/fresh-build/summary.tsv": "81f4bf663b0de465097d7fafa0b14a53583325d9e2cb29c6c1c8ed51f8cb03ec",
     "cache/failure-reachability/showcase/fair-lookup/summary.tsv": "37861fd3ef5f086d417afdf28b295fa6c70ca333410efa65524be6f41ba1eea7",
-    "cache/failure-reachability/showcase/horizon/summary.tsv": "06078c2f9f5236b180b3b3478aa54cddd4d22567c3ae0acf867a23c7138a2f04",
-    "cache/failure-reachability/showcase/reload/summary.tsv": "00c29bbc3683fc279b7e5cbb1cad20d65b4783456e9b4fb9c34b571d75ddd7be",
-    "cache/failure-reachability/showcase/variable-records/confirmation.tsv": "8b2077f19b29d2085d679a2513146ea248d6d2d12db25ea676318857f1549361"
+    "cache/failure-reachability/showcase/horizon/summary.tsv": "06078c2f9f5236b180b3b3478aa54cddd4d22567c3ae0acf867a23c7138a2f04"
   },
   "tables_sha256": {
     "indexed.tsv": "58e65c7d67d57cdae8f3eebea6d0758dabcde093509f47fadacbe64b2fd44a63",
@@ -32,8 +29,6 @@
     "effective-support.tsv": "f6d9fc2a62de4f4d2e7f3351ff5c86bc5f9e16ed5c784f7a55bc7c40a76842d9",
     "workspace-control.tsv": "7696b79613d5f15d9c7346e04c3a3ab1bd68b6942b5bbb4eb33f026b2a55b660",
     "fault-lookup.tsv": "3a0d29a26e7a9cfcd1b35aad0a2747abbb07d0b987250776c3c7141c1b00105c",
-    "horizon.tsv": "9fd41c472a21cbccaf0df27fac40c452a785194073a10915152dd0a28b9574b8",
-    "index-reload.tsv": "8f99f308970f54787ca88252d5d404adcdfeedd90a38c7311ce68a122201ccb9",
-    "variable-records.tsv": "8b2077f19b29d2085d679a2513146ea248d6d2d12db25ea676318857f1549361"
+    "horizon.tsv": "9fd41c472a21cbccaf0df27fac40c452a785194073a10915152dd0a28b9574b8"
   }
 }

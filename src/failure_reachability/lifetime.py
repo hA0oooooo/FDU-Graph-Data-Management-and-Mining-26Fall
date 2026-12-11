@@ -85,10 +85,31 @@ def summarize(directory, dest, profile):
     if len(accepted) != len(METHODS):
         return
 
+    for phase, filename in enumerate(("cold-repeats.tsv", "hot-repeats.tsv")):
+        publish(dest / filename, [dict(profile=profile, method=m, **r)
+                                  for m in METHODS for r in accepted[m][phase]])
+
+
+def paired_summaries(directory, profile):
+    phases = []
+    for filename, fields in (("cold-repeats.tsv", COLD), ("hot-repeats.tsv", HOT)):
+        measured = {m: [] for m in METHODS}
+        for row in read_rows(directory / filename):
+            if (row["profile"] != profile or int(row["verified"]) != REQUESTS
+                    or ("batches" in row and int(row["batches"]) != BATCHES)
+                    or ("k" in row and int(row["k"]) != 0)):
+                raise ValueError(f"{directory}: invalid {filename} verification")
+            measured[row["method"]].append({field: int(row[field]) for field in fields})
+        for values in measured.values():
+            values.sort(key=lambda r: r["repeat"])
+            if [r["repeat"] for r in values] != list(range(REPEATS)):
+                raise ValueError(f"{directory}: incomplete or duplicated paired rounds in {filename}")
+        phases.append(measured)
+    accepted = {m: (phases[0][m], phases[1][m]) for m in METHODS}
     baseline = min((m for m in METHODS if m != "direct-rank"),
                    key=lambda m: median(total(r) for r in accepted[m][0]))
     ref = {r["repeat"]: total(r) for r in accepted[baseline][0]}
-    cold_summary, hot_summary, raw_cold, raw_hot = [], [], [], []
+    cold_summary, hot_summary = [], []
     for method, (cold, hot) in accepted.items():
         reduction = [1 - total(r)/ref[r["repeat"]] for r in cold]
         cold_summary.append(dict(profile=profile, batches=BATCHES, method=method, best_baseline=baseline,
@@ -108,16 +129,11 @@ def summarize(directory, dest, profile):
             p50_batch_us=round(median(r["p50_batch_ns"] for r in hot)/1000, 4),
             p95_batch_us=round(median(r["p95_batch_ns"] for r in hot)/1000, 4),
             peak_kib=max(r["peak_kib"] for r in hot)))
-        raw_cold.extend(dict(profile=profile, method=method, **r) for r in cold)
-        raw_hot.extend(dict(profile=profile, method=method, **r) for r in hot)
 
     points = [(r["index_bytes"], r["query_ns"]) for r in hot_summary]
     for r, (space, latency) in zip(hot_summary, points, strict=True):
         r["pareto"] = not any(a <= space and b <= latency and (a < space or b < latency) for a, b in points)
-    publish(dest/"summary.tsv", cold_summary)
-    publish(dest/"pareto.tsv", hot_summary)
-    publish(dest/"cold-repeats.tsv", raw_cold)
-    publish(dest/"hot-repeats.tsv", raw_hot)
+    return cold_summary, hot_summary
 
 
 COMPILER = ("g++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-Werror")

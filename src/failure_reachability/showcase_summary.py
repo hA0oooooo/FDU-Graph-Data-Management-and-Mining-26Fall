@@ -148,12 +148,11 @@ def main():
 
     coverage, effects, cross_inputs = cross_tables(directory / "cross")
     paired = json.loads((directory / "faults/paired/coverage.json").read_text())
-    variable = json.loads((directory / "variable-records/verdict.json").read_text())
     reproduction = json.loads((directory / "reproduce/prefix-receipt.json").read_text())
     if not paired["complete"] or paired["expected"] != paired["verified"]:
         raise ValueError("effective-fault experiment is incomplete")
-    if variable["gate_passed"] or not all(row["verified"] for row in reproduction):
-        raise ValueError("layout decision or frozen reproduction does not match the evidence")
+    if not all(row["verified"] for row in reproduction):
+        raise ValueError("frozen reproduction does not match the evidence")
 
     sources = [
         (prior / "summary.tsv", "prior-three-graphs"),
@@ -172,8 +171,6 @@ def main():
         "workspace-control.tsv": "fresh-build/summary.tsv",
         "fault-lookup.tsv": "fair-lookup/summary.tsv",
         "horizon.tsv": "horizon/summary.tsv",
-        "index-reload.tsv": "reload/summary.tsv",
-        "variable-records.tsv": "variable-records/confirmation.tsv",
     }
     tables.update({name: read(directory / path) for name, path in kept.items()})
     out.mkdir(parents=True, exist_ok=False)
@@ -181,7 +178,7 @@ def main():
         write(out / name, rows)
     inputs = [p for p, _ in sources] + cross_inputs + [directory / name for name in (
         "faults/paired/summary.tsv", "faults/paired/coverage.json", "faults/reproduced/receipt.json",
-        "reproduce/prefix-receipt.json", "variable-records/verdict.json", *kept.values()
+        "reproduce/prefix-receipt.json", *kept.values()
     )]
     manifest = {
         "frozen_base": (directory / "base-commit.txt").read_text().strip(),

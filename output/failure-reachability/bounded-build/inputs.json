@@ -1,0 +1,349 @@
+{
+  "seed": 512419,
+  "query_seed": 512421,
+  "hops": 6,
+  "min_nodes": 65536,
+  "max_arcs": 256,
+  "rounds": 5,
+  "requests": 48,
+  "hot_replays": 128,
+  "byte_limit": 8589934592,
+  "prior_pool_sha256": "f5862e77bbe23dc554d004d957bb04fc3983096e88dec256571854af7f4564f0",
+  "source_sha256": {
+    "src/failure_reachability/bounded_build.py": "a259c77555a24609b348336454581aa2cc58479cf5dfdaddcadd33b091e51082",
+    "src/failure_reachability/bounded_build.cpp": "f5a6aa1b242bf391a37d5ad0c8428e6bea58b428977c0e82f4afbbf9cb6499e1",
+    "src/failure_reachability/sparse_build.hpp": "ddc2e30844d82156c164eba9b086b3439881f829b1d579ac2b273444616c711a",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/replacement_layout.hpp": "ed717f4e5f1182520dd7060cdf9696c3b44ebee0b5580018d8d1fb725aa5b26f",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/algorithm.hpp": "01f07a2b31f098b37ba45dad61a03e90898bf18aa79b3d8008734079c914e04c",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/baselines/failure/subtree.hpp": "2bf416f2732a8705e0e48dedfbbb72032e5a3802eecd99916016c0a4f72af59a",
+    "src/baselines/failure/support_repair.hpp": "936ac8c02095257af34ff49850302df22e191b709ef9154f6efc5bd642edb7cf",
+    "src/baselines/failure/replacement.hpp": "8c775a447bd2fcb41f593e35757959c91afd317e198fcffc88389cd4a45e288f"
+  },
+  "compiler_flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "graphs": {
+    "email-Eu-core": {
+      "stage": "development",
+      "nodes": 1005,
+      "edges_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+      "selected": [
+        {
+          "source": 808,
+          "cohort": "previous",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 793,
+          "cohort": "new",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 898,
+          "cohort": "new",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 455,
+          "cohort": "previous",
+          "degree": 53,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 409,
+          "cohort": "new",
+          "degree": 84,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 35,
+          "cohort": "new",
+          "degree": 44,
+          "layer": "high",
+          "named_case": false
+        }
+      ]
+    },
+    "web-Google": {
+      "stage": "development",
+      "nodes": 875713,
+      "edges_sha256": "a5bc0317f1fc055ad8634010bc471af259e7c160a6310a653690b350a5e92f55",
+      "selected": [
+        {
+          "source": 687664,
+          "cohort": "previous",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 59782,
+          "cohort": "new",
+          "degree": 2,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 271509,
+          "cohort": "new",
+          "degree": 5,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 800766,
+          "cohort": "previous",
+          "degree": 16,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 761056,
+          "cohort": "new",
+          "degree": 9,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 543682,
+          "cohort": "new",
+          "degree": 6,
+          "layer": "high",
+          "named_case": false
+        }
+      ]
+    },
+    "soc-Pokec": {
+      "stage": "development",
+      "nodes": 1632803,
+      "edges_sha256": "17c9c8acaf3fc563fb4f062295a573626e167ee7c4dd34683f85685e79c61880",
+      "selected": [
+        {
+          "source": 1451644,
+          "cohort": "previous",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 385167,
+          "cohort": "new",
+          "degree": 2,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 1522113,
+          "cohort": "new",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 1017373,
+          "cohort": "previous",
+          "degree": 38,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 838030,
+          "cohort": "new",
+          "degree": 15,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 71929,
+          "cohort": "new",
+          "degree": 18,
+          "layer": "high",
+          "named_case": false
+        }
+      ]
+    },
+    "cit-Patents": {
+      "stage": "confirmation",
+      "nodes": 3774768,
+      "edges_sha256": "a42e20dc3732fddc28b7056f3281d3fb0f722ccf067be240a92e3cb03fe9709e",
+      "selected": [
+        {
+          "source": 1823837,
+          "cohort": "previous",
+          "degree": 4,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 3680381,
+          "cohort": "new",
+          "degree": 6,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 3044226,
+          "cohort": "new",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 2691339,
+          "cohort": "previous",
+          "degree": 11,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 3717863,
+          "cohort": "new",
+          "degree": 13,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 2144936,
+          "cohort": "new",
+          "degree": 10,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 1691970,
+          "cohort": "previous",
+          "degree": 6,
+          "layer": "low",
+          "named_case": true
+        }
+      ]
+    },
+    "web-BerkStan": {
+      "stage": "confirmation",
+      "nodes": 685230,
+      "edges_sha256": "d49ff34c96e43e4b510b26d49967e92e541248328196ffaaf92925c23ef7bd09",
+      "selected": [
+        {
+          "source": 584704,
+          "cohort": "previous",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 192583,
+          "cohort": "new",
+          "degree": 3,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 376453,
+          "cohort": "new",
+          "degree": 6,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 7823,
+          "cohort": "previous",
+          "degree": 34,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 59782,
+          "cohort": "new",
+          "degree": 10,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 419015,
+          "cohort": "new",
+          "degree": 10,
+          "layer": "high",
+          "named_case": false
+        }
+      ]
+    },
+    "wiki-Talk": {
+      "stage": "confirmation",
+      "nodes": 2394385,
+      "edges_sha256": "3b235fbd2f5d49c95efcd018f1d9c8d1c61b5799302d36fc562c371ef211a4e6",
+      "selected": [
+        {
+          "source": 1896054,
+          "cohort": "previous",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 143858,
+          "cohort": "new",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 261260,
+          "cohort": "new",
+          "degree": 1,
+          "layer": "low",
+          "named_case": false
+        },
+        {
+          "source": 1881,
+          "cohort": "previous",
+          "degree": 111,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 116224,
+          "cohort": "new",
+          "degree": 2,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 62766,
+          "cohort": "new",
+          "degree": 2,
+          "layer": "high",
+          "named_case": false
+        },
+        {
+          "source": 158973,
+          "cohort": "previous",
+          "degree": 2,
+          "layer": "high",
+          "named_case": true
+        }
+      ]
+    }
+  },
+  "gate": {
+    "min_confirm_local_sources": 3,
+    "min_confirm_local_graphs": 2,
+    "median_local_ratio_max": 0.5,
+    "each_confirmation_graph_ratio_max": 1.1,
+    "each_fallback_graph_ratio_max": 1.1
+  }
+}

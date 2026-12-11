@@ -14,7 +14,7 @@ import sys
 from time import monotonic
 
 from lifetime import (BATCHES, BATCH_SIZE, CACHE, GRAPHS, HERE, METHODS, OUTPUT, PROFILES,
-                      REPEATS, REQUESTS, ROOT, input_identity, inputs, publish, read_rows, run_identity)
+                      REPEATS, REQUESTS, ROOT, input_identity, inputs, paired_summaries, publish, read_rows, run_identity)
 
 
 def cell_path(graph, profile, output):
@@ -79,20 +79,33 @@ def run_cell(graph, profile, cpu, library, memory, output, identity):
     return status
 
 
-def summarize(results, cells, output):
+def summarize(results, data, output):
     coverage, cold, hot = [], [], []
-    for graph, profile in cells:
-        status = results.get((graph, profile), "pending")
+    for graph, profile in product(GRAPHS, PROFILES):
+        path = cell_path(graph, profile, data)
+        status = results.get((graph, profile))
+        if status is None:
+            if not (path / "coverage.tsv").is_file():
+                continue
+            records = read_rows(path / "coverage.tsv")
+            complete = (len(records) == len(METHODS) and {r["method"] for r in records} == set(METHODS)
+                        and all(r["profile"] == profile and r["status"] == "verified" and
+                                int(r["queries"]) == REQUESTS and
+                                int(r["hot_repeats"]) == int(r["cold_repeats"]) == REPEATS for r in records))
+            status = "verified" if complete else "incomplete"
         coverage.append(dict(graph=graph, profile=profile, status=status,
                              methods=len(METHODS), queries=REQUESTS))
-        if status != "verified":
-            continue
-        path = cell_path(graph, profile, output)
-        cold.extend(dict(graph=graph, **row) for row in read_rows(path / "summary.tsv"))
-        hot.extend(dict(graph=graph, **row) for row in read_rows(path / "pareto.tsv"))
-    publish(output / "coverage.tsv", coverage)
-    publish(output / "summary.tsv", cold)
-    publish(output / "pareto.tsv", hot)
+        if status == "verified":
+            cold_rows, hot_rows = paired_summaries(path, profile)
+            cold.extend(dict(graph=graph, **r) for r in cold_rows)
+            hot.extend(dict(graph=graph, **r) for r in hot_rows)
+    if not coverage:
+        raise ValueError(f"{data}: no measured graph/profile cells")
+    for name, rows in (("coverage.tsv", coverage), ("summary.tsv", cold), ("pareto.tsv", hot)):
+        if rows:
+            publish(output / name, rows)
+        else:
+            (output / name).unlink(missing_ok=True)
 
 
 def physical_cpus():
@@ -111,18 +124,33 @@ def main():
     parser.add_argument("--esti", type=Path, default=ROOT / "cache/esti/libesti-fault.so")
     parser.add_argument("--output", type=Path, default=CACHE / "run",
                         help="write a separate reproduction run")
+    parser.add_argument("--summarize-from", type=Path, metavar="MEASURED_DIR",
+                        help="rebuild aggregate tables from per-cell checked rounds without rerunning experiments")
     parser.add_argument("--graph", choices=GRAPHS)
     parser.add_argument("--profile", choices=PROFILES)
     args = parser.parse_args()
     output = args.output.resolve()
     if output == OUTPUT or OUTPUT in output.parents:
         parser.error("choose a separate --output for the new measurements")
+    if args.summarize_from:
+        if args.graph or args.profile:
+            parser.error("--summarize-from includes every recorded cell")
+        output.mkdir(parents=True, exist_ok=True)
+        summarize({}, args.summarize_from.resolve(), output)
+        return 0
     cells = tuple(product((args.graph,) if args.graph else GRAPHS,
                           (args.profile,) if args.profile else PROFILES))
     if not args.esti.is_file():
         parser.error("build the ESTI adapter with src/baselines/esti/fault_filter.py")
     library = args.esti.resolve()
     runner = run_identity(library)
+    for graph, profile in product(GRAPHS, PROFILES):
+        previous = cell_path(graph, profile, output) / "protocol.json"
+        if (graph, profile) not in cells and previous.is_file():
+            recorded = json.loads(previous.read_text())
+            if (any(recorded.get(k) != v for k, v in runner.items())
+                    or recorded["memory_cap_bytes"] != args.memory_gib * 1024**3):
+                parser.error("existing cells have another protocol; use a fresh output directory")
     identities = {}
     for graph in dict.fromkeys(graph for graph, _ in cells):
         uniform, _, spec, sha = inputs(graph)
@@ -139,7 +167,8 @@ def main():
         results = {(g, p): "verified" for g, p in cells
                    if verified(cell_path(g, p, output), g, p, args.memory_gib, identities[g])}
         remaining = [cell for cell in cells if cell not in results]
-        summarize(results, cells, output)
+        results.update((cell, "pending") for cell in remaining)
+        summarize(results, output, output)
         print(f"{len(remaining)} remaining groups, {len(cpus)} workers", flush=True)
         idle = SimpleQueue()
         for cpu in cpus:
@@ -156,7 +185,7 @@ def main():
             jobs = {pool.submit(run, cell): cell for cell in remaining}
             for job in as_completed(jobs):
                 results[jobs[job]] = job.result()
-                summarize(results, cells, output)
+                summarize(results, output, output)
         good = sum(status == "verified" for status in results.values())
         print(f"{good}/{len(results)} groups verified", flush=True)
         return 0 if good == len(results) else 1
