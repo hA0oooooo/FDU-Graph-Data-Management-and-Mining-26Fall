@@ -5,22 +5,15 @@ from pathlib import Path
 from statistics import median
 import subprocess
 
-from inline_eval import CASES, PRIMARY, RESULTS, WORK, key, launch, read_json, save, write
+from inline_eval import PRIMARY, WORK, key, launch, read_json, restored_paths, save, write
 from review_eval import FLAGS, HERE, digest, records
 
 
 def run_case(case, cpu, dest):
-    graph, group = CASES[case]
-    frozen = WORK / "evaluation" / case
-    inputs = read_json(frozen / "input.json")
-    sources = group / "sources.txt"
-    edges = Path(f"dataset/prepared/{graph}.edges")
-    nodes = read_json(Path(f"dataset/frozen/{graph}.json"))["nodes"]
-    profiles = ("holdout-natural", "holdout-flip-50")
-    paths = [frozen / (p + ".tsv") for p in ("warm", *profiles)]
-    hashes = [inputs["warm_sha256"]] + [inputs["profiles"][p]["sha256"] for p in profiles]
-    assert [digest(p) for p in paths] == hashes and digest(edges) == inputs["graph_sha256"]
-    assert digest(sources) == inputs["sources_sha256"]
+    frozen, nodes, edges, sources, profiles = restored_paths(case)
+    inputs = read_json(frozen/"input.json")
+    paths = [frozen/"warm.tsv", profiles["holdout-natural"], profiles["holdout-flip-50"]]
+    hashes = [digest(path) for path in paths]
     keys = [{key(r) for r in records(p)} for p in paths]
     assert all(keys[i].isdisjoint(keys[j]) for i, j in ((0, 1), (0, 2), (1, 2)))
     raw = dest / (case + ".tsv")
@@ -57,13 +50,12 @@ def main():
     binary = args.work/"first-pass"
     subprocess.run(["g++", *FLAGS, source, "-o", binary], check=True)
     result = [run_case(case, args.cpu, args.work) for case in PRIMARY]
-    RESULTS.mkdir(exist_ok=True, parents=True)
-    write(RESULTS/"native-first-pass.tsv", [r for summary, _, _ in result for r in summary])
-    write(RESULTS/"native-first-pass-rounds.tsv", [r for _, rounds, _ in result for r in rounds])
-    save(RESULTS/"native-first-pass.json", dict(binary_sha256=digest(binary), flags=FLAGS,
+    write(args.work/"native-first-pass.tsv", [r for summary, _, _ in result for r in summary])
+    write(args.work/"native-first-pass-rounds.tsv", [r for _, rounds, _ in result for r in rounds])
+    save(args.work/"native-first-pass.json", dict(binary_sha256=digest(binary), flags=FLAGS,
          source_sha256={p.name:digest(p) for p in (source, HERE/"inline_first_pass.py", HERE/"inline_records.hpp",
           HERE/"rank.hpp", HERE/"compact.hpp", HERE/"algorithm.hpp")},
-         cases=[r for _, _, r in result], table_sha256={p:digest(RESULTS/p) for p in
+         cases=[r for _, _, r in result], table_sha256={p:digest(args.work/p) for p in
          ("native-first-pass.tsv", "native-first-pass-rounds.tsv")}))
 
 

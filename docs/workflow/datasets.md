@@ -1,4 +1,4 @@
-##### 实验图
+##### 数据集
 
 七张图均取自 SNAP 的有向边表。实验保留方向和原有自环，去除重复有向边，并按原顶点编号从小到大生成稠密编号。所有跳数及故障边都定义在该边表上
 
@@ -12,7 +12,7 @@
 | [soc-Pokec](https://snap.stanford.edu/data/soc-Pokec.html) | 1,632,803 | 30,622,564 | 社交 |
 | [soc-LiveJournal1](https://snap.stanford.edu/data/soc-LiveJournal1.html) | 4,847,571 | 68,993,773 | 社交 |
 
-##### 冻结与准备
+##### 数据准备
 
 ~~~sh
 python3 src/freeze.py email-Eu-core
@@ -21,4 +21,4 @@ python3 src/freeze.py
 
 第一行准备一张图，第二行准备全部七张。程序复用本地原始压缩包，或按[数据清单](../../dataset/catalogue.json)下载，再校验原件、规范边表和编号映射的 SHA-256。输出分别位于 dataset/raw/ 和 dataset/prepared/。[逐图版本指纹](../../dataset/frozen/)
 
-实验从每张图的冻结均匀工作负载中读取源点池，用固定种子选出 12 个源。测量程序再为每个源生成 86 条正式请求，构成 1,032 条，并独立生成同规模预热流。按图和负载记录两套请求及真值的 SHA-256，各方法用同一份输入。[源点池](../../dataset/workloads/) · [实验口径](../research/failure-reachability.md#实验口径)
+七图短流实验从每张图的冻结均匀工作负载中读取源点池，用固定种子选出 12 个源。测量程序再为每个源生成 86 条正式请求，构成 1,032 条，并独立生成同规模预热流。按图和负载记录两套请求及真值的 SHA-256，各方法用同一份输入。[源点池](../../dataset/workloads/) · [实验口径](../research/failure-reachability.md#实验口径)

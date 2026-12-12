@@ -17,7 +17,7 @@ $$
 
 初始时 $C_0(s)=\varnothing$，其余点不可达。若 $v$ 在旧层不可达，省略旧层项。若旧层和所有前驱均不可达，$v$ 仍不可达。删去游走中的环可以得到不更长的路径，同时保留对失效边的规避，因此用游走求出的必经边也适用于限跳路径判定
 
-若 $v$ 首次在 $d$ 跳可达，之后 $C_h(v)$ 只会缩小。集合中每条边 $e$ 只需保存最后一次出现的层 $L_e$，它正好在 $d\le k\le L_e$ 时使答案翻转。候选只在前驱首次可达或其必经边集合收缩时继续传播，用一次源点传播为多个目标构建记录
+若 $v$ 首次在 $d$ 跳可达，之后 $C_h(v)$ 只会缩小。集合中每条边 $e$ 只需保存最后一次出现的层 $L_e$，它正好在 $d\le k\le L_e$ 时使答案翻转。Direct-Rank 只在前驱首次可达或其必经边集合收缩时继续传播，用一次源点传播为多个目标构建记录
 
 ##### 实验口径
 
@@ -33,7 +33,7 @@ $$
 
 | 方法 | 比较机制 |
 | --- | --- |
-| direct-rank | 共同边收缩与翻转阈值区间，候选方法 |
+| direct-rank | 必经边收缩与故障翻转区间 |
 | ssrp-separator | 单源替代距离的分离器机制，采用六跳有界实现 |
 | dso-near-tail | 距离敏感索引的近尾排除机制，采用六跳有界实现 |
 | esti-filter | 由固定版本 ESTI 作者实现过滤原图负例，再精确搜索删边图 |
@@ -44,7 +44,7 @@ $$
 
 ##### 七图短流结果
 
-21 个图与负载配对组、126 项配置全部通过，共核验 1,300,320 次正式判定。direct-rank 在 19/21 组热查最快，21/21 组进入辅助空间与延迟前沿。Pokec 的独立路径负载从最快对照的 160.01 ns/条降至 67.42 ns/条，约快 2.37 倍
+21 个图与负载组合共 126 项方法配置和 1,300,320 次答案验证。Direct-Rank 在 19/21 组的热查询中最快，在 21/21 组进入索引空间与热查询延迟的帕累托前沿。Pokec 的独立路径负载从最快对照的 160.01 ns/条降至 67.42 ns/条，约快 2.37 倍
 
 | 图 | 均匀故障冷启动降幅 | 原路径故障冷启动降幅 | 独立路径故障冷启动降幅 |
 | --- | ---: | ---: | ---: |
@@ -56,38 +56,11 @@ $$
 | soc-Pokec | −35651.7% | −496.3% | −493.7% |
 | soc-LiveJournal1 | −27094.3% | −651.5% | −811.0% |
 
-降幅按同组最快对照的逐轮配对结果取中位数，正值代表耗时下降。计入构建后，候选在 4/21 组更快，均匀故障为 0/7。cit-Patents 是唯一达到预设条件的图，原路径组降幅至少 15%、至少四轮胜出，且独立路径组也更快。固定源点的热查优势要与建表费用一起解释。后文用实测前缀计算每次建表需要服务多少请求 [回本区间](#匹配有效故障流的回本区间)
+降幅取同轮配对差的中位数。计入构建后，相对全部五种对照中最快的方法，Direct-Rank 在 4/21 组更快，均匀故障组为 0/7。相对两种原生替代距离索引中更快者，Direct-Rank 在 21/21 组的累计耗时更低，组级加速为 3.55–7.04 倍 [回本区间](#匹配有效故障流的回本区间)
 
 [验收覆盖](../../output/failure-reachability/coverage.tsv) · [构建及冷启动](../../output/failure-reachability/summary.tsv) · [热查询与空间](../../output/failure-reachability/pareto.tsv)
 
-逐图逐负载保留原始五轮冷、热计时、验收、协议和请求与答案指纹，汇总表只在结果根目录保存一份。七图 21 组的正式流、预热流与真值指纹均已重建核对。只需复算总表时可直接使用发布的逐轮记录
-
-~~~sh
-python3 src/failure_reachability/compact_eval.py \
-  --summarize-from output/failure-reachability --output cache/failure-reachability/tables
-~~~
-
-##### 故障负载与回本
-
-每组用原图与删边图的独立限跳 BFS 构造真值。条件故障组固定同一批 $(s,t,k)$，替换故障边以产生约 0%、25%、50% 的答案翻转。六个 50% 组实际有 404–1,000 条不重复请求，翻转 202–500 次。均匀抽样的六个 10,000 条前缀均为零翻转。web-Google 与 cit-Patents 的这些前缀在原图上已几乎全部超过查询跳数
-
-| 图 | 10,000 条均匀请求，Direct-Rank 总耗时，两组 | 最快在线或分组对照总耗时，两组 |
-| --- | ---: | ---: |
-| email-Eu-core | 2.68 / 3.23 ms | 1.71 / 2.16 ms，双向限深 BFS |
-| web-Google | 22.96 / 27.76 ms | 25.72 / 25.84 ms，双向限深 BFS |
-| cit-Patents | 23.90 / 30.52 ms | 10.29 / 28.79 ms，分组 BFS / 双向限深 BFS |
-
-各组从同一流取 100、1,000、10,000 条前缀，时间包括方法初始化、建表和查询，公共图载入与真值生成在计时外。10,000 条时只有 web-Google 第一组领先，交叉点在 1,000 到 10,000 条之间。故障键集中到每组 16 个时，知道整个批次的分组 BFS 在 web-Google 与 cit-Patents 的四组中均领先。在线缓存始终只使用已到达的请求，分组 BFS 允许看到整个批次
-
-50% 翻转组中，Direct-Rank 预热后的索引核为 13–73 ns/条，包含源行定位的接口为 38–109 ns/条，均为五轮批平均的中位数。现有证据支持固定源、六跳内的低延迟热查和特定结构上的建表收益。含构建的优势依赖查询数量、负载组成和故障键复用
-
-##### 热查询与构建的比较对象
-
-[正确性与复杂度](failure-reachability-theory.md) 给出必经边递推、阈值区间等价、变化传播上界和实现代价。[适用范围与失利分析](failure-reachability-limitations.md) 记录对照口径、已观测的坏例和待核验机制
-
-每组 1,032 条的协议中，若对照集合限定为两种原生限跳替代距离适配，Direct-Rank 在 19/21 组热查领先，逐组相对较快适配的加速比中位数为 1.48 倍。计入构建后在 21/21 组领先，各组总时间中位数之比为 3.55–7.04 倍。七图短流的 4/21 将在线与缓存搜索纳入同组最快对照。两种比较分别回答精确故障索引如何取舍和在短批量下是否值得预建。较长请求流和单源的实测区间见后文。[热查询表](../../output/failure-reachability/pareto.tsv) · [构建和冷启动表](../../output/failure-reachability/summary.tsv)
-
-##### 长查询流 · 强索引累计成本与在线回本
+##### 长查询流的累计耗时
 
 在同一三图六组 16 源基础上，为每组生成新的 50,000 条不重复自然请求，同时测量约 50% 翻转的条件压力流和重复故障键流。18 个实验单元用同一输入比较九种方法，五轮计时，由独立限跳删边 BFS 逐条验真。每轮的可见请求不同于预热请求。强索引用原生查询布局，包含完整的源行定位；批量分组的排序和恢复答复顺序计入总成本
 
@@ -105,7 +78,7 @@ cit-Patents 第一组的批量场景单独扩至 100,000 条，逐字节保留�
 
 另从每图原来未使用的源候选中独立抽取两个 8 源组，每组测 5,000 条自然请求并测实际可生成的翻转压力流，共 12 个单元、840 条计时记录全部通过。Direct-Rank 建表相对最快原生替代距离索引快 2.61–4.60 倍，12 组的累计成本均领先三种强索引，单看预热查询只在 3/12 组领先。受影响请求、重复键和缓存复用是热查询结论需要注明的条件
 
-##### 匹配有效故障的回本
+##### 匹配故障的查询负载
 
 在 email-Eu-core 和 web-Google 各取两个冻结源组。通过同一源点、原距离、跳数与候选树边层级中的目标互换，构造 0% 与 50% 两档故障。保持 $(s,t,k)$ 多重集与有序 $(s,e)$ 序列完全相同，独立删边 BFS 重新标注每条请求。键聚簇对照另对同一条 50% 流排序，只在相同请求集合的终点比较，避免短前缀换了构成
 
@@ -133,27 +106,13 @@ cit-Patents 第一组的批量场景单独扩至 100,000 条，逐字节保留�
 
 wiki-Talk 单列按拓扑支持选源的补充组，两个冻结探测中有六跳可达目标的源配两个零支持源。192 条相异请求中 96 条翻转。Direct-Rank 的总成本和热查均领先，对最快原生索引的累计加速为 1.63×。它验证了该图在有足够负载支持时能比较故障响应，抽样条件与主表不同。原随机组的缺口保留在覆盖表中。[逐方法结果](../../output/failure-reachability/showcase/indexed.tsv) · [覆盖及配对效应](../../output/failure-reachability/showcase/)
 
-##### 实验结果复查
+##### 同布局建表对照
 
-先按 [数据准备说明](../workflow/datasets.md) 构建规范图。下面的两项可用新路径分别复跑四图原生索引及代表图匹配故障负载，后者的 CPU 编号替换为当前环境中不同物理核的编号。四图脚本默认从进程允许的 CPU 中选不同物理核，也支持用 --cpus 显式指定。复跑源码与正式原始回执的摘要分开记录，时间以同轮比值比较
+Direct-Rank 在同一个源上计算所有目标的必经边随跳数的变化。作为更强的对照，支持修复在最短路 DAG 上找出删边后失去全部最短前驱的点，只对这些点求替代距离。它和子树修复、SSRP 分离器、DSO 近尾四种对照全部输出与 Direct-Rank 相同的记录，并使用相同的 RankRow 查询结构。验证包含所有四点无自环有向图、有自环或平行边的用例与 120 张随机图，合计 19,047,525 次单边故障判定与独立无界删边 BFS 一致 [精确性检验](../../tests/failure_support_repair.cpp) · [等式与证明](failure-reachability-theory.md)
 
-~~~sh
-python3 src/failure_reachability/showcase_cross.py \
-  --out cache/failure-reachability/cross-recheck
-python3 src/baselines/esti/fault_filter.py
-python3 src/failure_reachability/showcase_faults.py --cpus 0 1 \
-  --output cache/failure-reachability/effective-recheck
-~~~
+逐源独立测量建表。每张图使用两个既有源和两个留出源，单元内五种构建方式轮换顺序，各自单独启动子进程，五轮均绑定同一物理核、8 GiB 地址空间。共同图读取在计时外，专属初始化、构建、结果转换和临时结构释放计入建表。从独立的计数轮核对五种方法每个目标的规范记录指纹与有效载荷字节。下表加速为同轮最快对照方法与 Direct-Rank 耗时之比的中位数，对照方法先按该源的五轮总建表时间中位数确定 [源点与图指纹](../../output/failure-reachability/refinement/mechanism-inputs.tsv) · [逐源结果](../../output/failure-reachability/refinement/mechanism-effects.tsv)
 
-[正确性与复杂度](failure-reachability-theory.md) · [坏例与局限](failure-reachability-limitations.md)
-
-##### 加强局部修复后的同布局建表
-
-Direct-Rank 在同一个源上计算所有目标的必经边随跳数的变化。作为更强的对照，支持修复在最短路 DAG 上找出删边后失去全部最短前驱的点，只对这些点求替代距离。它和原子树修复、SSRP 分离器、DSO 近尾四种对照全部输出与 Direct-Rank 相同的记录，并使用相同的 RankRow 查询结构。验证包含所有四点无自环有向图、有自环或平行边的用例与 120 张随机图，合计 19,047,525 次单边故障判定与独立无界删边 BFS 一致 [精确性检验](../../tests/failure_support_repair.cpp) · [等式与证明](failure-reachability-theory.md)
-
-新实验测单个源从零建表。每张图在计时前锁定两个历史源和两个留出源，单元内五种构建方式轮换顺序，各自单独启动子进程，五轮均绑定同一物理核、8 GiB 地址空间。共同图读取在计时外，专属初始化、构建、结果转换和临时结构释放计入建表。从独立的计数轮核对五种方法每个目标的规范记录指纹与有效载荷字节。下表加速为同轮最快对照方法与 Direct-Rank 耗时之比的中位数，对照方法先按该源的五轮总建表时间中位数确定 [源点与图指纹](../../output/failure-reachability/refinement/mechanism-inputs.tsv) · [逐源结果](../../output/failure-reachability/refinement/mechanism-effects.tsv)
-
-| 图 | 源数 / 可达其他顶点的源 | 四个源相对最快对照的加速范围 | 一个有传播的源：Direct-Rank / 支持修复 / 原子树 |
+| 图 | 源数 / 可达其他顶点的源 | 四个源相对最快对照的加速范围 | 一个有传播的源：Direct-Rank / 支持修复 / 子树修复 |
 | --- | ---: | ---: | --- |
 | email-Eu-core | 4 / 3 | 1.20–1.73 倍 | 留出源 302，0.370 / 0.531 / 0.989 ms |
 | web-Google | 4 / 2 | 1.70–2.49 倍 | 留出源 635078，14.79 / 37.19 / 45.54 ms |
@@ -167,27 +126,7 @@ Direct-Rank 在同一个源上计算所有目标的必经边随跳数的变化�
 
 宽度 768 时，侧向结构的支持修复需要处理 16,128 个故障与目标对，向前结构只剩 768 个，桶内出边扩展降至零。两种构建的首批中位时间分别由侧向结构上的 0.623 / 0.817 ms 变为向前结构上的 0.387 / 0.310 ms（Direct-Rank / 支持修复）。在只把两层边换成向前边的中间结构中，排名还依赖宽度与换边位置；宽度 192、只在末两层换边的配对比值，两次独立观测分别为 1.00 和 1.05 左右，差异接近运行波动。源局部结构可以解释一部分性能变化，单一的整图边密度无法区分这些例子
 
-对 Pokec 留出源 455220，Direct-Rank 扫描约 3,693 万个邻接条目。加强版为构造 BFS 与距离 DAG 各遍历约 2,940 万条边，另计支持传播、边界与修复，总计约 1.17 亿次访问。原子树修复的候选目标对数从约 440 万收缩为真正受影响的 171 万对，足以缩短修复时间。支持计数、数组初始化和不同行为的随机访存也需要时间，邻接访问比不能直接换算成加速比 [故障工作量与阶段诊断](../../output/failure-reachability/refinement/subtree-work.tsv)
-
-##### 复跑同布局实验
-
-在仓库根目录准备七图规范数据，使用 Python 3.11+ 和支持 C++20 的 GCC。下面给出一套可重建的目录。各 CPU 编号需换为当前允许集合中的独立物理核。实测中三张真实图在不同核上并行，单个源内部始终由一个子进程使用单核，五种方法交错执行。结果表中 round 为 −1 的行为诊断，阶段耗时与带统计的总时间只在这一轮解释。源行的 index_bytes 是所有构建器共用的记录载荷，原生索引组级的空间定义另见空间分析
-
-~~~sh
-work=cache/failure-reachability/mechanism-recheck
-mkdir -p "$work/independent-layered"
-g++ -O3 -std=c++20 -Wall -Wextra -Werror src/failure_reachability/mechanism.cpp -o "$work/mechanism"
-cp "$work/mechanism" "$work/independent-layered/mechanism"
-python3 src/failure_reachability/mechanism.py synthetic --work "$work" --cpu 0
-python3 src/failure_reachability/mechanism.py synthetic --work "$work/independent-layered" --cpu 1
-python3 src/failure_reachability/mechanism.py email-Eu-core --work "$work" --cpu 0
-python3 src/failure_reachability/mechanism.py web-Google --work "$work" --cpu 1
-python3 src/failure_reachability/mechanism.py soc-Pokec --work "$work" --cpu 2
-python3 src/failure_reachability/mechanism.py summarize --work "$work" \
-  --layer-repeat "$work/independent-layered" --out "$work/tables"
-~~~
-
-[完整逐轮结果](../../output/failure-reachability/refinement/mechanism-rounds.tsv) · [两种修复方式的工作量](../../output/failure-reachability/refinement/subtree-work.tsv) · [空间代价](failure-reachability-limitations.md#成品空间与实际查询路径)
+对 Pokec 留出源 455220，Direct-Rank 扫描约 3,693 万个邻接条目。加强版为构造 BFS 与距离 DAG 各遍历约 2,940 万条边，另计支持传播、边界与修复，总计约 1.17 亿次访问。子树修复的候选目标对数从约 440 万收缩为真正受影响的 171 万对，足以缩短修复时间。支持计数、数组初始化和不同行为的随机访存也需要时间，邻接访问比不能直接换算成加速比 [故障工作量与阶段诊断](../../output/failure-reachability/refinement/subtree-work.tsv)
 
 ##### 匹配有效故障流的回本区间
 
@@ -205,9 +144,9 @@ python3 src/failure_reachability/mechanism.py summarize --work "$work" \
 
 在已有匹配故障负载与冻结二进制的工作树里，可分别运行 crossover_refine.py、source_crossover.py 和 space_diagnostics.py。前两项测新前缀及单源，第三项重建按源占用和访问路径。各入口支持 --help 和独立缓存、结果路径，复跑应使用新缓存目录。首次生成匹配故障负载参照前文的 showcase_faults.py 入口
 
-##### 紧凑记录能否同时节省空间和查询时间
+##### 紧凑记录的空间与查询延迟
 
-Direct-Rank 已经为同一目标合并了多个跳数的答案，原成品仍为每个目标预留六条故障区间。这里改变的是同一份精确证书的内存布局。一个目标只有一条区间时，把失效边 ID 和末次有效层写入目标自己的 8 字节描述符；有多条时，描述符保存尾池偏移。在窄边 ID 域中把每条尾记录合为一个 32 位值。稀疏或稠密目录、传播与源点选择相同。原生构建直接从传播终态输出；另一条对照先逐源生成原成品再转换。初始记录的计算仍需工作空间，最终索引字节和构建期间峰值分别测量 [实现](../../src/failure_reachability/inline_records.hpp) · [正确性、反例与精确容量预测](failure-reachability-theory.md#在传播前预测每个目标的证书条数与索引大小)
+Direct-Rank 已经为同一目标合并了多个跳数的答案，定长成品为每个目标预留六条故障区间。这里改变的是同一份精确证书的内存布局。一个目标只有一条区间时，把失效边 ID 和末次有效层写入目标自己的 8 字节描述符；有多条时，描述符保存尾池偏移。在窄边 ID 域中把每条尾记录合为一个 32 位值。稀疏或稠密目录、传播与源点选择相同。原生构建直接从传播终态输出；另一条对照先逐源生成原成品再转换。初始记录的计算仍需工作空间，最终索引字节和构建期间峰值分别测量 [实现](../../src/failure_reachability/inline_records.hpp) · [正确性、反例与精确容量预测](failure-reachability-theory.md#在传播前预测每个目标的证书条数与索引大小)
 
 主试验选定 email 两个 16 源组及 Pokec 四源组，门槛为每组索引至少缩小 30%，独立自然与压力流在两批五轮的配对热查耗时中位比均不超过 1.10。门槛是预先选定的工程容差，五轮比值描述计时波动，不能充当对新图的统计等效性检验。每组用新种子生成请求，在同一源组内对历史请求、各确认流和预热流检查四元组交集，三个主要组共得到 4,312 条相异的留出查询。压力流主动构造会翻转的请求；自然流的三个留出组均零翻转。下表的耗时比为紧凑 / 定长，小于 1 表示紧凑更快。两批在相同请求上重新计时，重复访问只增加受测访问次数。每个布局子进程继承共同定长行，候选再转换成相应布局，因此表中索引字节只统计被查询的成品；原生单布局实验另测峰值和首次访问
 
@@ -234,7 +173,7 @@ email 两组通过预设门槛，Pokec 压力流两批均未通过，因此正�
 | Pokec 四源，363 条相异请求 | 1.264 / 1.265 | 1.046 / 1.043 | 0.830 / 0.836 |
 | email 第一组，412 条相异请求 | 1.167 / 1.162 | 0.997 / 0.978 | 0.855 / 0.836 |
 
-交互比是在同轮比较变序后的布局比与重复排列时的布局比。两图各十轮均小于 1。首批中，排列变化使 Pokec 定长和紧凑的绝对耗时分别上升约 3.55 倍和 2.92 倍，故两个布局之间的差距反而缩小。可归因到实验控制的访问次序；未测硬件性能计数器，不能把这个效应进一步分摊给缓存或分支预测。即使图、请求频率和翻转比例均固定，用同一小批反复回放仍可能给出不同的布局排序或差距。这个追加实验保留最初的晋级判定 [两组种子的结果](../../output/failure-reachability/inline/order.tsv) · [逐轮配对与交互](../../output/failure-reachability/inline/order-pairs.tsv)
+交互比是在同轮比较变序后的布局比与重复排列时的布局比。两图各十轮均小于 1。首批中，排列变化使 Pokec 定长和紧凑的绝对耗时分别上升约 3.55 倍和 2.92 倍，故两个布局之间的差距反而缩小。可归因到实验控制的访问次序；未测硬件性能计数器，不能把这个效应进一步分摊给缓存或分支预测。即使图、请求频率和翻转比例均固定，用同一小批反复回放仍可能给出不同的布局排序或差距。定长记录继续作为默认布局 [两组种子的结果](../../output/failure-reachability/inline/order.tsv) · [逐轮配对与交互](../../output/failure-reachability/inline/order-pairs.tsv)
 
 ##### Pokec 上与原生替代距离索引同场比较
 
@@ -248,44 +187,9 @@ email 两组通过预设门槛，Pokec 压力流两批均未通过，因此正�
 
 在这个源组和压力流上，紧凑成品比原生子树修复索引小 30.6%，重复热查的每条耗时低约 15.1%，建表时间约为其四分之一。定长成品热查最快，紧凑成品最小，因此两种 Direct-Rank 布局在本组三种被测实现的空间–时延平面上均非支配。五轮波动、其他图及其他请求分布需要分别检验 [五轮计时](../../output/failure-reachability/inline/peer-rounds.tsv) · [同口径空间与时延](../../output/failure-reachability/inline/peer.tsv)
 
-另外实际运行了分离器 SSRP 和近尾 DSO 两种限跳构建器。三种替代距离表共用同一个查询实现；对这个四源组逐项核对目标目录、父指针、入边、原距离和六个故障距离，保留容量相等。再把替代表解码成 8,825,240 个有效区间，与 Direct-Rank 在全部 6,531,212 个源与目标位置上核对一致。上表的建表与查询耗时分别属于表中三行；分离器与近尾构建器的原生存储等价性有直接验证，本次不把代表实现的时间填到那两种构建器名下 [逐源等价核对](../../output/failure-reachability/inline/peer-equivalence.tsv) · [校验与实现边界](../../output/failure-reachability/inline/peer.json)
+另外实际运行了SSRP 分离器 和DSO 近尾 两种限跳构建器。三种替代距离表共用同一个查询实现；对这个四源组逐项核对目标目录、父指针、入边、原距离和六个故障距离，保留容量相等。再把替代表解码成 8,825,240 个有效区间，与 Direct-Rank 在全部 6,531,212 个源与目标位置上核对一致。上表的建表与查询耗时分别属于表中三行；分离器与近尾构建器的原生存储等价性有直接验证，表中的计时对应各行的具体实现 [逐源等价核对](../../output/failure-reachability/inline/peer-equivalence.tsv) · [校验与实现边界](../../output/failure-reachability/inline/peer.json)
 
-##### 复查记录布局实验
-
-从发布的逐轮表可直接重算各组的查询时延、空间收益、四格消融及晋级判定。运行下列命令将复算表写入独立目录
-
-~~~sh
-python3 src/failure_reachability/inline_eval.py audit --out cache/failure-reachability/inline/layout-audit
-~~~
-
-公开清单给出规范图指纹、有序源 ID、生成种子、抽样规则及每条流的文件指纹。图按数据准备说明放到相对目录后，可以只生成某个源组的请求和独立删边搜索答案。下面复跑 email 第一组，CPU 号选本机允许的一颗物理核。下列计时写入缓存中的 restored 源组目录。索引大小、规范证书与真值应一致，时钟读数随运行环境变化 [输入清单](../../output/failure-reachability/inline/layout-inputs.json) · [布局复跑入口](../../src/failure_reachability/inline_eval.py)
-
-~~~sh
-cpu=0
-case_id=email-Eu-core-1
-src=src/failure_reachability
-python3 "$src/inline_eval.py" restore "$case_id" --cpu "$cpu"
-python3 "$src/inline_eval.py" build
-python3 "$src/inline_eval.py" measure "$case_id" --cpu "$cpu" --restored
-~~~
-
-下面三个程序分别测九组原生建表试验中的一个单元、在已建索引上首次遍历独立请求，以及独立预测同源四种布局的容量。前两项要求目标 TSV 为新文件。单组首次遍历只适用于有独立自然流与压力流的三个主要源组。用于本轮统计的驱动分别为 inline_build.py、inline_first_pass.py、certificate_profile.py；直接调用底层入口可以从公开清单恢复的同组输入核验单元
-
-~~~sh
-inputs=cache/failure-reachability/inline/restored/email-Eu-core-1
-out=$(mktemp -d)
-edges=dataset/prepared/email-Eu-core.edges
-n=$(python3 -c 'import json; print(json.load(open("dataset/frozen/email-Eu-core.json"))["nodes"])')
-for program in inline_build inline_first_pass certificate_profile; do
-  g++ -O3 -std=c++20 -Wall -Wextra -Werror "$src/$program.cpp" -o "$out/$program"
-done
-taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_build" "$n" "$edges" "$inputs/sources.txt" "$out/build.tsv"
-taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_first_pass" "$n" "$edges" "$inputs/sources.txt" \
-  "$inputs/warm.tsv" "$inputs/holdout-natural.tsv" "$inputs/holdout-flip-50.tsv" "$out/first-pass.tsv"
-taskset -c "$cpu" prlimit --as=8589934592 -- "$out/certificate_profile" "$n" "$edges" "$inputs/sources.txt" > "$out/profile.tsv"
-~~~
-
-##### 新源盲测的同布局构建
+##### 新源上的同布局构建
 
 每张开发图取 12 个正出度新源，三张确认图各取 8 个，按正出度中位数分层并排除已知历史源；每图另测一个零出度源。直接传播、支持修复、子树修复都生成相同的定长 RankRow。独立诊断轮核对六图 66 个源的规范化记录指纹、可达目标数和索引字节，并对样本查询运行删边 BFS。每个正式单元在同一物理核五轮轮换，图读取在计时外 [源与图清单](../../output/failure-reachability/selection/inputs.json) · [逐轮计时与诊断](../../output/failure-reachability/selection/construction-rounds.tsv)
 
@@ -317,7 +221,106 @@ taskset -c "$cpu" prlimit --as=8589934592 -- "$out/certificate_profile" "$n" "$e
 
 Patents 的指定坏例从 18.335 ms 降为 0.618 ms，另一新源 2144936 的六跳球有 36 个点，从 18.475 ms 降为 0.640 ms，两法在后者均输出 709,056 字节。Wiki 源 158973 的六跳球有 2,354,315 个点，探测在两个出弧条目后从度数判断超预算，原版 554.74 ms、候选 556.33 ms，成品均为 76,620,452 字节。前者节省了全图工作区初始化，后者仍需执行大范围传播。定向抽取的 18 源中最大的实际球有 217 条出弧；256 条处的切换另由边界用例验证。上限 256 是本次实测参数，尚未做阈值寻优 [逐源四法](../../output/failure-reachability/bounded-build/sources.tsv) · [分层结果](../../output/failure-reachability/bounded-build/conditional-summary.tsv) · [批量复用](../../output/failure-reachability/bounded-build/batch-summary.tsv)
 
-两项单源实验合计 56 个不同的图源对、1,120 个方法计时轮次，每个图源核对四种方法的目录及全目标有效证书。另取每源 48 个请求位置对独立前向删边 BFS 验真，共 2,688 个位置。新源确认三图的候选热查耗时比分别为 1.016、1.004、1.007；两条构建路径共用同一查询函数。调用单源可选入口 `build_sparse_rank(g, s, H)` 即包含有界探查及超预算回退；成批建立多个源时，创建一个 `RankBuilder` 后对各源调用 `build(s, H)`。这里观察到的收益属于建表。边界回归另核对 1,402,163 次判定，覆盖平行弧、环、跳数边界和预算两侧 [主确认判定](../../output/failure-reachability/bounded-build/decision.json) · [逐轮记录](../../output/failure-reachability/bounded-build/conditional-rounds.tsv) · [边界回归](../../tests/failure_sparse_build.cpp)
+两项单源实验合计 56 个不同的图源对、1,120 个方法计时轮次，每个图源核对四种方法的目录及全目标有效证书。另取每源 48 个请求位置对独立前向删边 BFS 验真，共 2,688 个位置。新源确认三图的候选热查耗时比分别为 1.016、1.004、1.007；两条构建路径共用同一查询函数。调用单源可选入口 `build_sparse_rank(g, s, H)` 即包含有界探查及超预算回退；成批建立多个源时，创建一个 `RankBuilder` 后对各源调用 `build(s, H)`。边界回归另核对 1,402,163 次判定，覆盖平行弧、环、跳数边界和预算两侧 [主确认判定](../../output/failure-reachability/bounded-build/decision.json) · [逐轮记录](../../output/failure-reachability/bounded-build/conditional-rounds.tsv) · [边界回归](../../tests/failure_sparse_build.cpp)
+
+##### 三种构建器共用局部工作区
+
+局部编号能缩小任何需要分配全图数组的构建器。为判断收益来自工作区还是传播方式，Direct-Rank、支持修复和子树修复分别使用原图工作区和同一套局部编号。局部配置各自支付有界探查、局部 CSR 建立和原边 ID 回映，全部配置均计入成品编码，公共图读取在计时外。比较复用三图 18 个定向小球源，另有 12 个既定一般确认源负责检查回退。同一物理核上轮换各配置五次，另测分阶段诊断。30 源共 900 项正式计时与 180 项诊断，所有配置逐目标输出同一证书、索引目录和成品字节，1,440 个源级请求位置经原图删边搜索核验 [输入和回执](../../output/failure-reachability/bounded-build/factorial-verification.json) · [逐轮记录](../../output/failure-reachability/bounded-build/factorial-rounds.tsv)
+
+| 构建器 | 18 个定向小球从全图切到局部的加速范围 | 局部端到端耗时相对 Direct-Rank | 局部端到端耗时减 Direct-Rank |
+| --- | ---: | ---: | ---: |
+| Direct-Rank | 16.25–29.75 倍 | 1.000 | 0 |
+| 支持修复 | 28.39–59.39 倍 | 0.950 | −8.27 µs |
+| 子树修复 | 27.88–62.33 倍 | 0.937 | −10.41 µs |
+
+加速和相对耗时均先对同一源的五轮取配对中位数，再汇总源级结果。绝对差直接从同轮相减后汇总，和比值分别计算。原图工作区下 Direct-Rank 对两种修复分别赢 90/90 轮；共用局部前端后仅分别赢 15/90 和 14/90。局部探查成功时，含回映及全局位图的编码占三种方法诊断总时间的中位数约 71%–74%，构建内核的源级中位差仅约 1.2 µs；阶段诊断每源每配置只取一轮。大幅加速可归因于三种构建器共享的工作区缩减。一般确认样本 1 源进入局部、11 源回退；回退组中三个算法的配对比值中位均在约 1.1% 以内，反映在该样本中增加预算探测的端到端成本较小。定向样本用于估计条件收益，连续建表仍以原有工作区复用对照为准 [源级配对](../../output/failure-reachability/bounded-build/factorial-pairs.tsv) · [按图汇总](../../output/failure-reachability/bounded-build/factorial-summary.tsv)
+
+##### 跳数放宽如何改变建表代价
+
+在 Patents、BerkStan、Wiki 的 24 个既定确认源，以及 lateral、forward 各两个宽度的受控分层图上，以 $H=2,4,6$ 比较 Direct-Rank、支持修复和子树修复。三法真正按运行期 $H$ 截断，保存相同的定长成品。原图工作区、共享图读取及内存上限使用相同口径。每配置五轮，阶段诊断在各自独立的子进程中另测。84 个图源跳数组共完成 1,260 项正式计时，三方法逐目标输出相同的有效证书和成品字节。5,040 个请求位置用独立前向删边 BFS 验真，其中 749 个在指定阈值下翻转。24 个实图源在 $H=6$ 的证书指纹与此前归档逐源一致 [理论](failure-reachability-theory.md#替代距离修复按运行期跳数截断) · [冻结输入](../../output/failure-reachability/build-horizon/inputs.json) · [验收](../../output/failure-reachability/build-horizon/verification.json)
+
+| 图 | 源数 | $H=2$ 支持修复多花的时间 | $H=4$ | $H=6$ |
+| --- | ---: | ---: | ---: | ---: |
+| cit-Patents | 8 | 15.49 ms | 14.71 ms | 15.89 ms |
+| web-BerkStan | 8 | 2.21 ms | 2.92 ms | 5.00 ms |
+| wiki-Talk | 8 | 10.54 ms | 146.41 ms | 129.09 ms |
+
+先在同源同轮计算支持修复减 Direct-Rank，再取五轮中位数，表中是各图八个源的中位数。原图工作区内，Direct-Rank 对实图两项修复基线的 360 个配对轮次均领先。$H$ 从 2 到 6 时，19 个源的绝对差扩大，5 个缩小。Wiki 上相对倍数同时可以下降，支持修复与 Direct-Rank 的源级中位时间比从 1.82 降至 1.23 [逐源时间和工作量](../../output/failure-reachability/build-horizon/sources.tsv) · [逐轮数据](../../output/failure-reachability/build-horizon/rounds.tsv)
+
+- 差值扩大最多的是 Wiki 源 51583。可达目标由 5,537 增至 2,354,308，支持修复的受影响点对由 11,071 增至 4,880,101。绝对差由 12.39 ms 增至 196.26 ms。$H=6$ 的独立诊断中，支持修复的修复阶段约 461.5 ms，直接传播约 570.4 ms。支持修复还要支付约 218.2 ms 的 BFS 与替代距离表准备、105.6 ms 的紧边 DAG 构造，实际总建表较慢。因此扫边计数可以描述工作量，阶段总时间还取决于每次访问做的操作及访存
+- 差值收窄最多的是 Patents 源 2691339。可达目标由 53 增至 217，球内出弧由 56 增至 254，差值从 15.29 ms 收窄为 12.50 ms。阶段诊断的原图工作区与初始化约为 Direct-Rank 17.5–17.8 ms、支持修复 29.8–29.9 ms，两种算法的传播或修复阶段均低于 0.21 ms。这组保留毫秒级的绝对成本为主，差值收窄没有足够证据归到新增的弧或点对
+- 受控的 lateral-192 在 $H=2$ 由支持修复领先 2.33 µs，$H=6$ 由 Direct-Rank 领先 42.84 µs，两端各五轮方向一致。固定 $H=6$ 和宽度 192，切换为等长绕路更多的 forward 后，支持修复的受影响点对由 4,032 降到 192，支持修复反超 3.73 µs。宽度 768 的 forward 也有同方向的中位差，但有一个计时轮反向。这组受控变化解释了排名可以翻转。三张实图的既定源没有观察到翻转 [跨跳数汇总](../../output/failure-reachability/build-horizon/summary.tsv)
+
+##### 实验覆盖与证据边界
+
+| 研究问题 | 已完成的覆盖 | 结论适用范围 |
+| --- | --- | --- |
+| 算法是否精确 | 故障区间递推与截断证明，运行期 $H=0\ldots6$ 的三法比较覆盖 17,872,288 个独立删边查询位置。实图实验逐源检查故障证书、成品字节及删边真值 [理论](failure-reachability-theory.md) · [正确性测试](../../tests/) | 固定源、静态有向无权图、单边故障、六跳内布尔判断 |
+| 建表是否更快及何时失利 | 三图 12 源的四种同布局构建对照，六图 60 个正出度源对两种局部修复的 300 个配对轮次。跨 $H$ 对照含 24 个实图源、4 个受控组，共 84 个图源跳数组。实图 360 个配对轮次领先，受控分层图能翻转排名 [同布局对照](../../output/failure-reachability/refinement/mechanism-effects.tsv) · [跨跳数覆盖](../../output/failure-reachability/build-horizon/verification.json) | 同一成品和被测限跳适配的工程比较。全图初始化、传播和编码分别影响结果 |
+| 小球加速属于什么 | 4 图 30 源的三构建器与两工作区消融，共 900 项正式计时。另有相同有序源序列下的六图多源复用控制 [消融](../../output/failure-reachability/bounded-build/factorial-summary.tsv) · [批量复用](../../output/failure-reachability/bounded-build/batch-summary.tsv) | 三种构建器均能从同一局部前端获益。18 个定向小球源衡量条件收益，一般确认的 12 源仅 1 个命中 |
+| 索引空间和热查询如何权衡 | 七图短流 21/21 组、每组 6 方法。较完整的原生索引前沿在 26 个既定单元中有 20 个非支配点，17 个单元五轮均在前沿。记录布局有四格消融、首次访问、访序和原生索引对照 [短流覆盖](../../output/failure-reachability/coverage.tsv) · [空间与热查](../../output/failure-reachability/refinement/space-pareto.tsv) · [原生布局对照](../../output/failure-reachability/inline/peer.tsv) | 这些结果对应各自的基线和请求协议。四图随机留出有 7/8 格可测，Wiki 随机源缺压力流，另报 1 格活跃源诊断 [留出覆盖](../../output/failure-reachability/showcase/cross-coverage.tsv) |
+| 何时能摊回构建成本 | 分开比较原生故障索引、在线算法与离线分组。回本曲线与快照重建给出同负载下的胜负翻转，固定请求量准入规则未通过跨图确认 [实测回本](../../output/failure-reachability/refinement/crossover.tsv) · [重建](../../output/failure-reachability/inline/lifecycle.tsv) · [准入判定](../../output/failure-reachability/selection/window-decision.json) | 回本范围随源、请求组成和快照寿命变化。见证压力流有 24 个前缀因相异请求不足未进入相应长档 [请求覆盖](../../output/failure-reachability/selection/window-inputs.tsv) |
+
+现有证据支持固定源题设中的精确性、同布局构建优势及已测失利条件。主实验、两项最终补测与其复算入口已齐全。不同协议各有清楚的对照集合和样本，四种同布局替代距离对照、所有原生索引和七张图没有做成一个统一全交叉矩阵。已有热查询是单线程批均值，真实故障率、生产尾延迟、动态维护性能和所有图上的最优性需要各自的额外证据
+
+单源替代距离可导出完全相同的阈值区间，因此它适合做同布局构建对照。EVE 使用限跳简单路径上的共有顶点及分层传播，这里针对的是固定源的故障边判定。工作主张是用共有边变化直接构建全部目标的故障阈值记录，并用同输出实验检验代价。DISO 的目标是故障集合下的距离查询，本项目将其作为故障索引背景与实验规模参考。现有实测对照是六跳适配、原生替代表及逐条搜索 [有向 SSRP](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2020.81) · [EVE](https://arxiv.org/abs/2304.12656) · [DISO](https://islab.kaist.ac.kr/chungcw/interJournal_papers/tkde%202021.pdf)
+
+##### 复现入口
+
+以下命令在仓库根目录运行。准备规范图后，按可用物理核替换命令中的 CPU 编号 [数据准备](../workflow/datasets.md)
+
+##### 七图汇总
+
+用发布的冷热逐轮计时重建七图的覆盖、冷启动和热查询总表
+
+~~~sh
+python3 src/failure_reachability/compact_eval.py \
+  --summarize-from output/failure-reachability --output cache/failure-reachability/tables
+~~~
+
+##### 同布局构建与受控分层图
+
+在仓库根目录准备七图规范数据，使用 Python 3.11+ 和支持 C++20 的 GCC。下面给出一套可重建的目录。各 CPU 编号需换为当前允许集合中的独立物理核。实测中三张真实图在不同核上并行，单个源内部始终由一个子进程使用单核，五种方法交错执行。结果表中 round 为 −1 的行为诊断，阶段耗时与带统计的总时间只在这一轮解释。源行的 index_bytes 是所有构建器共用的记录载荷，原生索引组级的空间定义另见空间分析
+
+~~~sh
+work=cache/failure-reachability/mechanism-recheck
+mkdir -p "$work/independent-layered"
+g++ -O3 -std=c++20 -Wall -Wextra -Werror src/failure_reachability/mechanism.cpp -o "$work/mechanism"
+cp "$work/mechanism" "$work/independent-layered/mechanism"
+python3 src/failure_reachability/mechanism.py synthetic --work "$work" --cpu 0
+python3 src/failure_reachability/mechanism.py synthetic --work "$work/independent-layered" --cpu 1
+python3 src/failure_reachability/mechanism.py email-Eu-core --work "$work" --cpu 0
+python3 src/failure_reachability/mechanism.py web-Google --work "$work" --cpu 1
+python3 src/failure_reachability/mechanism.py soc-Pokec --work "$work" --cpu 2
+python3 src/failure_reachability/mechanism.py summarize --work "$work" \
+  --layer-repeat "$work/independent-layered" --out "$work/tables"
+~~~
+
+[完整逐轮结果](../../output/failure-reachability/refinement/mechanism-rounds.tsv) · [两种修复方式的工作量](../../output/failure-reachability/refinement/subtree-work.tsv) · [空间代价](failure-reachability-limitations.md#成品空间与实际查询路径)
+
+##### 工作区消融与跨跳数构建
+
+复算发布表与重新计时分别使用下列命令。重新计时读取同一份冻结源清单，写入独立目录，CPU 编号按机器上可用的不同物理核替换
+
+~~~sh
+src=src/failure_reachability
+work=cache/failure-reachability/local-factorial-recheck
+python3 "$src/local_factorial.py" verify
+python3 "$src/local_factorial.py" run --output "$work/results" --work "$work/work" --cpus 0 1 2
+~~~
+
+发布表可从逐轮记录复算。重新计时需要现有规范图，CPU 编号按可用物理核替换。复制冻结输入会使用同一源顺序、图版本、编译选项和验真序列
+
+~~~sh
+src=src/failure_reachability
+work=cache/failure-reachability/build-horizon-recheck
+python3 "$src/horizon_study.py" verify
+mkdir -p "$work/results"
+cp output/failure-reachability/build-horizon/inputs.json "$work/results/"
+python3 "$src/horizon_study.py" run --out "$work/results" --work "$work/timings" --cpus 0 1 2
+~~~
+
+##### 单源冷建与多源复用
 
 只核对发布数据时，在仓库根目录运行下列命令，可从逐轮记录重新计算主抽样、定向抽样和工作区复用三项结果
 
@@ -341,69 +344,56 @@ python3 "$src/conditional_build.py" run --out "$work/results" --work "$work/cond
 python3 "$src/sparse_batch.py" --manifest "$work/results/inputs.json" --output "$work/results" --work "$work/batch" --cpus 0 1 2
 ~~~
 
-##### 三种构建器共用局部工作区
+##### 索引布局与首次访问
 
-局部编号能缩小任何需要分配全图数组的构建器。为判断收益来自工作区还是传播方式，Direct-Rank、支持修复和子树修复分别使用原图工作区和同一套局部编号。局部配置各自支付有界探查、局部 CSR 建立和原边 ID 回映，全部配置均计入成品编码，公共图读取在计时外。比较复用三图 18 个定向小球源，另有 12 个既定一般确认源负责检查回退。同一物理核上轮换各配置五次，另测分阶段诊断。30 源共 900 项正式计时与 180 项诊断，所有配置逐目标输出同一证书、索引目录和成品字节，1,440 个源级请求位置经原图删边搜索核验 [输入和回执](../../output/failure-reachability/bounded-build/factorial-verification.json) · [逐轮记录](../../output/failure-reachability/bounded-build/factorial-rounds.tsv)
-
-| 构建器 | 18 个定向小球从全图切到局部的加速范围 | 局部端到端耗时相对 Direct-Rank | 局部端到端耗时减 Direct-Rank |
-| --- | ---: | ---: | ---: |
-| Direct-Rank | 16.25–29.75 倍 | 1.000 | 0 |
-| 支持修复 | 28.39–59.39 倍 | 0.950 | −8.27 µs |
-| 子树修复 | 27.88–62.33 倍 | 0.937 | −10.41 µs |
-
-加速和相对耗时均先对同一源的五轮取配对中位数，再汇总源级结果。绝对差直接从同轮相减后汇总，和比值分别计算。原图工作区下 Direct-Rank 对两种修复分别赢 90/90 轮；共用局部前端后仅分别赢 15/90 和 14/90。局部探查成功时，含回映及全局位图的编码占三种方法诊断总时间的中位数约 71%–74%，构建内核的源级中位差仅约 1.2 µs；阶段诊断每源每配置只取一轮。大幅加速可归因于三种构建器共享的工作区缩减。一般确认样本 1 源进入局部、11 源回退；回退组中三个算法的配对比值中位均在约 1.1% 以内，反映在该样本中增加预算探测的端到端成本较小。定向样本用于估计条件收益，连续建表仍以原有工作区复用对照为准 [源级配对](../../output/failure-reachability/bounded-build/factorial-pairs.tsv) · [按图汇总](../../output/failure-reachability/bounded-build/factorial-summary.tsv)
-
-复算发布表与重新计时分别使用下列命令。重新计时读取同一份冻结源清单，写入独立目录，CPU 编号按机器上可用的不同物理核替换
+从发布的逐轮表可直接重算各组的查询时延、空间收益、四格消融及晋级判定。运行下列命令将复算表写入独立目录
 
 ~~~sh
-src=src/failure_reachability
-work=cache/failure-reachability/local-factorial-recheck
-python3 "$src/local_factorial.py" verify
-python3 "$src/local_factorial.py" run --output "$work/results" --work "$work/work" --cpus 0 1 2
+python3 src/failure_reachability/inline_eval.py audit --out cache/failure-reachability/inline/layout-audit
 ~~~
 
-##### 跳数放宽如何改变建表代价
-
-在 Patents、BerkStan、Wiki 的 24 个既定确认源，以及 lateral、forward 各两个宽度的受控分层图上，以 $H=2,4,6$ 比较 Direct-Rank、支持修复和子树修复。三法真正按运行期 $H$ 截断，保存相同的定长成品。原图工作区、共享图读取及内存上限使用相同口径。每配置五轮，阶段诊断在各自独立的子进程中另测。84 个图源跳数组共完成 1,260 项正式计时，三方法逐目标输出相同的有效证书和成品字节。5,040 个请求位置用独立前向删边 BFS 验真，其中 749 个在指定阈值下翻转。24 个实图源在 $H=6$ 的证书指纹与此前归档逐源一致 [理论](failure-reachability-theory.md#替代距离修复按运行期跳数截断) · [冻结输入](../../output/failure-reachability/build-horizon/inputs.json) · [验收](../../output/failure-reachability/build-horizon/verification.json)
-
-| 图 | 源数 | $H=2$ 支持修复多花的时间 | $H=4$ | $H=6$ |
-| --- | ---: | ---: | ---: | ---: |
-| cit-Patents | 8 | 15.49 ms | 14.71 ms | 15.89 ms |
-| web-BerkStan | 8 | 2.21 ms | 2.92 ms | 5.00 ms |
-| wiki-Talk | 8 | 10.54 ms | 146.41 ms | 129.09 ms |
-
-先在同源同轮计算支持修复减 Direct-Rank，再取五轮中位数，表中是各图八个源的中位数。原图工作区内，Direct-Rank 对实图两项修复基线的 360 个配对轮次均领先。$H$ 从 2 到 6 时，19 个源的绝对差扩大，5 个缩小。Wiki 上相对倍数同时可以下降，支持修复与 Direct-Rank 的源级中位时间比从 1.82 降至 1.23 [逐源时间和工作量](../../output/failure-reachability/build-horizon/sources.tsv) · [逐轮数据](../../output/failure-reachability/build-horizon/rounds.tsv)
-
-- 差值扩大最多的是 Wiki 源 51583。可达目标由 5,537 增至 2,354,308，支持修复的受影响点对由 11,071 增至 4,880,101。绝对差由 12.39 ms 增至 196.26 ms。$H=6$ 的独立诊断中，支持修复的修复阶段约 461.5 ms，直接传播约 570.4 ms。支持修复还要支付约 218.2 ms 的 BFS 与替代距离表准备、105.6 ms 的紧边 DAG 构造，实际总建表较慢。因此扫边计数可以描述工作量，阶段总时间还取决于每次访问做的操作及访存
-- 差值收窄最多的是 Patents 源 2691339。可达目标由 53 增至 217，球内出弧由 56 增至 254，差值从 15.29 ms 收窄为 12.50 ms。阶段诊断的原图工作区与初始化约为 Direct-Rank 17.5–17.8 ms、支持修复 29.8–29.9 ms，两种算法的传播或修复阶段均低于 0.21 ms。这组保留毫秒级的绝对成本为主，差值收窄没有足够证据归到新增的弧或点对
-- 受控的 lateral-192 在 $H=2$ 由支持修复领先 2.33 µs，$H=6$ 由 Direct-Rank 领先 42.84 µs，两端各五轮方向一致。固定 $H=6$ 和宽度 192，切换为等长绕路更多的 forward 后，支持修复的受影响点对由 4,032 降到 192，支持修复反超 3.73 µs。宽度 768 的 forward 也有同方向的中位差，但有一个计时轮反向。这组受控变化解释了排名可以翻转。三张实图的既定源没有观察到翻转 [跨跳数汇总](../../output/failure-reachability/build-horizon/summary.tsv)
-
-发布表可从逐轮记录复算。重新计时需要现有规范图，CPU 编号按可用物理核替换。复制冻结输入会使用同一源顺序、图版本、编译选项和验真序列
+公开清单给出规范图指纹、有序源 ID、生成种子、抽样规则及每条流的文件指纹。图按数据准备说明放到相对目录后，可以只生成某个源组的请求和独立删边搜索答案。下面复跑 email 第一组，CPU 号选本机允许的一颗物理核。下列计时写入缓存中的 restored 源组目录。索引大小、规范证书与真值应一致，时钟读数随运行环境变化 [输入清单](../../output/failure-reachability/inline/layout-inputs.json) · [布局复跑入口](../../src/failure_reachability/inline_eval.py)
 
 ~~~sh
+cpu=0
+case_id=email-Eu-core-1
 src=src/failure_reachability
-work=cache/failure-reachability/build-horizon-recheck
-python3 "$src/horizon_study.py" verify
-mkdir -p "$work/results"
-cp output/failure-reachability/build-horizon/inputs.json "$work/results/"
-python3 "$src/horizon_study.py" run --out "$work/results" --work "$work/timings" --cpus 0 1 2
+python3 "$src/inline_eval.py" restore "$case_id" --cpu "$cpu"
+python3 "$src/inline_eval.py" build
+python3 "$src/inline_eval.py" measure "$case_id" --cpu "$cpu"
 ~~~
 
-##### 实验覆盖与证据边界
+下面三个程序分别测九组原生建表试验中的一个单元、在已建索引上首次遍历独立请求，以及独立预测同源四种布局的容量。前两项要求目标 TSV 为新文件。单组首次遍历只适用于有独立自然流与压力流的三个主要源组。用于本轮统计的驱动分别为 inline_build.py、inline_first_pass.py、certificate_profile.py；直接调用底层入口可以从公开清单恢复的同组输入核验单元
 
-| 研究问题 | 已完成的覆盖 | 结论适用范围 |
-| --- | --- | --- |
-| 算法是否精确 | 故障区间递推与截断证明，运行期 $H=0\ldots6$ 的三法比较覆盖 17,872,288 个独立删边查询位置。实图实验逐源检查故障证书、成品字节及删边真值 [理论](failure-reachability-theory.md) · [正确性测试](../../tests/) | 固定源、静态有向无权图、单边故障、六跳内布尔判断 |
-| 建表是否更快及何时失利 | 三图 12 源的四种同布局构建对照，六图 60 个正出度源对两种局部修复的 300 个配对轮次。跨 $H$ 对照含 24 个实图源、4 个受控组，共 84 个图源跳数组。实图 360 个配对轮次领先，受控分层图能翻转排名 [同布局对照](../../output/failure-reachability/refinement/mechanism-effects.tsv) · [跨跳数覆盖](../../output/failure-reachability/build-horizon/verification.json) | 同一成品和被测限跳适配的工程比较。全图初始化、传播和编码分别影响结果 |
-| 小球加速属于什么 | 4 图 30 源的三构建器与两工作区消融，共 900 项正式计时。另有相同有序源序列下的六图多源复用控制 [消融](../../output/failure-reachability/bounded-build/factorial-summary.tsv) · [批量复用](../../output/failure-reachability/bounded-build/batch-summary.tsv) | 三种构建器均能从同一局部前端获益。18 个定向小球源衡量条件收益，一般确认的 12 源仅 1 个命中 |
-| 索引空间和热查询如何权衡 | 七图短流 21/21 组、每组 6 方法。较完整的原生索引前沿在 26 个既定单元中有 20 个非支配点，17 个单元五轮均在前沿。记录布局有四格消融、首次访问、访序和原生索引对照 [短流覆盖](../../output/failure-reachability/coverage.tsv) · [空间与热查](../../output/failure-reachability/refinement/space-pareto.tsv) · [原生布局对照](../../output/failure-reachability/inline/peer.tsv) | 这些结果对应各自的基线和请求协议。四图随机留出有 7/8 格可测，Wiki 随机源缺压力流，另报 1 格活跃源诊断 [留出覆盖](../../output/failure-reachability/showcase/cross-coverage.tsv) |
-| 何时能摊回构建成本 | 分开比较原生故障索引、在线算法与离线分组。回本曲线与快照重建给出同负载下的胜负翻转，固定请求量准入规则未通过跨图确认 [实测回本](../../output/failure-reachability/refinement/crossover.tsv) · [重建](../../output/failure-reachability/inline/lifecycle.tsv) · [准入判定](../../output/failure-reachability/selection/window-decision.json) | 回本范围随源、请求组成和快照寿命变化。见证压力流有 24 个前缀因相异请求不足未进入相应长档 [请求覆盖](../../output/failure-reachability/selection/window-inputs.tsv) |
+~~~sh
+inputs=cache/failure-reachability/inline/restored/email-Eu-core-1
+out=$(mktemp -d)
+edges=dataset/prepared/email-Eu-core.edges
+n=$(python3 -c 'import json; print(json.load(open("dataset/frozen/email-Eu-core.json"))["nodes"])')
+for program in inline_build inline_first_pass certificate_profile; do
+  g++ -O3 -std=c++20 -Wall -Wextra -Werror "$src/$program.cpp" -o "$out/$program"
+done
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_build" "$n" "$edges" "$inputs/sources.txt" "$out/build.tsv"
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/inline_first_pass" "$n" "$edges" "$inputs/sources.txt" \
+  "$inputs/warm.tsv" "$inputs/holdout-natural.tsv" "$inputs/holdout-flip-50.tsv" "$out/first-pass.tsv"
+taskset -c "$cpu" prlimit --as=8589934592 -- "$out/certificate_profile" "$n" "$edges" "$inputs/sources.txt" > "$out/profile.tsv"
+~~~
 
-现有证据支持固定源题设中的精确性、同布局构建优势及已测失利条件。主实验、两项最终补测与其复算入口已齐全。不同协议各有清楚的对照集合和样本，四种同布局替代距离对照、所有原生索引和七张图没有做成一个统一全交叉矩阵。已有热查询是单线程批均值，真实故障率、生产尾延迟、动态维护性能和所有图上的最优性需要各自的额外证据
+##### 长查询流、留出图和匹配故障负载
 
-单源替代距离可导出完全相同的阈值区间，因此它适合做同布局构建对照。EVE 使用限跳简单路径上的共有顶点及分层传播，这里针对的是固定源的故障边判定。工作主张是用共有边变化直接构建全部目标的故障阈值记录，并用同输出实验检验代价。DISO 的目标是故障集合下的距离查询，本项目将其作为故障索引背景与实验规模参考。现有实测对照是六跳适配、原生替代表及逐条搜索 [有向 SSRP](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2020.81) · [EVE](https://arxiv.org/abs/2304.12656) · [DISO](https://islab.kaist.ac.kr/chungcw/interJournal_papers/tkde%202021.pdf)
+以下命令分别测量三图长查询流、四图留出组和匹配故障负载
 
-##### 复跑新源与快照实验
+~~~sh
+python3 src/baselines/esti/fault_filter.py
+python3 src/failure_reachability/break_even.py --cpus 0 1 2 \
+  --output cache/failure-reachability/curves-recheck
+python3 src/failure_reachability/showcase_cross.py \
+  --out cache/failure-reachability/cross-recheck
+python3 src/failure_reachability/showcase_faults.py --cpus 0 1 \
+  --output cache/failure-reachability/effective-recheck
+~~~
+
+##### 新源与快照实验
 
 在 Linux 仓库根目录准备规范图，使用评测随附的有序源 ID、图指纹和生成种子。正式清单中的历史排除项已经固定，复查时可直接复制这份清单。先完成开发图和规则冻结，再运行确认图。下面的 CPU 编号按可用物理核替换 [冻结输入](../../output/failure-reachability/selection/inputs.json) · [构建器规则](../../output/failure-reachability/selection/construction-rule.json) · [建表准入规则](../../output/failure-reachability/selection/window-rule.json)
 
@@ -426,4 +416,4 @@ python3 "$src/selection_run.py" window --work "$work" --part test --shard-window
 python3 "$src/selection_windows.py" assess --work "$work" --out "$work/results"
 ~~~
 
-运行 `python3 src/failure_reachability/selection_verify.py` 可从归档表独立核验选择规则、逐窗成本与结果指纹；加上 `--work` 和已再生的请求目录根路径，还会核对两窗请求文件。复跑以各配置的答案校验、输入指纹和条件覆盖为准。若要严格复核本次选择器，使用随结果冻结的两个规则及其对应开发表。重新计时可能改变开发阈值，需当作另一次完整实验。查询到达规则使用实测配对成本做重放，同一个后窗前缀在不同流量场景间复用。十二键 LRU 的最坏代价是填充许多六跳距离球，Wiki-Talk 占大部分运行时间。当前入口统一采用确认阶段的 LRU 连续前缀计时，整批分组对单例键用双向搜索。归档的开发局部计时来自课程实验中先前运行的逐前缀 LRU 和全距离球分组，冻结的准入线以直接建表和双向搜索的开发计时计算
+运行 `python3 src/failure_reachability/selection_verify.py` 核验选择规则、逐窗成本与归档指纹。用 `--work` 指定复现目录可再核对请求指纹。原始开发轮逐前缀计时，当前入口使用连续前缀 LRU。分组中仅有一个请求的故障键使用双向搜索。准入阈值由开发轮的 Direct-Rank 与双向搜索计时确定

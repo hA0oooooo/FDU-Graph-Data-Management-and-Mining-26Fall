@@ -13,16 +13,9 @@ from tempfile import TemporaryDirectory
 from review_eval import FLAGS, HERE, MEMORY, ROOT, digest, records
 
 BASE = Path("cache/failure-reachability")
-CURVES = BASE / "break-even/curves"
-CROSS = BASE / "showcase/cross"
 WORK = BASE / "inline"
 RESULTS = Path("output/failure-reachability/inline")
-PRIMARY = {"email-Eu-core-1": 873571, "email-Eu-core-2": 873593, "soc-Pokec-1": 873553}
-CASES = {f"{g}-{i}": (g, CURVES/g/f"group-{i}") for g in
-         ("email-Eu-core", "web-Google", "cit-Patents") for i in (1, 2)}
-CASES.update({f"{g}-1": (g, CROSS/g/"group-1") for g in
-              ("soc-Pokec", "web-BerkStan", "soc-LiveJournal1", "wiki-Talk")})
-CASES["wiki-active"] = ("wiki-Talk", CROSS/"wiki-active-support/wiki-Talk/group-1")
+PRIMARY = ("email-Eu-core-1", "email-Eu-core-2", "soc-Pokec-1")
 LAYOUTS = ("fixed", "legacy", "split", "inline", "packed", "inline-packed")
 KEY = ("source", "target", "k", "failed")
 
@@ -46,100 +39,9 @@ def key(row):
     return tuple(int(row[k]) for k in KEY)
 
 
-def flipped(row):
-    return int(row["original"]) <= int(row["k"]) < int(row["deleted"])
-
-
 def launch(cpu, cmd, **kwargs):
     subprocess.run(["taskset", "-c", str(cpu), "prlimit", f"--as={MEMORY}", "--", *cmd],
                    check=True, **kwargs)
-
-
-def fresh_input(case, cpu):
-    graph, group = CASES[case]
-    meta = read_json(Path(f"dataset/frozen/{graph}.json"))
-    target = WORK/"input"/case
-    target.mkdir(parents=True, exist_ok=True)
-    binary = CROSS/"workload"
-    assert digest(binary) == read_json(CROSS/"protocol.json")["binaries"]["workload"]
-    launch(cpu, [binary, str(meta["nodes"]), f"dataset/prepared/{graph}.edges", group/"sources.txt",
-                 "6", str(PRIMARY[case]), target, "generate", "80"])
-    save(target/"fresh.json", dict(source_sha256=digest(group/"sources.txt"), generator=digest(binary),
-         seed=PRIMARY[case], graph_sha256=meta["edges_sha256"],
-         files={name:digest(target/name) for name in ("natural.tsv", "flip-50.tsv")}))
-
-
-def freeze(case):
-    graph, group = CASES[case]
-    work = WORK/"evaluation"/case
-    work.mkdir(parents=True, exist_ok=True)
-    meta = read_json(Path(f"dataset/frozen/{graph}.json"))
-    edges = Path(f"dataset/prepared/{graph}.edges")
-    sources = group/"sources.txt"
-    graph_hash, source_hash = digest(edges), digest(sources)
-    assert graph_hash == meta["edges_sha256"]
-    curves = CURVES in group.parents
-    receipt = read_json((group.parent if curves else group)/"receipt.json")
-    expected = (receipt["groups"][int(case[-1])-1]["source_sha256"] if curves else receipt["sources_sha256"])
-    assert graph_hash == receipt["graph_sha256"] and source_hash == expected
-    files = {}
-    used = set()
-    manifest = dict(case=case, graph=graph, graph_sha256=graph_hash, sources_sha256=source_hash,
-                    sources=len(sources.read_text().split()), profiles={}, unavailable={})
-
-    def register(label, path, expected_hash, fresh=False):
-        assert digest(path) == expected_hash
-        rows = records(path)
-        original_keys = {key(r) for r in rows}
-        prior_overlap = len(original_keys & used)
-        if fresh:
-            chosen, seen = [], set(used)
-            for row in rows:
-                token = key(row)
-                if token not in seen:
-                    seen.add(token)
-                    chosen.append(row)
-            rows = chosen
-        dest = work/(label+".tsv")
-        write(dest, rows)
-        files[label] = dest
-        manifest["profiles"][label] = dict(raw_sha256=expected_hash, sha256=digest(dest),
-            raw_distinct=len(original_keys), raw_overlap_with_earlier=prior_overlap, rows=len(rows),
-            distinct=len({key(r) for r in rows}), flips=sum(map(flipped,rows)))
-        used.update(map(key, rows))
-
-    for label in ("natural", "flip-50"):
-        if curves:
-            cert = read_json(group/(label+".json"))
-            expected_hash = cert["workload_sha256"]
-        else:
-            cert = receipt["profiles"].get(label, {"status":"not-in-cohort"})
-            expected_hash = cert.get("input_sha256")
-        if cert["status"] != "verified":
-            manifest["unavailable"][label] = cert["status"]
-            continue
-        file = (group/"natural-flow/natural-unique.tsv" if label=="natural" else
-                group/("stress-flow/flip-50.tsv" if curves else "pressure-input-exact.tsv"))
-        register(label, file, expected_hash)
-    if case in PRIMARY:
-        fresh = WORK/"input"/case
-        cert = read_json(fresh/"fresh.json")
-        assert (cert["graph_sha256"],cert["source_sha256"],cert["seed"],cert["generator"])==(
-            graph_hash, source_hash, PRIMARY[case], read_json(CROSS/"protocol.json")["binaries"]["workload"])
-        manifest["holdout_seed"] = cert["seed"]
-        for label in ("natural", "flip-50"):
-            name = label+".tsv"
-            register("holdout-"+label, fresh/name, cert["files"][name], fresh=True)
-    warm = group/("stress-flow/natural.tsv" if curves else "warm.tsv")
-    warm_rows = [r for r in records(warm) if key(r) not in used][:256]
-    if not warm_rows:
-        warm_rows = [r for r in records(group/"stress-flow/repeated.tsv") if key(r) not in used][:256]
-    assert warm_rows and not {key(r) for r in warm_rows} & used
-    write(work/"warm.tsv", warm_rows)
-    manifest.update(warm_rows=len(warm_rows), warm_sha256=digest(work/"warm.tsv"),
-                    warm_exact_overlap=0)
-    save(work/"input.json", manifest)
-    return work, meta["nodes"], edges, sources, files
 
 
 def restore(case, cpu):
@@ -220,8 +122,8 @@ def restored_paths(case):
     return work,read_json(Path(f"dataset/frozen/{spec['graph']}.json"))["nodes"],edges,work/"sources.txt",files
 
 
-def run_case(case, cpu, from_release=False):
-    work, nodes, edges, sources, files = restored_paths(case) if from_release else freeze(case)
+def run_case(case, cpu):
+    work, nodes, edges, sources, files = restored_paths(case)
     names = list(files)
     arguments = list(itertools.chain.from_iterable(files.items()))
     for batch in (0, 1):
@@ -237,13 +139,16 @@ def run_case(case, cpu, from_release=False):
          batches={str(i):digest(work/f"batch-{i}.tsv") for i in (0, 1)}))
 
 
-def summarize(output_dir, from_release=False, measurement_root=None, published=None):
+def summarize(output_dir, measurement_root=None, published=None):
     output_dir.mkdir(parents=True, exist_ok=True)
-    base = measurement_root or WORK/("restored" if from_release else "evaluation")
+    base = measurement_root or WORK/"restored"
     measures, scores, mechanisms, verification, gates, effects = [], [], [], [], [], []
     binary = published["binary_sha256"] if published else digest(WORK/"inline-eval")
     support = []
-    for case, (graph, _) in CASES.items():
+    specs = read_json(RESULTS/"layout-inputs.json")["cases"]
+    order = [receipt["case"] for receipt in published["cohorts"]] if published else specs
+    for case in order:
+        graph = specs[case]["graph"]
         work = base/case
         meta = read_json(work/"input.json")
         receipt = read_json(work/"verified.json")
@@ -368,32 +273,26 @@ def audit(output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("build","generate","freeze","measure","restore","summary","audit"))
-    parser.add_argument("case", choices=CASES, nargs="?")
+    parser.add_argument("action", choices=("build","measure","restore","summary","audit"))
+    parser.add_argument("case", choices=read_json(RESULTS/"layout-inputs.json")["cases"], nargs="?")
     parser.add_argument("--cpu", type=int, default=5)
-    parser.add_argument("--restored", action="store_true", help="use regenerated, hash-checked public inputs")
-    parser.add_argument("--out", type=Path, help="directory for derived tables or verified audit output")
+    parser.add_argument("--out", type=Path, help="directory for derived tables")
     args = parser.parse_args()
-    if args.action not in ("build","summary","audit") and args.case is None:
-        parser.error("select a cohort")
+    if args.action in ("restore","measure") and args.case is None:
+        parser.error("select a source group")
     if args.action=="build":
         WORK.mkdir(parents=True,exist_ok=True)
         subprocess.run(["g++", *FLAGS, HERE/"inline_eval.cpp", "-o", WORK/"inline-eval"],check=True)
-    elif args.action=="generate":
-        fresh_input(args.case,args.cpu)
-    elif args.action=="freeze":
-        freeze(args.case)
     elif args.action=="restore":
         restore(args.case,args.cpu)
     elif args.action=="measure":
-        run_case(args.case,args.cpu,args.restored)
-    elif args.action=="audit":
-        destination=args.out or WORK/"layout-audit"
-        if destination.resolve()==RESULTS.resolve():
-            parser.error("select an audit output separate from the published tables")
-        audit(destination)
+        run_case(args.case,args.cpu)
     else:
-        summarize(args.out or RESULTS,args.restored)
+        action = audit if args.action=="audit" else summarize
+        destination = args.out or WORK/f"layout-{args.action}"
+        if destination.resolve()==RESULTS.resolve():
+            parser.error("select a directory separate from the published tables")
+        action(destination)
 
 
 if __name__ == "__main__":

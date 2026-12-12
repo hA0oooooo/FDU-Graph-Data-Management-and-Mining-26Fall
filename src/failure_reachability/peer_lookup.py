@@ -4,37 +4,28 @@ from pathlib import Path
 from statistics import median
 import subprocess
 
-from inline_eval import CASES, RESULTS, WORK, key, launch, read_json, save, write
+from inline_eval import WORK, key, launch, read_json, restored_paths, save, write
 from review_eval import FLAGS, HERE, MEMORY, digest, records
 
 
-def inputs(restored):
-    case="soc-Pokec-1"
-    graph,group=CASES[case]
-    frozen=WORK/("restored" if restored else "evaluation")/case
-    meta=read_json(RESULTS/"layout-inputs.json")["cases"][case]
-    graph_meta=read_json(Path(f"dataset/frozen/{graph}.json"))
-    edges=Path(f"dataset/prepared/{graph}.edges")
-    sources=(frozen if restored else group)/"sources.txt"
-    warm,pressure=frozen/"warm.tsv",frozen/"holdout-flip-50.tsv"
-    assert digest(edges)==meta["graph_sha256"]==graph_meta["edges_sha256"]
-    assert digest(sources)==meta["sources_sha256"] and digest(warm)==meta["warm_sha256"]
-    assert digest(pressure)==meta["profiles"]["holdout-flip-50"]["sha256"]
+def inputs():
+    frozen,nodes,edges,sources,profiles=restored_paths("soc-Pokec-1")
+    graph=read_json(frozen/"input.json")["graph"]
+    warm,pressure=frozen/"warm.tsv",profiles["holdout-flip-50"]
     warm_keys={key(r) for r in records(warm)}
     requests=records(pressure)
     pressure_keys={key(r) for r in requests}
     assert warm_keys.isdisjoint(pressure_keys) and len(pressure_keys)==len(requests)
-    return graph,graph_meta["nodes"],edges,sources,warm,pressure,warm_keys,requests,pressure_keys
+    return graph,nodes,edges,sources,warm,pressure,warm_keys,requests,pressure_keys
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu",type=int,required=True)
-    parser.add_argument("--restored",action="store_true",help="use hash-checked public reconstructed inputs")
-    parser.add_argument("--work",type=Path,default=WORK/"peer")
-    parser.add_argument("--out",type=Path,default=RESULTS)
+    parser.add_argument("--work",type=Path,default=WORK/"peer-recheck")
+    parser.add_argument("--out",type=Path,default=WORK/"peer-recheck/results")
     args=parser.parse_args()
-    graph,nodes,edges,sources,warm,pressure,warm_keys,requests,pressure_keys=inputs(args.restored)
+    graph,nodes,edges,sources,warm,pressure,warm_keys,requests,pressure_keys=inputs()
     base=args.work
     base.mkdir(parents=True,exist_ok=True)
     binary=base/"control"
