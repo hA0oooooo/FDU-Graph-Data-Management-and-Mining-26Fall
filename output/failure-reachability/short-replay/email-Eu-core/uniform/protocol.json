@@ -1,0 +1,68 @@
+{
+  "graph": "email-Eu-core",
+  "graph_sha256": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+  "workload_sha256": "6dc4f7e69cbe2becbbf72f6e71613309caed9709b8d0fbb28a0906119da2197f",
+  "roots": [
+    896,
+    76,
+    667,
+    674,
+    391,
+    989,
+    196,
+    230,
+    542,
+    458,
+    978,
+    465
+  ],
+  "source_seed": 317,
+  "warmup_seed_offset": 15000,
+  "warmup_batches": 12,
+  "compiler": "11.4.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "code": {
+    "src/baselines/esti/fault_filter.inc": "5b1a3ebb11518396de61478d353d32af9fada23444ab4edb231c521db7981d26",
+    "src/baselines/esti/fault_filter.py": "97c01ef979f6c4fac2074546c360502d2f73baa1b3c41aed94cfa6af5815872d",
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/benchmark/common.py": "16810bbf0065cb1bd338b3f082d4983e8dc48600265f598d28e9eee22d229bbc",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/compact_eval.py": "76b7ac0dccfbc28ca749538656977138072540f8f251622bab5b75df574fe8ca",
+    "src/failure_reachability/forward_truth.hpp": "1087cbff5250e05ce0a17351b6f78bf84f8922c35e14efa9fd3a4e04d2bb3bb8",
+    "src/failure_reachability/lifetime.cpp": "f5ab453d2e23aae1a4e93518c0f36e3614ec594c7d5f465e59b7b98e8a29be62",
+    "src/failure_reachability/lifetime.py": "ed7b0b56e1c8f1d485b1d7e55a6c8cf1be46238361557e74474f50f8ab40bd02",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+  },
+  "esti_filter": {
+    "library_sha256": "6cc096666cac135bbcbfec4c02da74e957659c5ac71a800d217d82dd4c9dd1b2",
+    "source_revision": "d893a28de9bf8f407ed24ebefc973f973be1e923"
+  },
+  "edge_id_order": "source-major CSR over normalized directed arcs",
+  "profiles": [
+    "uniform"
+  ],
+  "batches": 12,
+  "batch_size": 86,
+  "balanced_sources": true,
+  "repeats": 5,
+  "memory_cap_bytes": 51539607552,
+  "threads": 1,
+  "replacement_methods": [
+    "direct-rank",
+    "ssrp-separator",
+    "dso-near-tail",
+    "esti-filter",
+    "double-witness",
+    "cached-bfs"
+  ],
+  "binary_sha256": "5267956a741d47613c866a7c0e0912a2a8ca3ce51eb052f198bc81921e258b5d",
+  "base_commit": "3299f2fa47d552c83c2ed5afbe2d7e0604c436ba"
+}

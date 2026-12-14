@@ -1,0 +1,61 @@
+h	width	reference	candidate	ratio	lower99	upper99	wins	n	stable	loo_min	worst	worst_graph	worst_ids	criterion
+6	1	write	joint	0.991627	0.985108	0.997661	24	56	0	0.989340	0.929826	soc-LiveJournal1	1842401	fail
+6	1	tight	joint	1.046188	1.038201	1.053941	43	56	27	1.035639	0.956715	cit-Patents	3185673	fail
+6	1	inplace	joint	1.002097	0.995771	1.007780	33	56	1	1.000441	0.935372	email-Eu-core	992	fail
+6	1	push	joint	1.280240	1.215096	1.338639	53	56	45	1.235843	0.584049	email-Eu-core	992	pass
+6	1	direct	joint	1.539575	1.448763	1.621379	53	56	53	1.519254	0.634843	email-Eu-core	992	pass
+6	1	fused	joint	1.585019	1.463478	1.705728	44	56	43	1.462126	0.656966	email-Eu-core	992	pass
+6	1	staged	joint	1.053982	1.045516	1.061860	48	56	26	1.041581	0.969582	cit-Patents	1939956	diagnostic
+6	1	staged	write	1.066024	1.057405	1.073865	48	56	32	1.053653	0.954429	web-Google	334850	diagnostic
+6	1	staged	tight	1.009835	1.002569	1.016925	34	56	11	1.005801	0.946160	wiki-Talk	137555	diagnostic
+6	1	direct	inplace	1.538010	1.452588	1.614960	53	56	53	1.518021	0.680359	email-Eu-core	992	diagnostic
+6	1	fused	inplace	1.588615	1.473813	1.703652	45	56	44	1.468676	0.698851	email-Eu-core	992	diagnostic
+6	1	direct	write	1.557553	1.471110	1.634915	53	56	53	1.537967	0.687176	email-Eu-core	992	diagnostic
+6	1	inplace	write	1.010142	1.004206	1.015953	43	56	9	1.008245	0.963304	cit-Patents	2477478	diagnostic
+6	1	repair	push	1.127704	1.102533	1.157204	52	56	40	1.112018	0.982041	web-Google	706224	diagnostic
+6	1	interaction	joint	0.981859	0.973517	0.989736	18	56	1	0.978554	0.909537	email-Eu-core	518	diagnostic
+2	1	write	joint	0.999638			24	56	2	0.997274	0.954638	soc-Pokec	1475335	diagnostic
+2	1	tight	joint	1.004089			33	56	5	1.001624	0.955802	wiki-Talk	137555	diagnostic
+2	1	inplace	joint	1.013828			34	56	12	1.002559	0.963192	cit-Patents	2196756	diagnostic
+2	1	push	joint	1.031004			36	56	11	1.007406	0.954390	wiki-Talk	137555	diagnostic
+2	1	direct	joint	1.771151			56	56	56	1.743628	1.257760	email-Eu-core	103	diagnostic
+2	1	fused	joint	1.017086			13	56	9	0.965284	0.904820	cit-Patents	2196756	diagnostic
+2	1	staged	joint	1.007450			32	56	8	1.003686	0.964231	cit-Patents	2196756	diagnostic
+2	1	staged	write	1.007219			31	56	6	1.001940	0.960282	web-Google	872547	diagnostic
+2	1	staged	tight	1.001782			31	56	4	0.998832	0.945674	web-Google	194890	diagnostic
+2	1	direct	inplace	1.745543			56	56	56	1.715238	1.158456	email-Eu-core	889	diagnostic
+2	1	fused	inplace	1.001720			12	56	10	0.961001	0.912308	soc-LiveJournal1	3014623	diagnostic
+2	1	direct	write	1.778269			56	56	56	1.752820	1.274247	email-Eu-core	103	diagnostic
+2	1	inplace	write	1.012855			33	56	10	1.000020	0.940264	wiki-Talk	2164547	diagnostic
+2	1	repair	push	1.011642			42	56	11	1.006889	0.973971	soc-Pokec	346112	diagnostic
+2	1	interaction	joint	0.997774			22	56	3	0.994749	0.946351	email-Eu-core	518	diagnostic
+4	1	write	joint	0.997547			22	56	2	0.996085	0.950897	email-Eu-core	992	diagnostic
+4	1	tight	joint	1.020862			39	56	21	1.015094	0.970016	web-Google	194890	diagnostic
+4	1	inplace	joint	1.005929			39	56	8	1.004744	0.958763	email-Eu-core	992	diagnostic
+4	1	push	joint	1.149292			51	56	39	1.115111	0.583480	email-Eu-core	992	diagnostic
+4	1	direct	joint	1.576645			55	56	55	1.529910	0.607237	email-Eu-core	992	diagnostic
+4	1	fused	joint	1.278532			42	56	35	1.215125	0.657487	email-Eu-core	992	diagnostic
+4	1	staged	joint	1.031875			48	56	27	1.024451	0.971182	web-BerkStan	59570	diagnostic
+4	1	staged	write	1.034790			41	56	27	1.025562	0.970917	cit-Patents	3185673	diagnostic
+4	1	staged	tight	1.010997			40	56	9	1.008493	0.966869	web-BerkStan	653331	diagnostic
+4	1	direct	inplace	1.570032			55	56	55	1.522950	0.633020	email-Eu-core	992	diagnostic
+4	1	fused	inplace	1.268639			42	56	37	1.206735	0.681679	email-Eu-core	992	diagnostic
+4	1	direct	write	1.589878			55	56	55	1.541518	0.639819	email-Eu-core	992	diagnostic
+4	1	inplace	write	1.007742			35	56	10	1.006341	0.955092	soc-LiveJournal1	3014623	diagnostic
+4	1	repair	push	1.044840			49	56	27	1.033611	0.952126	web-Google	194890	diagnostic
+4	1	interaction	joint	0.987995			18	56	1	0.985157	0.926143	wiki-Talk	137555	diagnostic
+6	8	write	joint	0.982128			2	7	0	0.975001	0.931628	soc-LiveJournal1	3014623,770709,2351232,47579,1842401,1326235,3169322,3891372	diagnostic
+6	8	tight	joint	1.069550			7	7	4	1.063121	1.021141	cit-Patents	2397714,3185673,2105459,3436222,1939956,3688807,2477478,2196756	diagnostic
+6	8	inplace	joint	0.983680			2	7	0	0.976255	0.950933	soc-LiveJournal1	3014623,770709,2351232,47579,1842401,1326235,3169322,3891372	diagnostic
+6	8	push	joint	1.390563			7	7	6	1.361866	1.014310	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	direct	joint	1.336269			7	7	7	1.290552	1.164233	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	fused	joint	1.901470			7	7	7	1.797655	1.319025	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	staged	joint	1.055100			7	7	4	1.042856	1.004134	cit-Patents	2397714,3185673,2105459,3436222,1939956,3688807,2477478,2196756	diagnostic
+6	8	staged	write	1.092005			7	7	3	1.085898	1.030365	web-Google	706224,194890,275860,127494,872547,768341,764984,334850	diagnostic
+6	8	staged	tight	0.999839			3	7	0	0.994608	0.957160	soc-LiveJournal1	3014623,770709,2351232,47579,1842401,1326235,3169322,3891372	diagnostic
+6	8	direct	inplace	1.349188			7	7	7	1.307712	1.205048	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	fused	inplace	1.912600			7	7	7	1.816899	1.378058	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	direct	write	1.363427			7	7	7	1.319739	1.184905	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	inplace	write	1.008914			5	7	1	1.005733	0.990593	email-Eu-core	889,103,503,63,933,518,992,184	diagnostic
+6	8	repair	push	1.202380			7	7	7	1.176866	1.084223	wiki-Talk	2164547,79646,265232,30679,137555,1388,85120,73376	diagnostic
+6	8	interaction	joint	0.982620			2	7	0	0.977001	0.949448	web-BerkStan	597574,59570,264720,654826,653331,251845,190675,644126	diagnostic

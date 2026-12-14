@@ -1,0 +1,41 @@
+{
+  "binary_sha256": "f0b915dadee232d2b19ae7fda32b1fed9c6058b95a842ebeda1b0ed3b79de1a8",
+  "cap": 6,
+  "compiler": "11.4.0",
+  "files_sha256": {
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/failure_reachability/demand.hpp": "180fff86e401b02570180ba5387affaf22a331ca6ac0ba23eb447fe5bf076c2d",
+    "src/failure_reachability/reuse_origins.cpp": "df97d3d75cda4f126615a91cfeea5281e83e5cf6cada6a4351c68b694c2b4193"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "inputs_sha256": {
+    "arrival-reuse.tsv": "d29c5f2d6bcd7dbc3d9cde14b36a3b3ae5fb344597eb865f8937d9705f762ae4",
+    "native-first-arrival.tsv": "19fa733a4d8bd8168463e24da132fc43f5baf5f846edfd18e1e7a4a9b6bb6cca",
+    "native-manifest.json": "92a2ed21291f3e3815e0a960a080803fc803bfac52b1e1e60813eb496b796697"
+  },
+  "memory_limit_bytes": 8589934592,
+  "origin": "First writer of each current strict bound after eviction. Classify by request ID, then original target, then k. Root/sub denotes where the proof is read.",
+  "slots_per_source": 4096,
+  "sources_sha256": {
+    "cases.tsv": "481761231e4a9bd3ec0465924bf2249cf2bd2c3d72dcda246980222cf124d6ed",
+    "query.json": "f2150af6d310fc46dffb5a78179568bc9c6cce1b2ae723000b301d4d44b01078",
+    "sources.json": "90f9f5845598d93adb61584ac870fcd8ff5ffa3171b4c253adc6a61319e51170",
+    "streams.tsv": "0c0c2385b159d55ec03b4a524068cdecdedb94acb57d241f19b883262f424445"
+  },
+  "tables_sha256": {
+    "origins-examples.tsv": "27a4c9eacf8b0ce4012033d2f2c80674dcb26bf65b5b08a270c83c949c11c81d",
+    "origins-sources.tsv": "d914f58b3e988a31302e6d3318ff04a35a1900c746ce5fb9d6177fa15ef87d4e",
+    "origins-summary.tsv": "a668f178208b76db5f6cee106fe631c29f824ee9528b0ab5b772edd22bf30b2d",
+    "origins.tsv": "69e4953816da6572df4b3c859f836cc4af6ffc7c755ea5f5fba9c75db49f4f82"
+  },
+  "threads_per_worker": 1,
+  "verification": "Every trace policy and stock Demand checked against frozen answers. Persistent trace checked against stock roots, expansions, scans, hits, shared counts per input and selection.",
+  "workers": 7
+}

@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "fe6441d169f553645f165cafebd60a1a9f2d47d13e269c08389bd636ee62e77c",
+  "cap": 6,
+  "compiler": "11.4.0",
+  "files_sha256": {
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/failure_reachability/arrival_prefix.cpp": "8c21854805088c8c7bcef4a23656dfce81726a77f3deca6f01b4352e464fbec2",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/demand.hpp": "180fff86e401b02570180ba5387affaf22a331ca6ac0ba23eb447fe5bf076c2d",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "inputs_sha256": "92a2ed21291f3e3815e0a960a080803fc803bfac52b1e1e60813eb496b796697",
+  "memory_limit_bytes": 8589934592,
+  "prefixes": [
+    100,
+    500,
+    1000,
+    2000,
+    5000,
+    10000,
+    20000,
+    50000
+  ],
+  "rounds": 5,
+  "rule": "Paired total (build + cumulative query) differences, left minus right. Lead requires >=4 wins and strictly favorable median at two consecutive available checkpoints. Blocks retain unconfirmed leads and reversals.",
+  "schedule": "Cyclic rotation. A fresh build per stream, method and round. One continuous pass including source lookup. All answers checked against the frozen stream after the final checkpoint.",
+  "slots_per_source": 4096,
+  "tables_sha256": {
+    "arrival-prefix-rounds.tsv": "2db6b68c198b434a5c9b377b4920fcb901a33bbe0fd8f48d056cd8137dbff400",
+    "arrival-prefix.tsv": "13dd0a1d8b806fbc33e1e1cb5772ce53b47d5c3db99de51193d662e54069cd8c"
+  },
+  "threads_per_worker": 1,
+  "workers": 13
+}

@@ -1,0 +1,34 @@
+{
+  "compiler": "11.4.0",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "address_limit": 8589934592,
+  "threads": 1,
+  "rounds": 5,
+  "horizon": 6,
+  "input_sha256": "42a6007371ec49638463e8614a77efcf1a1c1854ab56b1dc352cdf7012032a76",
+  "sources": {
+    "src/failure_reachability/repair_ablation.cpp": "ddbe545c3f7712f753043a964f67973903e02c7c5d00874398a9f1a25b0cf340",
+    "src/baselines/failure/fused_repair.hpp": "9c518a9e95d14dc31c1f12e168f9a579cc6c675a89fd84f00e70e060736cf8e7",
+    "src/baselines/failure/support_repair.hpp": "1f6efd49393963d034cf22680a25addf02eda362ec4238927c195fef6d0df100",
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/replacement_layout.hpp": "7300d0ee567afd975451a031e4b31dc9b048b3ff1aa1a22b3e955d7d90cdf270",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/mechanism_input.hpp": "bc21adaedbc87cd8d375e93ead187743cf26ed72d2b77fef910fab2ff816f1f8"
+  },
+  "binary_sha256": "82c0df4348c873e213026c652bd04c006d8c248c62946dfc6ed3ee3d7527f004",
+  "concurrent_jobs": 4,
+  "timing_source_before_removing_trailing_blank_line": {
+    "src/failure_reachability/repair_ablation.cpp": "31c062509131d12f49c15ce71060654de97f4bbbf875926c0304de2bc5c70a49"
+  },
+  "recompiled_binary_sha256": "82c0df4348c873e213026c652bd04c006d8c248c62946dfc6ed3ee3d7527f004",
+  "rounds_sha256": "0a6a4b40b0c9244f25c1e5e6d627569b6575199d82988f29e6ab8e146592ac7f"
+}

@@ -1,4 +1,5 @@
 #include "rank.hpp"
+#include "forward_truth.hpp"
 #include "../baselines/failure/replacement.hpp"
 #include <chrono>
 #include <filesystem>
@@ -148,8 +149,7 @@ std::vector<Batch> workload(const Graph& g, const std::vector<Node>& sources, Pr
         (void)rng();  // Keep the frozen workload's original random stream.
     }
     std::vector<Batch> result;
-    Search truth(g), forward(g);
-    std::array<bool,3> checked_types{};
+    Search bidirectional(g);
     std::vector<size_t> slots(sources.size());
     for (size_t i = 0; i < slots.size(); ++i) slots[i] = i;
     for (int b = 0; b < count; ++b) {
@@ -185,21 +185,17 @@ std::vector<Batch> workload(const Graph& g, const std::vector<Node>& sources, Pr
             const Query q{sources[slot],target,k,u,out.neighbors[edge],edge};
             batch.requests.push_back(q);
         }
+        batch.answers = forward_truth(g,batch.requests);
         for (size_t i=0; i<batch.requests.size(); ++i) {
             const auto& q = batch.requests[i];
-            bool value = truth.run(q,true);
+            bool value = batch.answers[i];
             bool before = tree.distance[q.t]>=0 && tree.distance[q.t]<=q.k;
-            unsigned kind = !before ? 0 : value ? 1 : 2;
-            if (i==0 || !checked_types[kind]) {
-                if (forward.run(q,false)!=value) throw std::runtime_error("forward truth mismatch");
-                ++stats.cross_checked;
-                checked_types[kind]=true;
-            }
+            if (bidirectional.run(q,true)!=value) throw std::runtime_error("forward truth mismatch");
+            ++stats.cross_checked;
             stats.positives += before;
             stats.flips += before && !value;
             stats.path_hits += before && !tree.witness_survives(q.t,q.failed);
             ++stats.hops[q.k/2-1];
-            batch.answers.push_back(value);
         }
         result.push_back(std::move(batch));
     }

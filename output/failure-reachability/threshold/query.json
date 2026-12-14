@@ -1,0 +1,212 @@
+{
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "compiler": "11.4.0",
+  "threads": 1,
+  "workers": 21,
+  "limit_gib": 8,
+  "seed": 61403,
+  "rounds": 5,
+  "binary": "f7add03dd472ad01d2fcdec166f10a536366a11e893aacc7e8001ab559432cf5",
+  "sources": {
+    "src/failure_reachability/threshold_query.cpp": "bbb05ffba0aeeefce14ca054f9a40d44b05b83408394ba892ef7db1568324db9",
+    "src/failure_reachability/change_snapshots.hpp": "03a49f40a9b95008813ab0ae71cf78140964eb2d00a7b13a5a684f3e01222564",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/demand.hpp": "180fff86e401b02570180ba5387affaf22a331ca6ac0ba23eb447fe5bf076c2d",
+    "src/failure_reachability/online_fault_cache.hpp": "eaff4933fad0f46bb5762a6b5aac49bee0354ddbd979d2c09396f8fcd4ecff2e",
+    "src/baselines/failure/subtree.hpp": "cd606b723286656f38844f4a18791b887123f50e985e164dc90c70fc9714293e",
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/failure_reachability/threshold_run.py": "108554e2dbd4064e408c59be24b0c85d96854a0d930b3ed4e0f532a0ba223720",
+    "cache/failure-reachability/threshold/sources.json": "90f9f5845598d93adb61584ac870fcd8ff5ffa3171b4c253adc6a61319e51170"
+  },
+  "tasks": [
+    [
+      "soc-LiveJournal1",
+      0,
+      [
+        "2532849"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      1,
+      [
+        "1978159"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      2,
+      [
+        "2972422"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      3,
+      [
+        "3152680"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      4,
+      [
+        "1297087"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      5,
+      [
+        "3372134"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      6,
+      [
+        "3348825"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      7,
+      [
+        "16580"
+      ]
+    ],
+    [
+      "cit-Patents",
+      0,
+      [
+        "2180325",
+        "1976050",
+        "2375838",
+        "2468435",
+        "3367325",
+        "3730738",
+        "2448049",
+        "2955406"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      0,
+      [
+        "2254065",
+        "247505",
+        "642677"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      1,
+      [
+        "159798",
+        "77964",
+        "630010"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      2,
+      [
+        "96512",
+        "70115"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      0,
+      [
+        "1482311",
+        "342621"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      1,
+      [
+        "726615",
+        "1426084"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      2,
+      [
+        "532529",
+        "327197"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      3,
+      [
+        "866470"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      4,
+      [
+        "911118"
+      ]
+    ],
+    [
+      "web-Google",
+      0,
+      [
+        "711425",
+        "202036",
+        "128637",
+        "268785",
+        "753885",
+        "331713",
+        "317693",
+        "603215"
+      ]
+    ],
+    [
+      "web-BerkStan",
+      0,
+      [
+        "602627",
+        "206304",
+        "160429",
+        "261188",
+        "645737",
+        "248299",
+        "236482",
+        "521735"
+      ]
+    ],
+    [
+      "email-Eu-core",
+      0,
+      [
+        "863",
+        "385",
+        "277",
+        "471",
+        "474",
+        "173",
+        "665",
+        "167"
+      ]
+    ]
+  ],
+  "outputs": {
+    "cases.tsv": "481761231e4a9bd3ec0465924bf2249cf2bd2c3d72dcda246980222cf124d6ed",
+    "query.tsv": "5de15240daf3e6aae6b8236e70dc72dd8fbbd1dc19bc11187ce5279c1eb79bfb"
+  }
+}

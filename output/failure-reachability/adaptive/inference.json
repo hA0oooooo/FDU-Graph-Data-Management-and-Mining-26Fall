@@ -1,0 +1,155 @@
+{
+  "fix4-1": {
+    "ratio": 1.067802,
+    "lower": 0.960999,
+    "upper": 1.190307,
+    "leave_one_out": {
+      "cit-Patents": 1.105163,
+      "email-Eu-core": 0.900184,
+      "soc-LiveJournal1": 1.114025,
+      "soc-Pokec": 1.145247,
+      "web-BerkStan": 1.130326,
+      "web-Google": 1.113141,
+      "wiki-Talk": 0.99113
+    },
+    "graphs": {
+      "cit-Patents": 0.868718,
+      "email-Eu-core": 2.974732,
+      "soc-LiveJournal1": 0.828071,
+      "soc-Pokec": 0.701522,
+      "web-BerkStan": 0.758949,
+      "web-Google": 0.832025,
+      "wiki-Talk": 1.66975
+    }
+  },
+  "fix4-0": {
+    "ratio": 1.060343,
+    "lower": 0.954547,
+    "upper": 1.181925,
+    "leave_one_out": {
+      "cit-Patents": 1.098863,
+      "email-Eu-core": 0.895824,
+      "soc-LiveJournal1": 1.103395,
+      "soc-Pokec": 1.134829,
+      "web-BerkStan": 1.123837,
+      "web-Google": 1.106024,
+      "wiki-Talk": 0.983625
+    },
+    "graphs": {
+      "cit-Patents": 0.855981,
+      "email-Eu-core": 2.916001,
+      "soc-LiveJournal1": 0.835102,
+      "soc-Pokec": 0.705574,
+      "web-BerkStan": 0.748008,
+      "web-Google": 0.82326,
+      "wiki-Talk": 1.663979
+    }
+  },
+  "bare1024": {
+    "ratio": 1.055543,
+    "lower": 1.019983,
+    "upper": 1.094592,
+    "leave_one_out": {
+      "cit-Patents": 1.079418,
+      "email-Eu-core": 1.062028,
+      "soc-LiveJournal1": 1.048644,
+      "soc-Pokec": 1.022522,
+      "web-BerkStan": 1.067186,
+      "web-Google": 1.050311,
+      "wiki-Talk": 1.059612
+    },
+    "graphs": {
+      "cit-Patents": 0.922981,
+      "email-Eu-core": 1.017459,
+      "soc-LiveJournal1": 1.097898,
+      "soc-Pokec": 1.277307,
+      "web-BerkStan": 0.988307,
+      "web-Google": 1.087485,
+      "wiki-Talk": 1.031453
+    }
+  },
+  "bi": {
+    "ratio": 9.621188,
+    "lower": 7.584658,
+    "upper": 12.465381,
+    "leave_one_out": {
+      "cit-Patents": 6.14262,
+      "email-Eu-core": 12.868541,
+      "soc-LiveJournal1": 10.917001,
+      "soc-Pokec": 10.509165,
+      "web-BerkStan": 9.658845,
+      "web-Google": 10.754835,
+      "wiki-Talk": 8.100602
+    },
+    "graphs": {
+      "cit-Patents": 142.062352,
+      "email-Eu-core": 1.680447,
+      "soc-LiveJournal1": 4.507966,
+      "soc-Pokec": 5.664889,
+      "web-BerkStan": 9.398309,
+      "web-Google": 4.93149,
+      "wiki-Talk": 27.008279
+    }
+  },
+  "sparse": {
+    "ratio": 1.791455,
+    "lower": 1.672713,
+    "upper": 1.918571,
+    "leave_one_out": {
+      "cit-Patents": 1.858653,
+      "email-Eu-core": 1.665754,
+      "soc-LiveJournal1": 1.82079,
+      "soc-Pokec": 1.659732,
+      "web-BerkStan": 1.866759,
+      "web-Google": 1.83386,
+      "wiki-Talk": 1.848759
+    },
+    "graphs": {
+      "cit-Patents": 1.436323,
+      "email-Eu-core": 2.771895,
+      "soc-LiveJournal1": 1.625109,
+      "soc-Pokec": 2.832785,
+      "web-BerkStan": 1.399304,
+      "web-Google": 1.556843,
+      "wiki-Talk": 1.483066
+    }
+  },
+  "direct": {
+    "ratio": 65.459499,
+    "lower": 53.330693,
+    "upper": 81.651206,
+    "leave_one_out": {
+      "cit-Patents": 57.453818,
+      "email-Eu-core": 104.700892,
+      "soc-LiveJournal1": 50.936727,
+      "soc-Pokec": 49.113864,
+      "web-BerkStan": 85.557999,
+      "web-Google": 99.410034,
+      "wiki-Talk": 40.235877
+    },
+    "graphs": {
+      "cit-Patents": 143.18429,
+      "email-Eu-core": 3.909367,
+      "soc-LiveJournal1": 294.864502,
+      "soc-Pokec": 366.930763,
+      "web-BerkStan": 13.129404,
+      "web-Google": 5.336142,
+      "wiki-Talk": 1213.746289
+    }
+  },
+  "wiki_stress": [
+    {
+      "source": 784915,
+      "p95": 10780,
+      "dag_p95": 1073,
+      "ratio": 10.0466
+    },
+    {
+      "source": 45938,
+      "p95": 3378,
+      "dag_p95": 887,
+      "ratio": 3.80834
+    }
+  ],
+  "passed": false
+}

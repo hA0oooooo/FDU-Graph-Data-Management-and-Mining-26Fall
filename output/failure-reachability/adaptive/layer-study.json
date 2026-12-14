@@ -1,0 +1,651 @@
+{
+  "candidate": "p412",
+  "choose": {
+    "p411": [
+      [
+        0.5728,
+        3
+      ],
+      [
+        0.70247,
+        5
+      ]
+    ],
+    "p412": [
+      [
+        0.70693,
+        10
+      ],
+      [
+        0.78812,
+        9
+      ]
+    ]
+  },
+  "gate": {
+    "advance": false,
+    "full": 0.668002,
+    "tails": false,
+    "unknown": 0.813002
+  },
+  "protect": {
+    "p412": [
+      [
+        0.69803,
+        9
+      ],
+      [
+        0.79491,
+        9
+      ]
+    ],
+    "p412z": [
+      [
+        0.50132,
+        3
+      ],
+      [
+        0.66085,
+        4
+      ]
+    ],
+    "r412-16": [
+      [
+        0.66344,
+        7
+      ],
+      [
+        0.7491,
+        9
+      ]
+    ],
+    "r412-64": [
+      [
+        0.71344,
+        10
+      ],
+      [
+        0.79174,
+        9
+      ]
+    ]
+  },
+  "sample": {
+    "degree": {
+      "ci": [
+        0.609517,
+        0.709409
+      ],
+      "graphs": {
+        "cit-Patents": 0.5852167055313157,
+        "email-Eu-core": 0.9943132100889818,
+        "soc-LiveJournal1": 0.5994518329545271,
+        "soc-Pokec": 0.3712988028171186,
+        "web-BerkStan": 0.7469931259204576,
+        "web-Google": 0.561715390826571,
+        "wiki-Talk": 0.9654137611028677
+      },
+      "loo": [
+        0.6124305243449866,
+        0.7217001104725512
+      ],
+      "ratio": 0.656332,
+      "without": 0.5591463536011618
+    },
+    "delayed": {
+      "ci": [
+        0.596659,
+        0.679019
+      ],
+      "graphs": {
+        "cit-Patents": 0.5129218407402306,
+        "email-Eu-core": 1.059864436978264,
+        "soc-LiveJournal1": 0.6029612593215267,
+        "soc-Pokec": 0.36814423004873903,
+        "web-BerkStan": 0.7151886655160976,
+        "web-Google": 0.5179552509541487,
+        "wiki-Talk": 0.9516119828935811
+      },
+      "loo": [
+        0.585133856366645,
+        0.6979012043949542
+      ],
+      "ratio": 0.636959,
+      "without": 0.5309019158619936
+    },
+    "front": {
+      "ci": [
+        0.801111,
+        0.917664
+      ],
+      "graphs": {
+        "cit-Patents": 0.9291254333469966,
+        "email-Eu-core": 1.0528439301231445,
+        "soc-LiveJournal1": 0.7236964664608667,
+        "soc-Pokec": 0.5325812399997926,
+        "web-BerkStan": 0.9529803014164383,
+        "web-Google": 0.8221706470683171,
+        "wiki-Talk": 1.1403677300009591
+      },
+      "loo": [
+        0.81608944143956,
+        0.9265046459859233
+      ],
+      "ratio": 0.856044,
+      "without": 0.7755548378018863
+    },
+    "global_fixed": {
+      "ci": [
+        0.818841,
+        1.017557
+      ],
+      "graphs": {
+        "cit-Patents": 0.818459015975747,
+        "email-Eu-core": 2.975728160240954,
+        "soc-LiveJournal1": 0.6043138070013135,
+        "soc-Pokec": 0.37638717385926623,
+        "web-BerkStan": 0.7182279734406494,
+        "web-Google": 0.7140028957146538,
+        "wiki-Talk": 1.8509511927370168
+      },
+      "loo": [
+        0.749103663431977,
+        1.0573083471271234
+      ],
+      "ratio": 0.912264,
+      "without": 0.6251313969929181
+    },
+    "graph": {
+      "ci": [
+        0.622335,
+        0.718016
+      ],
+      "graphs": {
+        "cit-Patents": 0.5975980670800112,
+        "email-Eu-core": 1.1363649156623343,
+        "soc-LiveJournal1": 0.6043138070013135,
+        "soc-Pokec": 0.3768837739737042,
+        "web-BerkStan": 0.7418874137497001,
+        "web-Google": 0.529169649923091,
+        "wiki-Talk": 0.9774996529922327
+      },
+      "loo": [
+        0.6113943870134304,
+        0.7348632177302364
+      ],
+      "ratio": 0.668002,
+      "without": 0.5566246235135176
+    },
+    "p012": {
+      "ci": [
+        0.778037,
+        0.875383
+      ],
+      "graphs": {
+        "cit-Patents": 0.7716944599248771,
+        "email-Eu-core": 0.9672686931146833,
+        "soc-LiveJournal1": 0.7299209929714908,
+        "soc-Pokec": 0.573266114734361,
+        "web-BerkStan": 0.8994672959918776,
+        "web-Google": 0.9390653990524452,
+        "wiki-Talk": 0.9866527705308527
+      },
+      "loo": [
+        0.80084962403016,
+        0.8767026528167825
+      ],
+      "ratio": 0.825079,
+      "without": 0.7711728741318788
+    }
+  },
+  "screen": {
+    "p310": [
+      [
+        0.60695,
+        6
+      ],
+      [
+        0.74713,
+        7
+      ]
+    ],
+    "p340": [
+      [
+        0.5337,
+        7
+      ],
+      [
+        0.6813,
+        7
+      ]
+    ],
+    "p410": [
+      [
+        0.62503,
+        6
+      ],
+      [
+        0.77185,
+        7
+      ]
+    ],
+    "p440": [
+      [
+        0.54184,
+        7
+      ],
+      [
+        0.69254,
+        8
+      ]
+    ]
+  },
+  "start": {
+    "p410": [
+      [
+        0.63807,
+        6
+      ],
+      [
+        0.77051,
+        8
+      ]
+    ],
+    "p411": [
+      [
+        0.69445,
+        6
+      ],
+      [
+        0.84568,
+        10
+      ]
+    ],
+    "p412": [
+      [
+        0.74471,
+        11
+      ],
+      [
+        0.85861,
+        11
+      ]
+    ]
+  },
+  "static": {
+    "cit-Patents/high/0": {
+      "degree": "f5b1",
+      "delayed": "f6b0l",
+      "global_fixed": "f4x0",
+      "graph": "f6b0"
+    },
+    "cit-Patents/high/1": {
+      "degree": "f4b1",
+      "delayed": "f6b0d",
+      "global_fixed": "f2x0",
+      "graph": "f6b0"
+    },
+    "cit-Patents/low/0": {
+      "degree": "f6b0",
+      "delayed": "f6b0l",
+      "global_fixed": "f4x0",
+      "graph": "f6b0"
+    },
+    "cit-Patents/low/1": {
+      "degree": "f6b0",
+      "delayed": "f6b0d",
+      "global_fixed": "f2x0",
+      "graph": "f6b0"
+    },
+    "email-Eu-core/high/0": {
+      "degree": "f1x0",
+      "delayed": "f2x1l",
+      "global_fixed": "f4x0",
+      "graph": "f2x1"
+    },
+    "email-Eu-core/high/1": {
+      "degree": "f1x0",
+      "delayed": "f1x0l",
+      "global_fixed": "f2x0",
+      "graph": "f1x0"
+    },
+    "email-Eu-core/low/0": {
+      "degree": "f2x0",
+      "delayed": "f2x1l",
+      "global_fixed": "f4x0",
+      "graph": "f2x1"
+    },
+    "email-Eu-core/low/1": {
+      "degree": "f2x0",
+      "delayed": "f1x0l",
+      "global_fixed": "f2x0",
+      "graph": "f1x0"
+    },
+    "soc-LiveJournal1/high/0": {
+      "degree": "f5x0",
+      "delayed": "f4x0l",
+      "global_fixed": "f4x0",
+      "graph": "f4x0"
+    },
+    "soc-LiveJournal1/high/1": {
+      "degree": "f3x0",
+      "delayed": "f4x0l",
+      "global_fixed": "f2x0",
+      "graph": "f4x0"
+    },
+    "soc-LiveJournal1/low/0": {
+      "degree": "f6x1",
+      "delayed": "f4x0l",
+      "global_fixed": "f4x0",
+      "graph": "f4x0"
+    },
+    "soc-LiveJournal1/low/1": {
+      "degree": "f3x0",
+      "delayed": "f4x0l",
+      "global_fixed": "f2x0",
+      "graph": "f4x0"
+    },
+    "soc-Pokec/high/0": {
+      "degree": "f4x1",
+      "delayed": "f5x1l",
+      "global_fixed": "f4x0",
+      "graph": "f5x1"
+    },
+    "soc-Pokec/high/1": {
+      "degree": "f2x0",
+      "delayed": "f5x1l",
+      "global_fixed": "f2x0",
+      "graph": "f5x1"
+    },
+    "soc-Pokec/low/0": {
+      "degree": "f6x1",
+      "delayed": "f5x1l",
+      "global_fixed": "f4x0",
+      "graph": "f5x1"
+    },
+    "soc-Pokec/low/1": {
+      "degree": "f5x1",
+      "delayed": "f5x1l",
+      "global_fixed": "f2x0",
+      "graph": "f5x1"
+    },
+    "web-BerkStan/high/0": {
+      "degree": "f4x1",
+      "delayed": "f4x1l",
+      "global_fixed": "f4x0",
+      "graph": "f4x1"
+    },
+    "web-BerkStan/high/1": {
+      "degree": "f3x0",
+      "delayed": "f3x0l",
+      "global_fixed": "f2x0",
+      "graph": "f3x0"
+    },
+    "web-BerkStan/low/0": {
+      "degree": "f4b1",
+      "delayed": "f4x1l",
+      "global_fixed": "f4x0",
+      "graph": "f4x1"
+    },
+    "web-BerkStan/low/1": {
+      "degree": "f3b1",
+      "delayed": "f3x0l",
+      "global_fixed": "f2x0",
+      "graph": "f3x0"
+    },
+    "web-Google/high/0": {
+      "degree": "f5x1",
+      "delayed": "f5x1l",
+      "global_fixed": "f4x0",
+      "graph": "f5x1"
+    },
+    "web-Google/high/1": {
+      "degree": "f4x1",
+      "delayed": "f4x0l",
+      "global_fixed": "f2x0",
+      "graph": "f4x0"
+    },
+    "web-Google/low/0": {
+      "degree": "f5b1",
+      "delayed": "f5x1l",
+      "global_fixed": "f4x0",
+      "graph": "f5x1"
+    },
+    "web-Google/low/1": {
+      "degree": "f4x1",
+      "delayed": "f4x0l",
+      "global_fixed": "f2x0",
+      "graph": "f4x0"
+    },
+    "wiki-Talk/high/0": {
+      "degree": "f5b1",
+      "delayed": "f2b1l",
+      "global_fixed": "f4x0",
+      "graph": "f2b1"
+    },
+    "wiki-Talk/high/1": {
+      "degree": "f0x1",
+      "delayed": "f2b1d",
+      "global_fixed": "f2x0",
+      "graph": "f2b1"
+    },
+    "wiki-Talk/low/0": {
+      "degree": "f2x1",
+      "delayed": "f2b1l",
+      "global_fixed": "f4x0",
+      "graph": "f2b1"
+    },
+    "wiki-Talk/low/1": {
+      "degree": "f2x1",
+      "delayed": "f2b1d",
+      "global_fixed": "f2x0",
+      "graph": "f2b1"
+    }
+  },
+  "unknown": {
+    "degree": {
+      "ci": [
+        0.711921,
+        0.830065
+      ],
+      "graphs": {
+        "cit-Patents": 0.7042466915202953,
+        "email-Eu-core": 0.7537497898441744,
+        "soc-LiveJournal1": 0.7423380544122669,
+        "soc-Pokec": 0.6422630203869744,
+        "web-BerkStan": 0.8879856581544519,
+        "web-Google": 0.8425118921767631,
+        "wiki-Talk": 0.8463269480845591
+      },
+      "loo": [
+        0.7517327625674701,
+        0.793436759863969
+      ],
+      "ratio": 0.769836,
+      "without": 0.7585850677763183
+    },
+    "delayed": {
+      "ci": [
+        0.723643,
+        0.856123
+      ],
+      "graphs": {
+        "cit-Patents": 0.6543532951537574,
+        "email-Eu-core": 0.7719648720294296,
+        "soc-LiveJournal1": 0.8500483471597744,
+        "soc-Pokec": 0.6304285081749447,
+        "web-BerkStan": 0.8831914993531218,
+        "web-Google": 0.8253825086836034,
+        "wiki-Talk": 0.9436495245867855
+      },
+      "loo": [
+        0.7630152899313611,
+        0.8160730846529628
+      ],
+      "ratio": 0.786531,
+      "without": 0.7612378627748206
+    },
+    "front": {
+      "ci": [
+        0.751003,
+        0.894
+      ],
+      "graphs": {
+        "cit-Patents": 0.8417326446303467,
+        "email-Eu-core": 0.706847615375122,
+        "soc-LiveJournal1": 0.855425264550457,
+        "soc-Pokec": 0.7390833858920394,
+        "web-BerkStan": 0.8402083075064688,
+        "web-Google": 1.0041159718988995,
+        "wiki-Talk": 0.8070782660209653
+      },
+      "loo": [
+        0.796366563493493,
+        0.8443503679576881
+      ],
+      "ratio": 0.82318,
+      "without": 0.8520088500368307
+    },
+    "global_fixed": {
+      "ci": [
+        1.146123,
+        1.243506
+      ],
+      "graphs": {
+        "cit-Patents": 1.2849601435817941,
+        "email-Eu-core": 1.0971175944716571,
+        "soc-LiveJournal1": 1.2262132472113454,
+        "soc-Pokec": 1.0988113234946915,
+        "web-BerkStan": 1.2438032113568391,
+        "web-Google": 1.4918310614918218,
+        "wiki-Talk": 0.9819368312051545
+      },
+      "loo": [
+        1.150565105315771,
+        1.2336270424236975
+      ],
+      "ratio": 1.194061,
+      "without": 1.2629030765547276
+    },
+    "graph": {
+      "ci": [
+        0.743849,
+        0.894846
+      ],
+      "graphs": {
+        "cit-Patents": 0.6793008920058586,
+        "email-Eu-core": 0.8377632767585785,
+        "soc-LiveJournal1": 0.8529388127118757,
+        "soc-Pokec": 0.6324448629966433,
+        "web-BerkStan": 0.9012702343469806,
+        "web-Google": 0.8477933108035496,
+        "wiki-Talk": 1.0008591856476607
+      },
+      "loo": [
+        0.7853167201257437,
+        0.8477540939749254
+      ],
+      "ratio": 0.813002,
+      "without": 0.7752281762031179
+    },
+    "p012": {
+      "ci": [
+        0.856598,
+        0.937793
+      ],
+      "graphs": {
+        "cit-Patents": 0.7882901079883172,
+        "email-Eu-core": 0.9909662812154726,
+        "soc-LiveJournal1": 0.9052655711331259,
+        "soc-Pokec": 0.7502122285134126,
+        "web-BerkStan": 0.8921547796304722,
+        "web-Google": 0.9867809170197903,
+        "wiki-Talk": 1.0022388529328239
+      },
+      "loo": [
+        0.8808345495477825,
+        0.9243977013500886
+      ],
+      "ratio": 0.897233,
+      "without": 0.8603228020547032
+    }
+  },
+  "wiki": {
+    "45938": {
+      "dag": [
+        1.0,
+        1.0
+      ],
+      "f2b1": [
+        1.68622,
+        1.78993
+      ],
+      "front": [
+        3.20577,
+        3.27905
+      ],
+      "p412": [
+        1.70391,
+        1.79869
+      ],
+      "p412z": [
+        32.70764,
+        31.73621
+      ],
+      "p912": [
+        1.81006,
+        1.87706
+      ],
+      "r412-16": [
+        2.12197,
+        2.47586
+      ],
+      "r412-64": [
+        1.54004,
+        1.71816
+      ],
+      "sparse": [
+        35.42365,
+        36.33005
+      ]
+    },
+    "784915": {
+      "dag": [
+        1.0,
+        1.0
+      ],
+      "f2b1": [
+        9.82957,
+        11.99814
+      ],
+      "front": [
+        9.03735,
+        10.99803
+      ],
+      "p412": [
+        10.54942,
+        12.97925
+      ],
+      "p412z": [
+        11.86459,
+        13.93889
+      ],
+      "p912": [
+        10.42023,
+        12.40094
+      ],
+      "r412-16": [
+        16.81712,
+        20.2117
+      ],
+      "r412-64": [
+        17.57977,
+        20.35377
+      ],
+      "sparse": [
+        15.58599,
+        18.71773
+      ]
+    }
+  }
+}

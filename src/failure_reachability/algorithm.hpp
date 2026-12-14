@@ -130,7 +130,7 @@ struct Tree {
                     parent[v] = u;
                     link[v] = e;
                     queue.push_back(v);
-                } else if (distance[v] == distance[u]+1 && parent[v] != u) {
+                } else if (distance[v] == distance[u]+1) {
                     alternate[v] = 1;
                 }
             }
@@ -244,12 +244,18 @@ public:
             const auto& adj = g.side[direction];
             next.clear();
             work[direction] = 0;
-            Node from = direction ? q.u : q.v;
-            Node to = direction ? q.v : q.u;
+
             for (Node u : frontier[direction]) {
+                // Incoming CSR stores tails only. Parallel copies are interchangeable
+                // for Boolean reachability, so suppress exactly one matching arc.
+                bool skip_incoming = !direction && u == q.v;
                 for (Edge e = adj.offsets[u]; e < adj.offsets[u+1]; ++e) {
                     Node v = adj.neighbors[e];
-                    if (u == from && v == to) continue;
+                    if (direction && e == q.failed) continue;
+                    if (skip_incoming && v == q.u) {
+                        skip_incoming = false;
+                        continue;
+                    }
                     if (seen[1-direction][v] == epoch) return true;
                     if (seen[direction][v] == epoch) continue;
                     seen[direction][v] = epoch;

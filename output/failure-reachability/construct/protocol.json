@@ -1,0 +1,68 @@
+{
+  "compiler": "11.4.0",
+  "flags": [
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O3"
+  ],
+  "threads": 1,
+  "workers": 24,
+  "limit_gib": 8,
+  "rounds": 5,
+  "seed": 61439,
+  "binary": "2a079f2209f1c4728c353d51bd82fc6a7291d1cc5d4e667df093a7010f52068b",
+  "inputs": "0c87c600d3d318a08b4efd75e413ec0c280a50f6ae31c7f592994a850416dfcb",
+  "sources": {
+    "src/baselines/failure/fused_repair.hpp": "9c518a9e95d14dc31c1f12e168f9a579cc6c675a89fd84f00e70e060736cf8e7",
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/baselines/failure/support_repair.hpp": "1f6efd49393963d034cf22680a25addf02eda362ec4238927c195fef6d0df100",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/construct.hpp": "2c075e1db35fa7a6a8fb5c827804a51eefe24e5e384075728dd93afcf5d38e98",
+    "src/failure_reachability/construct_eval.cpp": "0261da4c7a472ea6ea4e793a33aa348069926e8e6028b2b275a8a4ec83d71c15",
+    "src/failure_reachability/construct_inputs.py": "cda94adb08f8b816435fd29fa4f0b630740966d2bb3f277504196ac763e179d6",
+    "src/failure_reachability/construct_run.py": "cbf83e5ac3fc0449b4887018ac4b951356802aecc6a2fa9243884dccc19d32e7",
+    "src/failure_reachability/construct_stats.hpp": "30c2d60af4d6fcbf39276b55591971842ca2fb97d02879b63137b2e133d91f01",
+    "src/failure_reachability/exit_events.hpp": "0818df4185d2c9bbfefefcd964df28f6743c349b9aeab7ddd3116b2b168d4fdc",
+    "src/failure_reachability/local_mix.hpp": "5ebcbde0b26825e05a26dc129a260cba3ee40c2493d6fc46df56c8ecd72536e7",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/replacement_layout.hpp": "7300d0ee567afd975451a031e4b31dc9b048b3ff1aa1a22b3e955d7d90cdf270",
+    "src/failure_reachability/shared_scan.hpp": "a57908fdc7177b9522136391957738a3d72c12266c0d1afa56263b0439f81b00",
+    "tests/failure_construct.cpp": "cf27ba2bb3c0271b434d9e2e09f9de24e2f61941025a079946c39c8e656c1508",
+    "tests/failure_mix.cpp": "da3c39d104fc2f10d63b8bd60e09832a8d074c49559acacf1ff932d2e8dc5531",
+    "tests/failure_shared.cpp": "1d460927c3eb5069307236086ff557fa7b572c59aed809791aa37aa629e50d8f",
+    "src/failure_reachability/construct_summary.py": "9a4323780c4885e2347a1977bc3c5a126c099a5667b175d50c8ef500016d9a98"
+  },
+  "accepted": {
+    "events": false,
+    "mix": false,
+    "shared": false
+  },
+  "tests": {
+    "construct": {
+      "stdout": "graphs=4198 builds=264474 query_checks=111246408",
+      "hashes": [
+        "ed066c9b6fbc07499a134e06aa178810c7ae440d81359cde518937f6ae6eece3",
+        "0c44d33dbd17785443ebb1db5fb8b0870935c04ae5c27b6552d75da6f7bb55eb"
+      ]
+    },
+    "mix": {
+      "stdout": "",
+      "hashes": [
+        "80df44b59860ea43f04f2ee0c0909122116655daaefd6d24e8de85356f17f28c",
+        "7995817cc2cba2d717bf7b9dda7126d10796484a4f6d980500ccf89a8c48a5f9"
+      ]
+    },
+    "shared": {
+      "stdout": "shared scan: disjoint, merged frontiers, repeats and 500 multigraphs pass",
+      "hashes": [
+        "976eb21fab340bd8697deb19b4365cd4f3ba187157a21e61d3d058ceca34ad29",
+        "5305212c1fa320750101507a11255a546509d4624914b235985340352afd55d0"
+      ]
+    }
+  },
+  "raw": "a20eeeb0188634a5df70bae23e61fc284a5feb89bb9d748a422f5f2d771d55a2"
+}

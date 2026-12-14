@@ -1,0 +1,225 @@
+{
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "compiler": "11.4.0",
+  "threads": 1,
+  "workers": 21,
+  "limit_gib": 8,
+  "seed": 61403,
+  "rounds": 5,
+  "binary": "bcb4429bebe58616b073dcbd9e114ac4ea57a480956ffb0bc166a8cc47b20618",
+  "sources": {
+    "src/failure_reachability/threshold_build.cpp": "4f6478799896652a0f2378f92c83d9ac501b42398c7f7544ccd96864bc3cd1c9",
+    "src/failure_reachability/change_snapshots.hpp": "03a49f40a9b95008813ab0ae71cf78140964eb2d00a7b13a5a684f3e01222564",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/baselines/failure/fused_repair.hpp": "9c518a9e95d14dc31c1f12e168f9a579cc6c675a89fd84f00e70e060736cf8e7",
+    "src/baselines/failure/support_repair.hpp": "1f6efd49393963d034cf22680a25addf02eda362ec4238927c195fef6d0df100",
+    "src/baselines/failure/replacement.hpp": "d36762da0014433459ff36a6f13c1b161e6cdbb66eeac8e83638b2b886009ab3",
+    "src/failure_reachability/replacement_layout.hpp": "7300d0ee567afd975451a031e4b31dc9b048b3ff1aa1a22b3e955d7d90cdf270",
+    "src/baselines/failure/subtree.hpp": "cd606b723286656f38844f4a18791b887123f50e985e164dc90c70fc9714293e",
+    "src/failure_reachability/threshold_run.py": "108554e2dbd4064e408c59be24b0c85d96854a0d930b3ed4e0f532a0ba223720",
+    "cache/failure-reachability/threshold/sources.json": "90f9f5845598d93adb61584ac870fcd8ff5ffa3171b4c253adc6a61319e51170"
+  },
+  "tasks": [
+    [
+      "soc-LiveJournal1",
+      0,
+      [
+        "2532849,1978159,2972422,3152680,1297087,3372134,3348825,16580"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      1,
+      [
+        "2532849"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      2,
+      [
+        "1978159"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      3,
+      [
+        "2972422"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      4,
+      [
+        "3152680"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      5,
+      [
+        "1297087"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      6,
+      [
+        "3372134"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      7,
+      [
+        "3348825"
+      ]
+    ],
+    [
+      "soc-LiveJournal1",
+      8,
+      [
+        "16580"
+      ]
+    ],
+    [
+      "cit-Patents",
+      0,
+      [
+        "2180325,1976050,2375838,2468435,3367325,3730738,2448049,2955406",
+        "2180325",
+        "1976050",
+        "2375838",
+        "2468435",
+        "3367325",
+        "3730738",
+        "2448049",
+        "2955406"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      0,
+      [
+        "2254065,159798,96512,247505,77964,70115,642677,630010",
+        "96512",
+        "70115"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      1,
+      [
+        "2254065",
+        "247505",
+        "642677"
+      ]
+    ],
+    [
+      "wiki-Talk",
+      2,
+      [
+        "159798",
+        "77964",
+        "630010"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      0,
+      [
+        "1482311,726615,532529,866470,911118,342621,1426084,327197",
+        "911118"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      1,
+      [
+        "1482311",
+        "342621"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      2,
+      [
+        "726615",
+        "1426084"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      3,
+      [
+        "532529",
+        "327197"
+      ]
+    ],
+    [
+      "soc-Pokec",
+      4,
+      [
+        "866470"
+      ]
+    ],
+    [
+      "web-Google",
+      0,
+      [
+        "711425,202036,128637,268785,753885,331713,317693,603215",
+        "711425",
+        "202036",
+        "128637",
+        "268785",
+        "753885",
+        "331713",
+        "317693",
+        "603215"
+      ]
+    ],
+    [
+      "web-BerkStan",
+      0,
+      [
+        "602627,206304,160429,261188,645737,248299,236482,521735",
+        "602627",
+        "206304",
+        "160429",
+        "261188",
+        "645737",
+        "248299",
+        "236482",
+        "521735"
+      ]
+    ],
+    [
+      "email-Eu-core",
+      0,
+      [
+        "863,385,277,471,474,173,665,167",
+        "863",
+        "385",
+        "277",
+        "471",
+        "474",
+        "173",
+        "665",
+        "167"
+      ]
+    ]
+  ],
+  "outputs": {
+    "build.tsv": "d38140bf6eee72c0dc5bb5564109932423d75ad0cfad87a42674a0bd838f637b"
+  }
+}

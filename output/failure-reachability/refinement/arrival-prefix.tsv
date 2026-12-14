@@ -1,0 +1,361 @@
+protocol	graph	group	profile	left	right	build_delta_ns	leader	previous_n	first_n	confirm_n	last_n	left_wins	right_wins	first_delta_ns	reversal
+prior-three-graphs	cit-Patents	1	flip-50	direct-rank	dag-bi	-246463682	direct-rank	0	100	500	589	5	0	-246976715	0
+prior-three-graphs	cit-Patents	1	flip-50	direct-rank	reverse	-230257696	direct-rank	0	100	500	589	5	0	-230328344	0
+prior-three-graphs	cit-Patents	1	flip-50	direct-rank	endpoint	-233128575	direct-rank	0	100	500	589	5	0	-233211780	0
+prior-three-graphs	cit-Patents	1	flip-50	direct-rank	adaptive	-235707960	direct-rank	0	100	500	589	5	0	-235800484	0
+prior-three-graphs	cit-Patents	1	flip-50	dag-bi	reverse	13862457	reverse	0	100	500	589	0	5	14320089	0
+prior-three-graphs	cit-Patents	1	flip-50	dag-bi	endpoint	14257555	endpoint	0	100	500	589	1	4	14713782	0
+prior-three-graphs	cit-Patents	1	flip-50	dag-bi	adaptive	10755722	adaptive	0	100	500	589	1	4	11176231	0
+prior-three-graphs	cit-Patents	1	flip-50	reverse	endpoint	395098	unresolved	0	100		589	2	3	393693	0
+prior-three-graphs	cit-Patents	1	flip-50	reverse	adaptive	822435	unresolved	0	100		589	2	3	830982	0
+prior-three-graphs	cit-Patents	1	flip-50	endpoint	adaptive	427337	unresolved	0	100		589	2	3	437289	0
+prior-three-graphs	cit-Patents	1	natural	direct-rank	dag-bi	-240787951	direct-rank	0	100	500	50000	5	0	-240789977	0
+prior-three-graphs	cit-Patents	1	natural	direct-rank	reverse	-230595151	direct-rank	0	100	500	50000	5	0	-230597861	0
+prior-three-graphs	cit-Patents	1	natural	direct-rank	endpoint	-231045214	direct-rank	0	100	500	50000	5	0	-231046725	0
+prior-three-graphs	cit-Patents	1	natural	direct-rank	adaptive	-236190522	direct-rank	0	100	500	50000	5	0	-236191888	0
+prior-three-graphs	cit-Patents	1	natural	dag-bi	reverse	11704383	reverse	0	100	500	50000	0	5	11706296	0
+prior-three-graphs	cit-Patents	1	natural	dag-bi	endpoint	13284071	endpoint	0	100	500	50000	1	4	13284950	0
+prior-three-graphs	cit-Patents	1	natural	dag-bi	adaptive	13299571	adaptive	0	100	500	50000	1	4	13300238	0
+prior-three-graphs	cit-Patents	1	natural	reverse	endpoint	-857808	unresolved	0	100		50000	3	2	-856076	0
+prior-three-graphs	cit-Patents	1	natural	reverse	adaptive	2382707	unresolved	0	100		50000	2	3	2384753	0
+prior-three-graphs	cit-Patents	1	natural	endpoint	adaptive	4094246	adaptive	0	100	500	50000	1	4	4093941	0
+prior-three-graphs	cit-Patents	1	repeated	direct-rank	dag-bi	-246479569	direct-rank	0	100	500	1280	5	0	-246622044	0
+prior-three-graphs	cit-Patents	1	repeated	direct-rank	reverse	-228733282	direct-rank	0	100	500	1280	5	0	-228761653	0
+prior-three-graphs	cit-Patents	1	repeated	direct-rank	endpoint	-236005168	direct-rank	0	100	500	1280	5	0	-236041765	0
+prior-three-graphs	cit-Patents	1	repeated	direct-rank	adaptive	-233189937	direct-rank	0	100	500	1280	5	0	-233220031	0
+prior-three-graphs	cit-Patents	1	repeated	dag-bi	reverse	12137082	reverse	0	100	500	1280	0	5	12235804	0
+prior-three-graphs	cit-Patents	1	repeated	dag-bi	endpoint	11165827	endpoint	0	100	500	1280	0	5	11266251	0
+prior-three-graphs	cit-Patents	1	repeated	dag-bi	adaptive	11174403	adaptive	0	100	500	1280	1	4	11276030	0
+prior-three-graphs	cit-Patents	1	repeated	reverse	endpoint	-971255	unresolved	0	100		1280	3	2	-969553	0
+prior-three-graphs	cit-Patents	1	repeated	reverse	adaptive	-962679	unresolved	0	100		1280	3	2	-959774	0
+prior-three-graphs	cit-Patents	1	repeated	endpoint	adaptive	8576	unresolved	0	100		1280	2	3	9779	0
+prior-three-graphs	cit-Patents	2	flip-50	direct-rank	dag-bi	-237946362	direct-rank	0	100	500	576	5	0	-238626745	0
+prior-three-graphs	cit-Patents	2	flip-50	direct-rank	reverse	-226895244	direct-rank	0	100	500	576	5	0	-226957126	0
+prior-three-graphs	cit-Patents	2	flip-50	direct-rank	endpoint	-225695429	direct-rank	0	100	500	576	5	0	-225750745	0
+prior-three-graphs	cit-Patents	2	flip-50	direct-rank	adaptive	-231671967	direct-rank	0	100	500	576	5	0	-231725366	0
+prior-three-graphs	cit-Patents	2	flip-50	dag-bi	reverse	12713098	reverse	0	100	500	576	0	5	13369605	0
+prior-three-graphs	cit-Patents	2	flip-50	dag-bi	endpoint	14268857	endpoint	0	100	500	576	1	4	14891702	0
+prior-three-graphs	cit-Patents	2	flip-50	dag-bi	adaptive	14383017	adaptive	0	100	500	576	1	4	15046790	0
+prior-three-graphs	cit-Patents	2	flip-50	reverse	endpoint	-545389	unresolved	0	100		576	3	2	-541515	0
+prior-three-graphs	cit-Patents	2	flip-50	reverse	adaptive	1669919	unresolved	0	100		576	2	3	1677185	0
+prior-three-graphs	cit-Patents	2	flip-50	endpoint	adaptive	3177746	adaptive	0	100	500	576	1	4	3173184	0
+prior-three-graphs	cit-Patents	2	natural	direct-rank	dag-bi	-236822677	direct-rank	0	100	500	50000	5	0	-236824624	0
+prior-three-graphs	cit-Patents	2	natural	direct-rank	reverse	-224670166	direct-rank	0	100	500	50000	5	0	-224669677	0
+prior-three-graphs	cit-Patents	2	natural	direct-rank	endpoint	-228970221	direct-rank	0	100	500	50000	5	0	-228971933	0
+prior-three-graphs	cit-Patents	2	natural	direct-rank	adaptive	-232477713	direct-rank	0	100	500	50000	5	0	-232479362	0
+prior-three-graphs	cit-Patents	2	natural	dag-bi	reverse	11937869	reverse	0	100	500	50000	0	5	11938155	0
+prior-three-graphs	cit-Patents	2	natural	dag-bi	endpoint	13959557	endpoint	0	100	500	50000	1	4	13959576	0
+prior-three-graphs	cit-Patents	2	natural	dag-bi	adaptive	13341455	adaptive	0	100	500	50000	1	4	13341914	0
+prior-three-graphs	cit-Patents	2	natural	reverse	endpoint	-821229	unresolved	0	100		50000	3	2	-822801	0
+prior-three-graphs	cit-Patents	2	natural	reverse	adaptive	1307907	unresolved	0	100		50000	2	3	1307036	0
+prior-three-graphs	cit-Patents	2	natural	endpoint	adaptive	2129136	unresolved	0	100		50000	2	3	2129837	0
+prior-three-graphs	cit-Patents	2	repeated	direct-rank	dag-bi	-242022436	direct-rank	0	100	500	1280	5	0	-242322841	0
+prior-three-graphs	cit-Patents	2	repeated	direct-rank	reverse	-227692731	direct-rank	0	100	500	1280	5	0	-227713188	0
+prior-three-graphs	cit-Patents	2	repeated	direct-rank	endpoint	-230797830	direct-rank	0	100	500	1280	5	0	-230812591	0
+prior-three-graphs	cit-Patents	2	repeated	direct-rank	adaptive	-234158453	direct-rank	0	100	500	1280	5	0	-234177442	0
+prior-three-graphs	cit-Patents	2	repeated	dag-bi	reverse	13637064	reverse	0	100	500	1280	0	5	13918455	0
+prior-three-graphs	cit-Patents	2	repeated	dag-bi	endpoint	14514538	endpoint	0	100	500	1280	0	5	14796649	0
+prior-three-graphs	cit-Patents	2	repeated	dag-bi	adaptive	10965893	adaptive	0	100	500	1280	1	4	11266728	0
+prior-three-graphs	cit-Patents	2	repeated	reverse	endpoint	552063	unresolved	0	100		1280	2	3	552943	0
+prior-three-graphs	cit-Patents	2	repeated	reverse	adaptive	611335	unresolved	0	100		1280	2	3	606973	0
+prior-three-graphs	cit-Patents	2	repeated	endpoint	adaptive	-266139	unresolved	0	100		1280	3	2	-271221	0
+prior-three-graphs	email-Eu-core	1	flip-50	direct-rank	dag-bi	1468730	dag-bi	0	100	418	418	0	5	1464546	0
+prior-three-graphs	email-Eu-core	1	flip-50	direct-rank	reverse	1455163	reverse	0	100	418	418	0	5	1454003	0
+prior-three-graphs	email-Eu-core	1	flip-50	direct-rank	endpoint	1121550	endpoint	0	100	418	418	0	5	1119834	0
+prior-three-graphs	email-Eu-core	1	flip-50	direct-rank	adaptive	1124682	adaptive	0	100	418	418	0	5	1123391	0
+prior-three-graphs	email-Eu-core	1	flip-50	dag-bi	reverse	-6833	unresolved	0	100		418	3	2	-847	0
+prior-three-graphs	email-Eu-core	1	flip-50	dag-bi	endpoint	-356907	dag-bi	0	100	418	418	5	0	-354374	0
+prior-three-graphs	email-Eu-core	1	flip-50	dag-bi	adaptive	-348515	dag-bi	0	100	418	418	5	0	-345248	0
+prior-three-graphs	email-Eu-core	1	flip-50	reverse	endpoint	-340972	reverse	0	100	418	418	5	0	-341253	0
+prior-three-graphs	email-Eu-core	1	flip-50	reverse	adaptive	-337927	reverse	0	100	418	418	5	0	-337990	0
+prior-three-graphs	email-Eu-core	1	flip-50	endpoint	adaptive	8392	adaptive	0	100	418	418	1	4	9126	0
+prior-three-graphs	email-Eu-core	1	natural	direct-rank	dag-bi	857973	dag-bi	0	100	500	50000	0	5	858173	0
+prior-three-graphs	email-Eu-core	1	natural	direct-rank	reverse	927070	reverse	0	100	500	50000	0	5	927495	0
+prior-three-graphs	email-Eu-core	1	natural	direct-rank	endpoint	697076	endpoint	0	100	500	50000	0	5	697748	0
+prior-three-graphs	email-Eu-core	1	natural	direct-rank	adaptive	691595	adaptive	0	100	500	50000	0	5	692211	0
+prior-three-graphs	email-Eu-core	1	natural	dag-bi	reverse	21633	reverse	0	100	500	50000	1	4	21496	0
+prior-three-graphs	email-Eu-core	1	natural	dag-bi	endpoint	-175260	dag-bi	0	100	500	50000	5	0	-175015	0
+prior-three-graphs	email-Eu-core	1	natural	dag-bi	adaptive	-179652	dag-bi	0	100	500	50000	5	0	-179414	0
+prior-three-graphs	email-Eu-core	1	natural	reverse	endpoint	-229994	reverse	0	100	500	50000	5	0	-229747	0
+prior-three-graphs	email-Eu-core	1	natural	reverse	adaptive	-248749	reverse	0	100	500	50000	5	0	-248736	0
+prior-three-graphs	email-Eu-core	1	natural	endpoint	adaptive	-5757	endpoint	0	100	500	2000	4	1	-5509	0
+prior-three-graphs	email-Eu-core	1	natural	endpoint	adaptive	-5757	unresolved	2000	5000		50000	3	2	-4266	0
+prior-three-graphs	email-Eu-core	1	repeated	direct-rank	dag-bi	916222	dag-bi	0	100	500	1280	0	5	908215	0
+prior-three-graphs	email-Eu-core	1	repeated	direct-rank	reverse	919982	reverse	0	100	500	1280	0	5	919003	0
+prior-three-graphs	email-Eu-core	1	repeated	direct-rank	endpoint	708637	endpoint	0	100	500	1280	0	5	707907	0
+prior-three-graphs	email-Eu-core	1	repeated	direct-rank	adaptive	719528	adaptive	0	100	500	1280	0	5	718897	0
+prior-three-graphs	email-Eu-core	1	repeated	dag-bi	reverse	3760	unresolved	0	100		100	2	3	10788	0
+prior-three-graphs	email-Eu-core	1	repeated	dag-bi	reverse	3760	reverse	100	500	1000	1280	1	4	37317	0
+prior-three-graphs	email-Eu-core	1	repeated	dag-bi	endpoint	-204920	dag-bi	0	100	500	1280	5	0	-198669	0
+prior-three-graphs	email-Eu-core	1	repeated	dag-bi	adaptive	-190354	dag-bi	0	100	500	1280	5	0	-184140	0
+prior-three-graphs	email-Eu-core	1	repeated	reverse	endpoint	-219963	reverse	0	100	500	1280	5	0	-220200	0
+prior-three-graphs	email-Eu-core	1	repeated	reverse	adaptive	-195038	reverse	0	100	500	1280	5	0	-194980	0
+prior-three-graphs	email-Eu-core	1	repeated	endpoint	adaptive	10891	adaptive	0	100	500	1280	0	5	10990	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	dag-bi	1073115	dag-bi	0	100	500	686	0	5	1071724	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	reverse	1111020	reverse	0	100		100	0	5	992860	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	reverse	1111020	direct-rank	100	500	686	686	5	0	-1626112	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	endpoint	838898	endpoint	0	100		100	0	5	721321	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	endpoint	838898	direct-rank	100	500	686	686	5	0	-1893723	0
+prior-three-graphs	email-Eu-core	2	flip-50	direct-rank	adaptive	840249	adaptive	0	100	500	686	0	5	795083	0
+prior-three-graphs	email-Eu-core	2	flip-50	dag-bi	reverse	37905	dag-bi	0	100	500	686	4	1	-78864	0
+prior-three-graphs	email-Eu-core	2	flip-50	dag-bi	endpoint	-221790	dag-bi	0	100	500	686	5	0	-337840	0
+prior-three-graphs	email-Eu-core	2	flip-50	dag-bi	adaptive	-225468	dag-bi	0	100	500	686	5	0	-267785	0
+prior-three-graphs	email-Eu-core	2	flip-50	reverse	endpoint	-236986	reverse	0	100	500	686	5	0	-239601	0
+prior-three-graphs	email-Eu-core	2	flip-50	reverse	adaptive	-254699	reverse	0	100		100	5	0	-177273	0
+prior-three-graphs	email-Eu-core	2	flip-50	reverse	adaptive	-254699	adaptive	100	500	686	686	0	5	2296748	0
+prior-three-graphs	email-Eu-core	2	flip-50	endpoint	adaptive	-13746	adaptive	0	100	500	686	0	5	60143	0
+prior-three-graphs	email-Eu-core	2	natural	direct-rank	dag-bi	1090605	dag-bi	0	100	500	50000	0	5	1090736	0
+prior-three-graphs	email-Eu-core	2	natural	direct-rank	reverse	1101289	reverse	0	100	500	50000	0	5	1101281	0
+prior-three-graphs	email-Eu-core	2	natural	direct-rank	endpoint	821668	endpoint	0	100	500	50000	0	5	821805	0
+prior-three-graphs	email-Eu-core	2	natural	direct-rank	adaptive	803422	adaptive	0	100	500	50000	0	5	803556	0
+prior-three-graphs	email-Eu-core	2	natural	dag-bi	reverse	16416	unresolved	0	100		50000	2	3	16484	0
+prior-three-graphs	email-Eu-core	2	natural	dag-bi	endpoint	-270256	dag-bi	0	100	500	50000	5	0	-270049	0
+prior-three-graphs	email-Eu-core	2	natural	dag-bi	adaptive	-287183	dag-bi	0	100	500	50000	5	0	-287180	0
+prior-three-graphs	email-Eu-core	2	natural	reverse	endpoint	-286440	reverse	0	100	500	50000	5	0	-286533	0
+prior-three-graphs	email-Eu-core	2	natural	reverse	adaptive	-303599	reverse	0	100	500	50000	5	0	-303664	0
+prior-three-graphs	email-Eu-core	2	natural	endpoint	adaptive	-16927	endpoint	0	100	500	50000	4	1	-17131	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	dag-bi	1198450	dag-bi	0	100	500	1280	0	5	1185407	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	reverse	1210315	reverse	0	100		100	0	5	649665	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	reverse	1210315	direct-rank	100	500	1000	1280	5	0	-1690955	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	endpoint	957366	endpoint	0	100		100	0	5	570984	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	endpoint	957366	direct-rank	100	500	1000	1280	5	0	-1705415	0
+prior-three-graphs	email-Eu-core	2	repeated	direct-rank	adaptive	955137	adaptive	0	100	500	1280	0	5	880443	0
+prior-three-graphs	email-Eu-core	2	repeated	dag-bi	reverse	30746	dag-bi	0	100	500	1280	5	0	-544688	0
+prior-three-graphs	email-Eu-core	2	repeated	dag-bi	endpoint	-320798	dag-bi	0	100	500	1280	5	0	-694903	0
+prior-three-graphs	email-Eu-core	2	repeated	dag-bi	adaptive	-321698	dag-bi	0	100	500	1280	5	0	-383148	0
+prior-three-graphs	email-Eu-core	2	repeated	reverse	endpoint	-397081	reverse	0	100		100	4	1	-205395	0
+prior-three-graphs	email-Eu-core	2	repeated	reverse	endpoint	-397081	unresolved	100	500		500	3	2	-14460	0
+prior-three-graphs	email-Eu-core	2	repeated	reverse	endpoint	-397081	endpoint	500	1000	1280	1280	0	5	373053	0
+prior-three-graphs	email-Eu-core	2	repeated	reverse	adaptive	-349332	adaptive	0	100	500	1280	0	5	164074	0
+prior-three-graphs	email-Eu-core	2	repeated	endpoint	adaptive	-2200	adaptive	0	100	500	1280	0	5	309459	0
+prior-three-graphs	web-Google	1	flip-50	direct-rank	dag-bi	-37021849	direct-rank	0	100	500	1000	5	0	-37267212	0
+prior-three-graphs	web-Google	1	flip-50	direct-rank	reverse	-34329343	direct-rank	0	100	500	1000	5	0	-34417642	0
+prior-three-graphs	web-Google	1	flip-50	direct-rank	endpoint	-34942104	direct-rank	0	100	500	1000	5	0	-35024960	0
+prior-three-graphs	web-Google	1	flip-50	direct-rank	adaptive	-34786458	direct-rank	0	100	500	1000	5	0	-34876936	0
+prior-three-graphs	web-Google	1	flip-50	dag-bi	reverse	2617961	reverse	0	100	500	1000	0	5	2768017	0
+prior-three-graphs	web-Google	1	flip-50	dag-bi	endpoint	1839298	endpoint	0	100	500	1000	0	5	1994134	0
+prior-three-graphs	web-Google	1	flip-50	dag-bi	adaptive	2278158	adaptive	0	100	500	1000	0	5	2439885	0
+prior-three-graphs	web-Google	1	flip-50	reverse	endpoint	-260221	unresolved	0	100		1000	3	2	-261310	0
+prior-three-graphs	web-Google	1	flip-50	reverse	adaptive	-330868	unresolved	0	100		1000	3	2	-328132	0
+prior-three-graphs	web-Google	1	flip-50	endpoint	adaptive	32323	unresolved	0	100		500	2	3	28449	0
+prior-three-graphs	web-Google	1	flip-50	endpoint	adaptive	32323	adaptive	500	1000		1000	1	4	74742	0
+prior-three-graphs	web-Google	1	natural	direct-rank	dag-bi	-39077696	direct-rank	0	100	500	50000	5	0	-39079352	0
+prior-three-graphs	web-Google	1	natural	direct-rank	reverse	-37853663	direct-rank	0	100	500	50000	5	0	-37855338	0
+prior-three-graphs	web-Google	1	natural	direct-rank	endpoint	-36605438	direct-rank	0	100	500	50000	5	0	-36607482	0
+prior-three-graphs	web-Google	1	natural	direct-rank	adaptive	-37377567	direct-rank	0	100	500	50000	5	0	-37379421	0
+prior-three-graphs	web-Google	1	natural	dag-bi	reverse	2176463	reverse	0	100	500	50000	0	5	2176438	0
+prior-three-graphs	web-Google	1	natural	dag-bi	endpoint	2304233	endpoint	0	100	500	50000	1	4	2303723	0
+prior-three-graphs	web-Google	1	natural	dag-bi	adaptive	1852507	adaptive	0	100	500	50000	1	4	1852689	0
+prior-three-graphs	web-Google	1	natural	reverse	endpoint	-474647	unresolved	0	100		50000	3	2	-475075	0
+prior-three-graphs	web-Google	1	natural	reverse	adaptive	-323956	unresolved	0	100		50000	3	2	-323749	0
+prior-three-graphs	web-Google	1	natural	endpoint	adaptive	-21596	unresolved	0	100		50000	3	2	-21835	0
+prior-three-graphs	web-Google	1	repeated	direct-rank	dag-bi	-41177570	direct-rank	0	100	500	1280	5	0	-41327354	0
+prior-three-graphs	web-Google	1	repeated	direct-rank	reverse	-37554282	direct-rank	0	100	500	1280	5	0	-37627717	0
+prior-three-graphs	web-Google	1	repeated	direct-rank	endpoint	-37831769	direct-rank	0	100	500	1280	5	0	-37903292	0
+prior-three-graphs	web-Google	1	repeated	direct-rank	adaptive	-37399259	direct-rank	0	100	500	1280	5	0	-37483516	0
+prior-three-graphs	web-Google	1	repeated	dag-bi	reverse	2334264	reverse	0	100	500	1280	0	5	2405679	0
+prior-three-graphs	web-Google	1	repeated	dag-bi	endpoint	3637569	endpoint	0	100	500	1280	0	5	3726267	0
+prior-three-graphs	web-Google	1	repeated	dag-bi	adaptive	3049010	adaptive	0	100	500	1280	0	5	3131023	0
+prior-three-graphs	web-Google	1	repeated	reverse	endpoint	-277487	unresolved	0	100		1280	3	2	-275575	0
+prior-three-graphs	web-Google	1	repeated	reverse	adaptive	-176289	unresolved	0	100		1000	3	2	-175584	0
+prior-three-graphs	web-Google	1	repeated	reverse	adaptive	-176289	adaptive	1000	1280		1280	0	5	430416	0
+prior-three-graphs	web-Google	1	repeated	endpoint	adaptive	422041	unresolved	0	100		1280	2	3	425129	0
+prior-three-graphs	web-Google	2	flip-50	direct-rank	dag-bi	-37579982	direct-rank	0	100	500	1000	5	0	-37657576	0
+prior-three-graphs	web-Google	2	flip-50	direct-rank	reverse	-34989992	direct-rank	0	100	500	1000	5	0	-35016102	0
+prior-three-graphs	web-Google	2	flip-50	direct-rank	endpoint	-34649493	direct-rank	0	100	500	1000	5	0	-34675540	0
+prior-three-graphs	web-Google	2	flip-50	direct-rank	adaptive	-35551991	direct-rank	0	100	500	1000	5	0	-35582996	0
+prior-three-graphs	web-Google	2	flip-50	dag-bi	reverse	2827690	reverse	0	100	500	1000	0	5	2876835	0
+prior-three-graphs	web-Google	2	flip-50	dag-bi	endpoint	3168189	endpoint	0	100	500	1000	1	4	3217397	0
+prior-three-graphs	web-Google	2	flip-50	dag-bi	adaptive	2339989	adaptive	0	100	500	1000	1	4	2391241	0
+prior-three-graphs	web-Google	2	flip-50	reverse	endpoint	340499	unresolved	0	100		1000	2	3	340562	0
+prior-three-graphs	web-Google	2	flip-50	reverse	adaptive	-487701	unresolved	0	100		1000	3	2	-485594	0
+prior-three-graphs	web-Google	2	flip-50	endpoint	adaptive	-828200	unresolved	0	100		1000	3	2	-826156	0
+prior-three-graphs	web-Google	2	natural	direct-rank	dag-bi	-38300830	direct-rank	0	100	500	50000	5	0	-38302913	0
+prior-three-graphs	web-Google	2	natural	direct-rank	reverse	-35098842	direct-rank	0	100	500	50000	5	0	-35099989	0
+prior-three-graphs	web-Google	2	natural	direct-rank	endpoint	-35318264	direct-rank	0	100	500	50000	5	0	-35318405	0
+prior-three-graphs	web-Google	2	natural	direct-rank	adaptive	-34804109	direct-rank	0	100	500	50000	5	0	-34804200	0
+prior-three-graphs	web-Google	2	natural	dag-bi	reverse	3201988	reverse	0	100	500	50000	0	5	3202924	0
+prior-three-graphs	web-Google	2	natural	dag-bi	endpoint	2845104	endpoint	0	100	500	50000	0	5	2845750	0
+prior-three-graphs	web-Google	2	natural	dag-bi	adaptive	3455804	adaptive	0	100	500	50000	0	5	3455532	0
+prior-three-graphs	web-Google	2	natural	reverse	endpoint	480931	unresolved	0	100		50000	2	3	482972	0
+prior-three-graphs	web-Google	2	natural	reverse	adaptive	539555	adaptive	0	100	500	50000	1	4	540495	0
+prior-three-graphs	web-Google	2	natural	endpoint	adaptive	58624	unresolved	0	100		50000	2	3	57523	0
+prior-three-graphs	web-Google	2	repeated	direct-rank	dag-bi	-38728150	direct-rank	0	100	500	1280	5	0	-38935847	0
+prior-three-graphs	web-Google	2	repeated	direct-rank	reverse	-35507690	direct-rank	0	100	500	1280	5	0	-35593724	0
+prior-three-graphs	web-Google	2	repeated	direct-rank	endpoint	-36222479	direct-rank	0	100	500	1280	5	0	-36304630	0
+prior-three-graphs	web-Google	2	repeated	direct-rank	adaptive	-34915227	direct-rank	0	100	500	1280	5	0	-34985055	0
+prior-three-graphs	web-Google	2	repeated	dag-bi	reverse	3220460	reverse	0	100	500	1280	0	5	3342123	0
+prior-three-graphs	web-Google	2	repeated	dag-bi	endpoint	1990736	endpoint	0	100	500	1280	0	5	2117876	0
+prior-three-graphs	web-Google	2	repeated	dag-bi	adaptive	3708396	adaptive	0	100	500	1280	0	5	3839131	0
+prior-three-graphs	web-Google	2	repeated	reverse	endpoint	-614896	unresolved	0	100		1280	3	2	-615065	0
+prior-three-graphs	web-Google	2	repeated	reverse	adaptive	383346	adaptive	0	100	500	1280	1	4	392646	0
+prior-three-graphs	web-Google	2	repeated	endpoint	adaptive	610143	unresolved	0	100		1280	2	3	613698	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	direct-rank	dag-bi	1587080810	dag-bi	0	96		96	0	5	1587081469	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	direct-rank	reverse	1608438005	reverse	0	96		96	0	5	1608442386	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	direct-rank	endpoint	1613499693	endpoint	0	96		96	0	5	1613504213	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	direct-rank	adaptive	1590834580	adaptive	0	96		96	0	5	1590838790	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	dag-bi	reverse	20687354	reverse	0	96		96	1	4	20691705	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	dag-bi	endpoint	25749042	unresolved	0	96		96	2	3	25753532	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	dag-bi	adaptive	3083929	adaptive	0	96		96	0	5	3088109	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	reverse	endpoint	211414	unresolved	0	96		96	2	3	212045	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	reverse	adaptive	-889374	unresolved	0	96		96	3	2	-889075	0
+four-additional-graphs	soc-LiveJournal1	1	flip-50	endpoint	adaptive	-3061346	unresolved	0	96		96	3	2	-3061951	0
+four-additional-graphs	soc-LiveJournal1	1	natural	direct-rank	dag-bi	1583646617	dag-bi	0	100	500	512	0	5	1583646892	0
+four-additional-graphs	soc-LiveJournal1	1	natural	direct-rank	reverse	1598466677	reverse	0	100	500	512	0	5	1598471783	0
+four-additional-graphs	soc-LiveJournal1	1	natural	direct-rank	endpoint	1606934759	endpoint	0	100	500	512	0	5	1606940291	0
+four-additional-graphs	soc-LiveJournal1	1	natural	direct-rank	adaptive	1590812488	adaptive	0	100	500	512	0	5	1590817739	0
+four-additional-graphs	soc-LiveJournal1	1	natural	dag-bi	reverse	14820060	unresolved	0	100		512	2	3	14824891	0
+four-additional-graphs	soc-LiveJournal1	1	natural	dag-bi	endpoint	23288142	unresolved	0	100		512	2	3	23293399	0
+four-additional-graphs	soc-LiveJournal1	1	natural	dag-bi	adaptive	7165871	adaptive	0	100	500	512	1	4	7170847	0
+four-additional-graphs	soc-LiveJournal1	1	natural	reverse	endpoint	1054352	endpoint	0	100	500	512	1	4	1055235	0
+four-additional-graphs	soc-LiveJournal1	1	natural	reverse	adaptive	-63657	unresolved	0	100		512	3	2	-63383	0
+four-additional-graphs	soc-LiveJournal1	1	natural	endpoint	adaptive	-1669488	unresolved	0	100		512	3	2	-1669814	0
+four-additional-graphs	soc-Pokec	1	flip-50	direct-rank	dag-bi	2550082414	dag-bi	0	100	382	382	0	5	2549814870	0
+four-additional-graphs	soc-Pokec	1	flip-50	direct-rank	reverse	2532305294	reverse	0	100	382	382	0	5	2532152465	0
+four-additional-graphs	soc-Pokec	1	flip-50	direct-rank	endpoint	2622737290	endpoint	0	100	382	382	0	5	2622577735	0
+four-additional-graphs	soc-Pokec	1	flip-50	direct-rank	adaptive	2597130515	adaptive	0	100	382	382	0	5	2597059725	0
+four-additional-graphs	soc-Pokec	1	flip-50	dag-bi	reverse	-15294560	dag-bi	0	100	382	382	4	1	-15204189	0
+four-additional-graphs	soc-Pokec	1	flip-50	dag-bi	endpoint	45101177	endpoint	0	100	382	382	1	4	45189006	0
+four-additional-graphs	soc-Pokec	1	flip-50	dag-bi	adaptive	-28494753	unresolved	0	100		382	3	2	-28323914	0
+four-additional-graphs	soc-Pokec	1	flip-50	reverse	endpoint	48200682	endpoint	0	100	382	382	0	5	48206702	0
+four-additional-graphs	soc-Pokec	1	flip-50	reverse	adaptive	12161885	unresolved	0	100		382	2	3	12243177	0
+four-additional-graphs	soc-Pokec	1	flip-50	endpoint	adaptive	-28982552	endpoint	0	100	382	382	4	1	-28898841	0
+four-additional-graphs	soc-Pokec	1	natural	direct-rank	dag-bi	2504943189	dag-bi	0	100	500	1000	0	5	2504938273	0
+four-additional-graphs	soc-Pokec	1	natural	direct-rank	reverse	2483875938	reverse	0	100	500	1000	0	5	2483871213	0
+four-additional-graphs	soc-Pokec	1	natural	direct-rank	endpoint	2584935752	endpoint	0	100	500	1000	0	5	2584931979	0
+four-additional-graphs	soc-Pokec	1	natural	direct-rank	adaptive	2555908348	adaptive	0	100	500	1000	0	5	2555905184	0
+four-additional-graphs	soc-Pokec	1	natural	dag-bi	reverse	18380049	unresolved	0	100		1000	2	3	18379025	0
+four-additional-graphs	soc-Pokec	1	natural	dag-bi	endpoint	17856936	endpoint	0	100	500	1000	0	5	17856168	0
+four-additional-graphs	soc-Pokec	1	natural	dag-bi	adaptive	17196410	adaptive	0	100	500	1000	0	5	17197071	0
+four-additional-graphs	soc-Pokec	1	natural	reverse	endpoint	36415247	unresolved	0	100		1000	2	3	36416274	0
+four-additional-graphs	soc-Pokec	1	natural	reverse	adaptive	34065373	unresolved	0	100		1000	2	3	34066747	0
+four-additional-graphs	soc-Pokec	1	natural	endpoint	adaptive	-2349874	unresolved	0	100		1000	3	2	-2349527	0
+four-additional-graphs	web-BerkStan	1	flip-50	direct-rank	dag-bi	-6026478	direct-rank	0	100	312	312	5	0	-6126845	0
+four-additional-graphs	web-BerkStan	1	flip-50	direct-rank	reverse	-3857282	direct-rank	0	100	312	312	5	0	-3962486	0
+four-additional-graphs	web-BerkStan	1	flip-50	direct-rank	endpoint	-3867550	direct-rank	0	100	312	312	5	0	-3966476	0
+four-additional-graphs	web-BerkStan	1	flip-50	direct-rank	adaptive	-4451079	direct-rank	0	100	312	312	5	0	-4558227	0
+four-additional-graphs	web-BerkStan	1	flip-50	dag-bi	reverse	2226349	reverse	0	100	312	312	0	5	2221973	0
+four-additional-graphs	web-BerkStan	1	flip-50	dag-bi	endpoint	2158928	endpoint	0	100	312	312	0	5	2160369	0
+four-additional-graphs	web-BerkStan	1	flip-50	dag-bi	adaptive	1656805	adaptive	0	100	312	312	0	5	1653951	0
+four-additional-graphs	web-BerkStan	1	flip-50	reverse	endpoint	-10268	unresolved	0	100		312	3	2	-3990	0
+four-additional-graphs	web-BerkStan	1	flip-50	reverse	adaptive	-628102	reverse	0	100	312	312	4	1	-626647	0
+four-additional-graphs	web-BerkStan	1	flip-50	endpoint	adaptive	-316934	endpoint	0	100	312	312	4	1	-319755	0
+four-additional-graphs	web-BerkStan	1	natural	direct-rank	dag-bi	-5824316	direct-rank	0	100	500	1000	5	0	-5825357	0
+four-additional-graphs	web-BerkStan	1	natural	direct-rank	reverse	-4080527	direct-rank	0	100	500	1000	5	0	-4080873	0
+four-additional-graphs	web-BerkStan	1	natural	direct-rank	endpoint	-3874944	direct-rank	0	100	500	1000	5	0	-3876347	0
+four-additional-graphs	web-BerkStan	1	natural	direct-rank	adaptive	-3855688	direct-rank	0	100	500	1000	5	0	-3856935	0
+four-additional-graphs	web-BerkStan	1	natural	dag-bi	reverse	1682854	reverse	0	100	500	1000	0	5	1683293	0
+four-additional-graphs	web-BerkStan	1	natural	dag-bi	endpoint	1900694	endpoint	0	100	500	1000	0	5	1900576	0
+four-additional-graphs	web-BerkStan	1	natural	dag-bi	adaptive	1832867	adaptive	0	100	500	1000	0	5	1833249	0
+four-additional-graphs	web-BerkStan	1	natural	reverse	endpoint	-113823	unresolved	0	100		1000	3	2	-113766	0
+four-additional-graphs	web-BerkStan	1	natural	reverse	adaptive	6343	unresolved	0	100		1000	2	3	6181	0
+four-additional-graphs	web-BerkStan	1	natural	endpoint	adaptive	72409	adaptive	0	100	500	1000	1	4	72558	0
+four-additional-graphs	wiki-Talk	1	natural	direct-rank	dag-bi	-36420144	direct-rank	0	100	500	1000	5	0	-36422565	0
+four-additional-graphs	wiki-Talk	1	natural	direct-rank	reverse	-29094275	direct-rank	0	100	500	1000	5	0	-29096185	0
+four-additional-graphs	wiki-Talk	1	natural	direct-rank	endpoint	-29372767	direct-rank	0	100	500	1000	5	0	-29374594	0
+four-additional-graphs	wiki-Talk	1	natural	direct-rank	adaptive	-28523642	direct-rank	0	100	500	1000	5	0	-28525500	0
+four-additional-graphs	wiki-Talk	1	natural	dag-bi	reverse	6259373	reverse	0	100	500	1000	0	5	6259751	0
+four-additional-graphs	wiki-Talk	1	natural	dag-bi	endpoint	6863879	endpoint	0	100	500	1000	0	5	6864034	0
+four-additional-graphs	wiki-Talk	1	natural	dag-bi	adaptive	7085769	adaptive	0	100	500	1000	0	5	7086172	0
+four-additional-graphs	wiki-Talk	1	natural	reverse	endpoint	579994	unresolved	0	100		1000	2	3	580632	0
+four-additional-graphs	wiki-Talk	1	natural	reverse	adaptive	372199	adaptive	0	100	500	1000	1	4	372199	0
+four-additional-graphs	wiki-Talk	1	natural	endpoint	adaptive	1032623	adaptive	0	100	500	1000	1	4	1033031	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	direct-rank	dag-bi	942813325	dag-bi	0	100	192	192	0	5	942792890	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	direct-rank	reverse	951488161	reverse	0	100	192	192	0	5	915010949	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	direct-rank	endpoint	911237760	endpoint	0	100	192	192	0	5	873709134	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	direct-rank	adaptive	908558408	adaptive	0	100	192	192	0	5	903194136	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	dag-bi	reverse	16568703	dag-bi	0	100	192	192	5	0	-23197887	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	dag-bi	endpoint	6859794	dag-bi	0	100	192	192	4	1	-29198304	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	dag-bi	adaptive	6422632	unresolved	0	100		192	2	3	533244	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	reverse	endpoint	457808	unresolved	0	100		192	2	3	439429	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	reverse	adaptive	-10146071	adaptive	0	100	192	192	1	4	23731131	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	endpoint	adaptive	-2679352	unresolved	0	100		100	2	3	29485002	0
+wiki-active-sensitivity	wiki-Talk	1	flip-50	endpoint	adaptive	-2679352	adaptive	100	192		192	0	5	58047488	0
+matched-original-order	email-Eu-core	1	flip-0	direct-rank	dag-bi	915927	dag-bi	0	100	500	7168	0	5	916157	0
+matched-original-order	email-Eu-core	1	flip-0	direct-rank	reverse	916679	reverse	0	100	500	7168	0	5	916908	0
+matched-original-order	email-Eu-core	1	flip-0	direct-rank	endpoint	688433	endpoint	0	100	500	7168	0	5	688914	0
+matched-original-order	email-Eu-core	1	flip-0	direct-rank	adaptive	688178	adaptive	0	100	500	7168	0	5	688607	0
+matched-original-order	email-Eu-core	1	flip-0	dag-bi	reverse	15451	unresolved	0	100		7168	2	3	15397	0
+matched-original-order	email-Eu-core	1	flip-0	dag-bi	endpoint	-221296	dag-bi	0	100	500	7168	5	0	-221049	0
+matched-original-order	email-Eu-core	1	flip-0	dag-bi	adaptive	-227083	dag-bi	0	100	500	7168	5	0	-226334	0
+matched-original-order	email-Eu-core	1	flip-0	reverse	endpoint	-223982	reverse	0	100	500	7168	5	0	-223520	0
+matched-original-order	email-Eu-core	1	flip-0	reverse	adaptive	-215856	reverse	0	100	500	7168	5	0	-215865	0
+matched-original-order	email-Eu-core	1	flip-0	endpoint	adaptive	-149	unresolved	0	100		2000	3	2	-57	0
+matched-original-order	email-Eu-core	1	flip-0	endpoint	adaptive	-149	adaptive	2000	5000	7168	7168	1	4	1882	0
+matched-original-order	email-Eu-core	1	flip-50	direct-rank	dag-bi	836348	dag-bi	0	100	500	7168	0	5	834204	0
+matched-original-order	email-Eu-core	1	flip-50	direct-rank	reverse	888722	reverse	0	100	500	7168	0	5	887167	0
+matched-original-order	email-Eu-core	1	flip-50	direct-rank	endpoint	613730	endpoint	0	100	500	7168	0	5	611973	0
+matched-original-order	email-Eu-core	1	flip-50	direct-rank	adaptive	621393	adaptive	0	100	500	7168	0	5	620426	0
+matched-original-order	email-Eu-core	1	flip-50	dag-bi	reverse	34226	reverse	0	100	500	7168	0	5	34691	0
+matched-original-order	email-Eu-core	1	flip-50	dag-bi	endpoint	-215787	dag-bi	0	100	500	7168	5	0	-215563	0
+matched-original-order	email-Eu-core	1	flip-50	dag-bi	adaptive	-207980	dag-bi	0	100	500	7168	5	0	-207768	0
+matched-original-order	email-Eu-core	1	flip-50	reverse	endpoint	-257729	reverse	0	100	500	7168	5	0	-257653	0
+matched-original-order	email-Eu-core	1	flip-50	reverse	adaptive	-248419	reverse	0	100	500	7168	5	0	-248580	0
+matched-original-order	email-Eu-core	1	flip-50	endpoint	adaptive	8211	adaptive	0	100	500	7168	0	5	8323	0
+matched-original-order	email-Eu-core	2	flip-0	direct-rank	dag-bi	1060089	dag-bi	0	100	500	7700	0	5	1060556	0
+matched-original-order	email-Eu-core	2	flip-0	direct-rank	reverse	1056473	reverse	0	100	500	7700	0	5	1056858	0
+matched-original-order	email-Eu-core	2	flip-0	direct-rank	endpoint	787357	endpoint	0	100	500	7700	0	5	787576	0
+matched-original-order	email-Eu-core	2	flip-0	direct-rank	adaptive	839411	adaptive	0	100	500	7700	0	5	840012	0
+matched-original-order	email-Eu-core	2	flip-0	dag-bi	reverse	33743	unresolved	0	100		2000	2	3	33444	0
+matched-original-order	email-Eu-core	2	flip-0	dag-bi	reverse	33743	reverse	2000	5000	7700	7700	1	4	13228	0
+matched-original-order	email-Eu-core	2	flip-0	dag-bi	endpoint	-240592	dag-bi	0	100	500	7700	4	1	-239798	0
+matched-original-order	email-Eu-core	2	flip-0	dag-bi	adaptive	-227621	dag-bi	0	100	500	7700	4	1	-227094	0
+matched-original-order	email-Eu-core	2	flip-0	reverse	endpoint	-236644	reverse	0	100	500	7700	4	1	-236328	0
+matched-original-order	email-Eu-core	2	flip-0	reverse	adaptive	-227628	reverse	0	100	500	7700	4	1	-227710	0
+matched-original-order	email-Eu-core	2	flip-0	endpoint	adaptive	12971	unresolved	0	100		7700	2	3	12704	0
+matched-original-order	email-Eu-core	2	flip-50	direct-rank	dag-bi	1044127	dag-bi	0	100	500	7700	0	5	1042199	0
+matched-original-order	email-Eu-core	2	flip-50	direct-rank	reverse	1088637	reverse	0	100	500	7700	0	5	1086974	0
+matched-original-order	email-Eu-core	2	flip-50	direct-rank	endpoint	790628	endpoint	0	100	500	7700	0	5	789361	0
+matched-original-order	email-Eu-core	2	flip-50	direct-rank	adaptive	765022	adaptive	0	100	500	7700	0	5	764293	0
+matched-original-order	email-Eu-core	2	flip-50	dag-bi	reverse	71428	reverse	0	100	500	7700	1	4	72430	0
+matched-original-order	email-Eu-core	2	flip-50	dag-bi	endpoint	-238097	dag-bi	0	100	500	7700	5	0	-237040	0
+matched-original-order	email-Eu-core	2	flip-50	dag-bi	adaptive	-199866	dag-bi	0	100	500	7700	5	0	-197987	0
+matched-original-order	email-Eu-core	2	flip-50	reverse	endpoint	-256616	reverse	0	100	500	7700	5	0	-256658	0
+matched-original-order	email-Eu-core	2	flip-50	reverse	adaptive	-271294	reverse	0	100	500	7700	5	0	-270417	0
+matched-original-order	email-Eu-core	2	flip-50	endpoint	adaptive	4837	unresolved	0	100		7700	2	3	4729	0
+matched-original-order	web-Google	1	flip-0	direct-rank	dag-bi	-42746003	direct-rank	0	100	500	10000	5	0	-42790074	0
+matched-original-order	web-Google	1	flip-0	direct-rank	reverse	-39294574	direct-rank	0	100	500	10000	5	0	-39324560	0
+matched-original-order	web-Google	1	flip-0	direct-rank	endpoint	-41629762	direct-rank	0	100	500	10000	5	0	-41655429	0
+matched-original-order	web-Google	1	flip-0	direct-rank	adaptive	-42670711	direct-rank	0	100	500	10000	5	0	-42702227	0
+matched-original-order	web-Google	1	flip-0	dag-bi	reverse	2818546	reverse	0	100	500	10000	0	5	2826300	0
+matched-original-order	web-Google	1	flip-0	dag-bi	endpoint	1116241	unresolved	0	100		10000	2	3	1134645	0
+matched-original-order	web-Google	1	flip-0	dag-bi	adaptive	-1196118	unresolved	0	100		10000	3	2	-1190464	0
+matched-original-order	web-Google	1	flip-0	reverse	endpoint	-2701484	reverse	0	100	500	10000	5	0	-2700570	0
+matched-original-order	web-Google	1	flip-0	reverse	adaptive	-3759136	reverse	0	100	500	10000	5	0	-3768067	0
+matched-original-order	web-Google	1	flip-0	endpoint	adaptive	-853474	endpoint	0	100	500	10000	4	1	-857133	0
+matched-original-order	web-Google	1	flip-50	direct-rank	dag-bi	-37615264	direct-rank	0	100	500	10000	5	0	-38446963	0
+matched-original-order	web-Google	1	flip-50	direct-rank	reverse	-34434719	direct-rank	0	100	500	10000	5	0	-34496622	0
+matched-original-order	web-Google	1	flip-50	direct-rank	endpoint	-35169828	direct-rank	0	100	500	10000	5	0	-35236401	0
+matched-original-order	web-Google	1	flip-50	direct-rank	adaptive	-34957842	direct-rank	0	100	500	10000	5	0	-35022641	0
+matched-original-order	web-Google	1	flip-50	dag-bi	reverse	3009623	reverse	0	100	500	10000	0	5	3776857	0
+matched-original-order	web-Google	1	flip-50	dag-bi	endpoint	2492012	endpoint	0	100	500	10000	0	5	3257902	0
+matched-original-order	web-Google	1	flip-50	dag-bi	adaptive	3048464	adaptive	0	100	500	10000	0	5	3818220	0
+matched-original-order	web-Google	1	flip-50	reverse	endpoint	-288221	reverse	0	100	500	10000	5	0	-291385	0
+matched-original-order	web-Google	1	flip-50	reverse	adaptive	-525700	reverse	0	100	500	500	4	1	-527572	0
+matched-original-order	web-Google	1	flip-50	reverse	adaptive	-525700	unresolved	500	1000		5000	3	2	-441292	0
+matched-original-order	web-Google	1	flip-50	reverse	adaptive	-525700	adaptive	5000	10000		10000	1	4	267952	0
+matched-original-order	web-Google	1	flip-50	endpoint	adaptive	211986	unresolved	0	100		2000	2	3	213760	0
+matched-original-order	web-Google	1	flip-50	endpoint	adaptive	211986	adaptive	2000	5000	10000	10000	1	4	562967	0
+matched-original-order	web-Google	2	flip-0	direct-rank	dag-bi	-33870497	direct-rank	0	100	500	10000	5	0	-33910933	0
+matched-original-order	web-Google	2	flip-0	direct-rank	reverse	-31044050	direct-rank	0	100	500	10000	5	0	-31074326	0
+matched-original-order	web-Google	2	flip-0	direct-rank	endpoint	-31500621	direct-rank	0	100	500	10000	5	0	-31528523	0
+matched-original-order	web-Google	2	flip-0	direct-rank	adaptive	-31953157	direct-rank	0	100	500	10000	5	0	-31977149	0
+matched-original-order	web-Google	2	flip-0	dag-bi	reverse	2296766	reverse	0	100	500	10000	0	5	2303752	0
+matched-original-order	web-Google	2	flip-0	dag-bi	endpoint	1859387	endpoint	0	100	500	10000	0	5	1873982	0
+matched-original-order	web-Google	2	flip-0	dag-bi	adaptive	955443	adaptive	0	100	500	10000	1	4	959429	0
+matched-original-order	web-Google	2	flip-0	reverse	endpoint	-246004	reverse	0	100	500	10000	4	1	-244801	0
+matched-original-order	web-Google	2	flip-0	reverse	adaptive	-1454118	reverse	0	100	500	10000	4	1	-1452568	0
+matched-original-order	web-Google	2	flip-0	endpoint	adaptive	-755635	endpoint	0	100	500	1000	4	1	-752999	0
+matched-original-order	web-Google	2	flip-0	endpoint	adaptive	-755635	unresolved	1000	2000		10000	3	2	-743749	0
+matched-original-order	web-Google	2	flip-50	direct-rank	dag-bi	-34653334	direct-rank	0	100	500	10000	5	0	-35193280	0
+matched-original-order	web-Google	2	flip-50	direct-rank	reverse	-31691535	direct-rank	0	100	500	10000	5	0	-31775434	0
+matched-original-order	web-Google	2	flip-50	direct-rank	endpoint	-31727983	direct-rank	0	100	500	10000	5	0	-31803665	0
+matched-original-order	web-Google	2	flip-50	direct-rank	adaptive	-31815163	direct-rank	0	100	500	10000	5	0	-31900419	0
+matched-original-order	web-Google	2	flip-50	dag-bi	reverse	3481475	reverse	0	100	500	10000	0	5	3905257	0
+matched-original-order	web-Google	2	flip-50	dag-bi	endpoint	3297520	endpoint	0	100	500	10000	0	5	3724412	0
+matched-original-order	web-Google	2	flip-50	dag-bi	adaptive	2615892	adaptive	0	100	500	10000	0	5	3069797	0
+matched-original-order	web-Google	2	flip-50	reverse	endpoint	-183955	reverse	0	100	500	1000	4	1	-180845	0
+matched-original-order	web-Google	2	flip-50	reverse	endpoint	-183955	unresolved	1000	2000		10000	3	2	-123159	0
+matched-original-order	web-Google	2	flip-50	reverse	adaptive	-189077	unresolved	0	100		5000	3	2	-192808	0
+matched-original-order	web-Google	2	flip-50	reverse	adaptive	-189077	adaptive	5000	10000		10000	1	4	331634	0
+matched-original-order	web-Google	2	flip-50	endpoint	adaptive	46900	unresolved	0	100		10000	2	3	36648	0

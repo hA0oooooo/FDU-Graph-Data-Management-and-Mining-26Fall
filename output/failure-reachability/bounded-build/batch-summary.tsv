@@ -1,7 +1,7 @@
 graph	sources	direct-cold_ms	direct-reuse_ms	bounded-cold_ms	direct-reuse_over_direct-cold	direct-reuse_over_direct-cold_wins	bounded-cold_over_direct-cold	bounded-cold_over_direct-cold_wins	bounded-cold_over_direct-reuse	bounded-cold_over_direct-reuse_wins
-email-Eu-core	6	1.5748	1.5105	1.5522	0.96435	5	0.98563	5	1.02344	0
-web-Google	6	17.8857	16.6692	18.0217	0.93121	5	1.00942	0	1.08244	0
-soc-Pokec	6	4780.4810	4339.6559	4801.4868	0.90842	5	1.00439	1	1.10722	0
-cit-Patents	7	30.8364	20.2462	29.1672	0.65732	5	0.94587	5	1.44159	0
-web-BerkStan	6	26.3419	23.8142	26.4442	0.92410	5	1.00130	2	1.08771	0
-wiki-Talk	7	4270.5525	3288.6950	4277.6106	0.76944	5	1.00314	1	1.30199	0
+email-Eu-core	6	1.5418	1.5060	1.5545	0.97296	5	1.00821	2	1.03497	0
+web-Google	6	19.3532	18.2567	19.5482	0.94417	5	0.99757	3	1.07082	0
+soc-Pokec	6	4785.3981	4322.0832	4773.8387	0.90197	5	0.99526	4	1.10088	0
+cit-Patents	7	33.3848	19.8223	29.4074	0.58805	5	0.87502	5	1.49459	0
+web-BerkStan	6	27.1124	25.0946	27.5022	0.92389	5	1.02131	0	1.10191	0
+wiki-Talk	7	4230.8318	3236.3897	4253.7158	0.77239	5	1.00481	1	1.31002	0

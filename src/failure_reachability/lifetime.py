@@ -142,9 +142,9 @@ ESTI_REVISION = "d893a28de9bf8f407ed24ebefc973f973be1e923"
 
 def run_identity(library):
     files = [HERE/name for name in ("lifetime.cpp", "lifetime.py", "compact_eval.py",
-                                     "rank.hpp", "compact.hpp", "algorithm.hpp")]
+                                     "rank.hpp", "compact.hpp", "algorithm.hpp", "forward_truth.hpp")]
     files.extend((HERE.parent/"benchmark"/name) for name in ("graph.hpp", "common.py"))
-    files.extend((HERE.parent/"baselines/failure").glob("*.hpp"))
+    files.append(HERE.parent/"baselines/failure/replacement.hpp")
     files.extend((HERE.parent/"baselines/esti").glob("fault_filter.*"))
     return dict(
         compiler=subprocess.check_output(["g++", "-dumpfullversion"], text=True).strip(),

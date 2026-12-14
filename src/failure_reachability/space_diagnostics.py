@@ -26,13 +26,12 @@ def verify(path, expected):
         raise ValueError(f"{path}: input digest mismatch")
 
 
-def workloads():
+def workloads(curves, cross):
     for graph in ("email-Eu-core", "web-Google"):
         for group in (1, 2):
-            yield "prior-three-graphs", graph, group, BASE/"break-even/curves", {
+            yield "prior-three-graphs", graph, group, curves, {
                 "natural": "natural-flow/natural-unique.tsv", "flip-50": "stress-flow/flip-50.tsv",
                 "repeated": "stress-flow/repeated.tsv"}
-    cross = BASE/"showcase/cross"
     yield "four-additional-graphs", "soc-Pokec", 1, cross, {
         "natural": "natural-flow/natural-unique.tsv", "flip-50": "pressure-input-exact.tsv"}
     yield "four-additional-graphs", "wiki-Talk", 1, cross, {"natural": "natural-flow/natural-unique.tsv"}
@@ -46,29 +45,29 @@ def dominators(costs, method):
                   if x<=space and y<=latency and (x<space or y<latency))
 
 
-def pareto(rows):
+def pareto(rows, timings):
     cells = defaultdict(list)
     for r in rows:
         if r["phase"] == "warm-replay":
             cells[tuple(r[k] for k in KEY)].append(r)
-    cross = BASE/"showcase/cross"
-    raw_directory = {"prior-three-graphs": BASE/"break-even/curves",
-                     "four-additional-graphs": cross, "wiki-active-sensitivity": cross/"wiki-active-support"}
+    replay = defaultdict(list)
+    for row in timings:
+        if row["phase"] == "warm-replay":
+            replay[tuple(row[k] for k in KEY)].append(row)
+    if set(replay) != set(cells):
+        raise ValueError("archive and published cells differ")
     result = []
     for key, group in sorted(cells.items()):
-        protocol, graph, group_id, profile = key
         methods = {r["method"] for r in group}
         if len(group) != 4 or len(methods) != 4 or len({r["queries"] for r in group}) != 1:
             raise ValueError(f"incomplete native-index cell: {key}")
         queries = int(group[0]["queries"])
-        path = raw_directory[protocol]/graph/f"group-{group_id}"/f"{profile}.tsv"
         by_round = defaultdict(dict)
-        for r in records(path):
-            if r["phase"] == "warm-replay" and int(r["queries"]) == queries and r["method"] in methods:
-                sample = by_round[int(r["round"])]
-                if r["method"] in sample:
-                    raise ValueError(f"duplicate timing: {key}")
-                sample[r["method"]] = int(r["index_bytes"]), int(r["query_ns"])/queries
+        for r in replay[key]:
+            sample = by_round[int(r["round"])]
+            if int(r["queries"]) != queries or r["method"] in sample:
+                raise ValueError(f"wrong length or duplicate timing: {key}")
+            sample[r["method"]] = int(r["index_bytes"]), int(r["query_ns"])/queries
         if set(by_round) != set(range(5)) or any(set(sample)!=methods for sample in by_round.values()):
             raise ValueError(f"incomplete raw timing: {key}")
         costs = {r["method"]: (int(r["index_bytes"]), float(r["query_ns_per_request"])) for r in group}
@@ -90,6 +89,8 @@ def pareto(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", type=int, required=True)
+    parser.add_argument("--curves", type=Path, default=BASE/"break-even/curves")
+    parser.add_argument("--cross", type=Path, default=BASE/"showcase/cross")
     parser.add_argument("--work", type=Path, default=BASE/"refinement/space")
     parser.add_argument("--output", type=Path, default=Path("output/failure-reachability/refinement"))
     args = parser.parse_args()
@@ -99,10 +100,14 @@ def main():
     subprocess.run(["g++", *FLAGS, HERE/"space_diagnostics.cpp", "-o", binary], check=True, cwd=ROOT)
     index_file = PUBLISHED/"indexed.tsv"
     verify(index_file, json.loads((PUBLISHED/"manifest.json").read_text())["tables_sha256"]["indexed.tsv"])
+    archive = PUBLISHED.parent/"refinement/native-rounds.tsv"
+    frozen = json.loads(archive.with_name("native-manifest.json").read_text())
+    verify(archive, frozen["tables_sha256"][archive.name])
+    inputs = {tuple(r[k] for k in KEY): r for r in frozen["streams"]}
     timing = records(index_file)
     by_cell = {tuple(r[k] for k in KEY):r for r in timing if r["phase"]=="warm-replay" and r["method"]=="direct-rank"}
     sources, paths, fingerprints, cohorts = [], [], {}, []
-    for protocol, graph, group, parent, streams in workloads():
+    for protocol, graph, group, parent, streams in workloads(args.curves, args.cross):
         meta = json.loads(Path(f"dataset/frozen/{graph}.json").read_text())
         edges = Path(f"dataset/prepared/{graph}.edges")
         directory = parent/graph/f"group-{group}"
@@ -125,6 +130,10 @@ def main():
             if status["status"] != "verified":
                 raise ValueError("unverified input")
             workload_hash = status["workload_sha256" if prior else "input_sha256"]
+            archived = inputs[protocol, graph, str(group), profile]
+            if (archived["sources_sha256"] != expected or archived["input_sha256"] != workload_hash
+                    or archived["graph_sha256"] != fingerprints[graph]):
+                raise ValueError("diagnostic inputs differ from archived native timings")
             verify(directory/rel, workload_hash)
             lineage["streams_sha256"][profile] = workload_hash
             command.extend([profile,directory/rel])
@@ -164,7 +173,7 @@ def main():
         sources.extend({**ids,**r} for r in rs)
         paths.extend({**ids,**r} for r in qs)
         cohorts.append(lineage)
-    frontier = pareto(timing)
+    frontier = pareto(timing, records(archive))
     write(args.output/"space-by-source.tsv", sources)
     write(args.output/"space-query-paths.tsv", paths)
     write(args.output/"space-pareto.tsv", frontier)
@@ -177,7 +186,7 @@ def main():
         "code_sha256": {str(path): digest(path) for path in code},
         "diagnostic_binary_sha256": digest(binary), "compile_flags": FLAGS,
         "graph_sha256": fingerprints, "cohorts": cohorts,
-        "timings_summary_sha256": digest(index_file), "address_limit_bytes": MEMORY,
+        "timings_summary_sha256": digest(index_file), "timings_raw_sha256": digest(archive), "address_limit_bytes": MEMORY,
         "units": {"source_rows": len(sources), "source_stream_rows": len(paths), "pareto_points": len(frontier)},
         "slot_accounting": "Dense record_slots=nodes. Sparse record_slots=reached. Each record holds six 5-byte interval slots plus two bytes first/count. Unused=(6*record_slots-intervals)*5. Percentages divide by index_B including source ID, row object and reserved capacities. Shared graph and allocator overhead excluded.",
         "baseline_accounting": "Replacement rank has one Node per graph vertex plus one ReplacementRow per reached vertex, row object and one source ID. Source components are reconstructed from the layout and confirmed against group bytes of all three measured indexes.",

@@ -1,0 +1,33 @@
+h	width	graph	ratio	wins	n	lower99	upper99
+2	1	cit-Patents	0.954340	0	8		
+2	1	email-Eu-core	1.090348	5	8		
+2	1	soc-LiveJournal1	0.942253	0	8		
+2	1	soc-Pokec	0.965340	1	8		
+2	1	web-BerkStan	0.949125	1	8		
+2	1	web-Google	0.949145	0	8		
+2	1	wiki-Talk	0.982892	2	8		
+2	1	all	0.975079	9	56		
+4	1	cit-Patents	0.968079	2	8		
+4	1	email-Eu-core	1.174181	7	8		
+4	1	soc-LiveJournal1	1.162894	7	8		
+4	1	soc-Pokec	1.361376	8	8		
+4	1	web-BerkStan	1.073026	6	8		
+4	1	web-Google	1.010017	4	8		
+4	1	wiki-Talk	1.181364	7	8		
+4	1	all	1.126636	41	56		
+6	1	cit-Patents	1.061690	3	8		
+6	1	email-Eu-core	1.173065	7	8		
+6	1	soc-LiveJournal1	1.475424	8	8		
+6	1	soc-Pokec	1.556336	8	8		
+6	1	web-BerkStan	1.145807	6	8		
+6	1	web-Google	1.176876	6	8		
+6	1	wiki-Talk	1.358081	7	8		
+6	1	all	1.266863	45	56	1.203913	1.326240
+6	8	cit-Patents	1.442923	1	1		
+6	8	email-Eu-core	1.059263	1	1		
+6	8	soc-LiveJournal1	1.406888	1	1		
+6	8	soc-Pokec	1.595139	1	1		
+6	8	web-BerkStan	1.396036	1	1		
+6	8	web-Google	1.373850	1	1		
+6	8	wiki-Talk	1.573643	1	1		
+6	8	all	1.396390	7	7		

@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "df5aea39108ec6d4ede5c13313475691f391f2bfb7a2db79abeaf3ea75c0e0ff",
+  "cap": 6,
+  "checks": "Each pass compares each answer after timing. Diagnostics also check the unresolved flag at each position against original < k and original < deleted.",
+  "compiler": "11.4.0",
+  "files_sha256": {
+    "src/benchmark/graph.hpp": "a725ed1fac7fc9e026541b81688fed4859f53faafa9c74948d350b78d1995504",
+    "src/failure_reachability/algorithm.hpp": "a0a0c53f369a08ccd4bb5539b87b2b0b639c215b88e5c2c03a92b6ed70604fb0",
+    "src/failure_reachability/arrival_replay.cpp": "da6fa6a6f28bd7f26b69bfcd8a0907db820e38c9d167effdef4658528fffd85e",
+    "src/failure_reachability/compact.hpp": "4fbfedbd925fe68217ec21a895eef6d4e7551d14188c3c6a2ebeed90c523cb6a",
+    "src/failure_reachability/demand.hpp": "180fff86e401b02570180ba5387affaf22a331ca6ac0ba23eb447fe5bf076c2d",
+    "src/failure_reachability/rank.hpp": "4f5d12371456eb6780fa16fc889d5fbb7714cffbd0c91df64f50183218f35f89"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "inputs_sha256": "92a2ed21291f3e3815e0a960a080803fc803bfac52b1e1e60813eb496b796697",
+  "memory_limit_bytes": 8589934592,
+  "schedule": "Fresh process per stream, round and method. Cyclic rotation. Cold build, first pass, identical replay. Round -1 records diagnostics only.",
+  "slots_per_source": 4096,
+  "tables_sha256": {
+    "arrival-diagnostics.tsv": "c3e1b33c9816fb582cdd076f0786fa57d9016bbac897b013ea10493a5c7460b7",
+    "arrival-rounds.tsv": "76d27136f05e538b63b8a34994c68e480c4d12ecb7d86a7f1f75c0c43d5c722b",
+    "arrival-summary.tsv": "2d47c721c036a918bb547c0dcc214667002f0c23919e541a973d673e1c6b47ad"
+  },
+  "threads_per_worker": 1,
+  "workers": 6
+}

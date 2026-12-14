@@ -1,0 +1,17 @@
+{
+  "joint_protocol": "0c0a3a5b7e06b956f0b6efe8c0a059e141ecd0ce9d67587b0ecd1510b74cb4ca",
+  "graph": "e9886e36e45be2589b4467467b74314982fb26aa8befec6edb6ac1c6bbcb40cf",
+  "test": "88b89f3299a72cb40fcd99f2cd123bcfcaf5ad417d1da1419a468b024927499d",
+  "runner": "d8c16d8c9ad52573bce0f862b77da650c435b3cf3bb18f18b067ef54beda3461",
+  "binary": "b31d3459246b9f9fa784d17a603249b4b6151df4ce5e2822099c0ffff7119f53",
+  "coverage": "32a45c9378e88cfcb08789452b79c041fca7176c698fb76969d9e45be02adefc",
+  "compiler": "11.4.0",
+  "comparison": "0f79acbbb31427aa47d48882edad2343aae39674cce438100272ea4df6aa181f",
+  "flags": [
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O3"
+  ]
+}

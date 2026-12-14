@@ -1,0 +1,18 @@
+{
+  "binary": "a99df64ddbab3536b23ff16731bde377c0111535a6207edbf2b7cfa52b9e5d13",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "slots": 4096,
+  "threads": 1,
+  "workers": 7,
+  "limit_gib": 8,
+  "source": "ea93e64faafa9ac1bef05188b909b5fb131cc499c0840596ca9e8324f34161f9",
+  "header": "180fff86e401b02570180ba5387affaf22a331ca6ac0ba23eb447fe5bf076c2d",
+  "data": "d29c5f2d6bcd7dbc3d9cde14b36a3b3ae5fb344597eb865f8937d9705f762ae4",
+  "input": "92a2ed21291f3e3815e0a960a080803fc803bfac52b1e1e60813eb496b796697"
+}

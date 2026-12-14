@@ -36,7 +36,7 @@ def verified(path, graph, profile, memory, identity):
         return False
     rows = read_rows(coverage)
     return len(rows) == len(METHODS) and {row["method"] for row in rows} == set(METHODS) and all(
-        row["status"] == "verified" and int(row["cold_repeats"]) == REPEATS
+        row["profile"] == profile and row["status"] == "verified" and int(row["cold_repeats"]) == REPEATS
         and int(row["hot_repeats"]) == REPEATS and int(row["queries"]) == REQUESTS
         for row in rows
     )
@@ -108,6 +108,52 @@ def summarize(results, data, output):
             (output / name).unlink(missing_ok=True)
 
 
+def validate_complete(data):
+    """Check the full paired design against independently regenerated streams."""
+    ledger = read_rows(data / "coverage.tsv")
+    expected = set(product(GRAPHS, PROFILES))
+    results = {(r["graph"], r["profile"]): r["status"] for r in ledger}
+    if (len(ledger) != len(expected) or set(results) != expected
+            or any(r["status"] != "verified" or int(r["methods"]) != len(METHODS)
+                   or int(r["queries"]) != REQUESTS for r in ledger)):
+        raise ValueError(f"{data}: missing, duplicate or unverified short cells")
+    records = read_rows(OUTPUT / "short-truth.tsv")
+    truth = {(r["graph"], r["profile"]): r for r in records}
+    if set(truth) != expected or len(records) != len(expected):
+        raise ValueError("incomplete forward truth ledger")
+    version = None
+    for graph, profile in product(GRAPHS, PROFILES):
+        cell = cell_path(graph, profile, data)
+        protocol = json.loads((cell / "protocol.json").read_text())
+        ref = truth[graph, profile]
+        required = dict(graph=graph, profiles=[profile], replacement_methods=list(METHODS),
+                        batches=BATCHES, batch_size=BATCH_SIZE, repeats=REPEATS, threads=1,
+                        balanced_sources=True, source_seed=317, warmup_seed_offset=15000,
+                        warmup_batches=BATCHES, roots=list(map(int, ref["roots"].split(","))),
+                        graph_sha256=ref["graph_sha256"], workload_sha256=ref["workload_sha256"])
+        if any(protocol.get(k) != v for k, v in required.items()):
+            raise ValueError(f"{cell}: input or protocol mismatch")
+        current = [protocol[k] for k in ("compiler", "compiler_flags", "memory_cap_bytes", "code", "esti_filter")]
+        current.append(protocol.get("binary_sha256"))
+        if version is not None and current != version:
+            raise ValueError(f"{cell}: inconsistent build or resource settings")
+        version = current
+        row, = read_rows(cell / "workloads.tsv")
+        if (row["profile"] != profile or int(row["requests"]) != REQUESTS
+                or any(int(ref[f"{phase}_checked"]) != REQUESTS for phase in ("cold", "warm"))
+                or any(row[k] != ref[k] for k in ("cold_requests_sha256", "cold_answers_sha256",
+                                                 "warm_requests_sha256", "warm_answers_sha256"))):
+            raise ValueError(f"{cell}: workload or truth mismatch")
+        if (cell / "coverage.tsv").exists():
+            methods = read_rows(cell / "coverage.tsv")
+            if (len(methods) != len(METHODS) or {r["method"] for r in methods} != set(METHODS)
+                    or any(r["status"] != "verified" or r["profile"] != profile
+                           or int(r["queries"]) != REQUESTS or int(r["hot_repeats"]) != REPEATS
+                           or int(r["cold_repeats"]) != REPEATS for r in methods)):
+                raise ValueError(f"{cell}: incomplete method coverage")
+    return results
+
+
 def physical_cpus():
     cores = {}
     for cpu in sorted(os.sched_getaffinity(0)):
@@ -137,11 +183,7 @@ def main():
             parser.error("--summarize-from includes every recorded cell")
         output.mkdir(parents=True, exist_ok=True)
         data = args.summarize_from.resolve()
-        ledger = read_rows(data / "coverage.tsv")
-        results = {(row["graph"], row["profile"]): row["status"] for row in ledger}
-        if (len(results) != len(ledger) or not set(results) <= set(product(GRAPHS, PROFILES))
-                or any(int(row["methods"]) != len(METHODS) or int(row["queries"]) != REQUESTS for row in ledger)):
-            raise ValueError(f"{data}: invalid measured coverage")
+        results = validate_complete(data)
         summarize(results, data, output)
         return 0
     cells = tuple(product((args.graph,) if args.graph else GRAPHS,
@@ -192,6 +234,8 @@ def main():
             for job in as_completed(jobs):
                 results[jobs[job]] = job.result()
                 summarize(results, output, output)
+        if len(cells) == len(GRAPHS) * len(PROFILES):
+            validate_complete(output)
         good = sum(status == "verified" for status in results.values())
         print(f"{good}/{len(results)} groups verified", flush=True)
         return 0 if good == len(results) else 1

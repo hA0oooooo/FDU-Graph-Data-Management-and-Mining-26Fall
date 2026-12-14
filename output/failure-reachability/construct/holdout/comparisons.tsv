@@ -1,0 +1,7 @@
+candidate	reference	ratio	lower99	upper99	wins	stable	loo_min	criterion
+inplace	direct	1.582366	1.534872	1.634678	54	54	1.537814	pass
+inplace	fused	1.660113	1.580152	1.735300	48	48	1.531768	pass
+push	repair	1.141437	1.119292	1.163235	51	45	1.113921	pass
+push	direct	1.197457	1.145964	1.257195	41	39	1.119722	diagnostic
+push	fused	1.255507	1.218007	1.290166	46	45	1.198704	diagnostic
+push	inplace	0.756573	0.737244	0.776516	3	0	0.727579	diagnostic
