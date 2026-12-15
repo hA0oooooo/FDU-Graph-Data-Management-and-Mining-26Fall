@@ -1,10 +1,17 @@
-##### 原生索引的逐轮复核
 
-固定源的查询可以预先绑定源行，也可以在每次请求时按源 ID 查找对应行。七图短流测前一种调用，本文的 26 个单元测后一种调用。两组的源、请求和对照方法也不同，胜场之差无法单独归因于源行查找
+##### 原生索引的空间、延迟与累计成本
+
+同一份故障信息可以按目标存，也可以按故障边存。若强制所有算法最后都转成同一张表，只能比较谁建这张表更快。这里让各方法用自己的索引和查询代码，称为原生实现。比较时先算建表成本，再分别看第一遍查询和预热后重放同一批请求的时间
+
+读一条请求还涉及寻找源点对应的记录。若一批请求都来自一个已知源，可以提前找到这一行。若请求携带不同的源点 ID，就需要逐次定位。这个区别解释了下面为什么要注明调用方式
+
+七图短流预先绑定源行，这里的 26 个实验单元逐次定位源行。一个单元对应一组确定的源点和请求流。两组的源、请求和对照方法也不同，胜场之差无法单独归因于源行查找
 
 [逐轮表](../../../output/failure-reachability/refinement/native-rounds.tsv)从实测记录中提取各流的完整长度，保留 26 个单元、4 个方法、5 轮的 520 条冷建与 520 条热回放。每轮先建表、跑完整流，再预热并回放。冷热两行共用同一次建表，三图长流取预热文件的前 128 条，四图留出及 Wiki 活跃组各取 64 条。计时包含源行定位与写答案的开销，建表时间另列。索引容量不含共享图，进程峰值包含图和工作区
 
 [汇总表](../../../output/failure-reachability/showcase/indexed.tsv)按单元、方法与阶段取五轮中位数，单条延迟为查询总时间中位数除以请求数，端到端耗时先同轮相加再取中位数，进程峰值取最大值。[前沿表](../../../output/failure-reachability/refinement/space-pareto.tsv)以索引字节数和单条热回放延迟同时最小为目标。若有对照在两项上均不高且至少一项严格更低，则该方法被支配
+
+例如三个方法的索引大小和每条查询时间分别为 100 字节与 20 纳秒、80 字节与 30 纳秒、120 字节与 30 纳秒。前两个各有一项更好，都在帕累托前沿。第三个比第一个更大也更慢，可以排除。因此下表中 20 组位于前沿与 10 组查询最快可以同时成立
 
 | Direct-Rank 结果 | 单元数 |
 | --- | ---: |
@@ -15,7 +22,10 @@
 
 被支配的 6 个单元来自 email-Eu-core 的 4 组和 LiveJournal 的 2 组。26 个单元共享 11 组源，三种替代表共用查询实现。对照范围为 SSRP 分离器、近尾和子树修复的仓库实现，未纳入支持修复。五轮反映重复计时波动，不能视作五套独立样本
 
-##### 首达信息能回答哪些请求
+
+##### 首达信息的判定范围
+
+首达表保存原距离和最短路上的必经信息。它可以判断删边后是否还存在同样短的路线。下文的 $r$ 是事后用于分类的删边距离，查询时不必预先知道这个数。若三跳最短路全部失效，预算也只有三跳，就能直接判假。若预算为四跳，就必须继续判断有没有多走一步的绕路
 
 令 $d=d_G(s,t)$，$r=d_{G-e}(s,t)$。当 $d>k$ 时直接答否。当 $d\le k$ 且 $r=d$ 时，至少一条原最短路仍可用，直接答是。当 $r>d=k$ 时，所有原最短路失效且无剩余跳数，直接答否。仅 $d<k$ 且 $r>d$ 需要判断绕路是否仍在预算内
 
@@ -35,33 +45,12 @@
 
 首达信息可覆盖 378,624 个位置。匹配压力流约半数查询翻转，但控制组保留原距离，补查成功的 722 个位置全部来自重复故障键流。若要衡量完整区间在较长绕路仍有效时的价值，需要单独控制此类请求的比例
 
-##### 复算与输入恢复
-
-仅复核归档数字时，在仓库根目录运行以下命令，无需图文件、编译器或原始运行缓存。程序核验[清单](../../../output/failure-reachability/refinement/native-manifest.json)指纹、冷热配对、全部 208 行汇总、104 个前沿点及 34 条流的分类总数。清单记录历史协议中的代码和二进制指纹，提取时逐项核对缓存中的源码快照和测量程序。历史 Git 提交号仅供定位，不能独立证明工作树与提交完全相同
-
-~~~sh
-python3 src/failure_reachability/native_archive.py verify
-~~~
-
-若需从输入逐条重算分类，在[长流、留出图和匹配流复跑](failure-reachability.md#长查询流留出图和匹配故障负载)生成的三个目录上执行以下命令。将 CPU 编号替换为可用核。最后一步重新构建按源布局、统计访问路径，前沿部分继续读取归档的逐轮表，复跑产物留在独立缓存内
-
-~~~sh
-src=src/failure_reachability
-base=cache/failure-reachability
-python3 "$src/native_archive.py" restore-wiki --cpu 0 --cross "$base/cross-recheck"
-python3 "$src/native_archive.py" verify-inputs --curves "$base/curves-recheck" \
-  --cross "$base/cross-recheck" --paired "$base/effective-recheck"
-python3 "$src/space_diagnostics.py" --cpu 0 --curves "$base/curves-recheck" \
-  --cross "$base/cross-recheck" --work "$base/space-recheck" --output "$base/space-recheck/results"
-~~~
-
-Wiki 随机源组没有形成可比压力流。单独从均匀池剔除历史 12 源，按探针中 $0<d\le6$ 的次数选出两个有支持的源 45938、784915，分别命中 188、190 次。零命中源中排除随机组四源，按 ID 升序后用种子 71403 抽出 514108、1005600。该组仅解释活跃源上的敏感性，保留原随机组的压力缺测
-
-生成器用种子 81104、上限 6 和每源参数 80 产生候选。按顺序保留压力请求及对应控制请求均未重复的配对，得到 192 条压力请求。从独立自然流依次取与压力集不重合的 64 条不同请求预热。恢复时核对源、压力流、控制流及预热文件指纹，输出至 `cross-recheck/wiki-active-support/wiki-Talk/group-1`，只恢复输入
 
 ##### 首达支配与按需补查实测
 
-同一批 34 条流重新比较五种处理方式。Direct-Rank 预先计算每条必经边的最后有效层。其余四法先建最短路 DAG 的支配信息，每个目标保留距离、支配父节点及唯一最短入边。沿目标的支配祖先链检查故障边，只有原最短路全部失效且还有跳数余量时才进入补查
+接下来在同一批 34 条流上重新比较五种处理方式。把原距离恰好增加一跳的边留下，就得到最短路有向无环图（DAG）。如果所有到目标的最短路都要经过某个点，就说这个点支配目标。把这些点按距离从近到远排列，就得到了目标的支配祖先链
+
+Direct-Rank 预先计算每条必经边的最后有效层。其余四法先建最短路 DAG 的支配信息，每个目标保留距离、支配父节点及唯一最短入边。沿目标的支配祖先链检查故障边，只有原最短路全部失效且还有跳数余量时才进入补查
 
 | 方法 | 补查策略 | 每源缓存 |
 | --- | --- | ---: |
@@ -88,6 +77,8 @@ Wiki 随机源组没有形成可比压力流。单独从均匀池剔除历史 12
 
 ##### 子问题复用的收益与边界
 
+若一条请求流从未触发补查，五种方法之间的速度差不能解释补查算法孰优。下面先保留至少有一次补查的流，再分别比较第一遍和回放。回放时跨请求保留的结果可能直接命中，所以还要单列第一遍
+
 34 条流中只有 19 条实际触发补查。下表在这 19 条流内按对照时间除以 adaptive 时间，再对各流等权取中位数。括号中为 adaptive 更快的流数
 
 | 对照 | 首遍 | 原序回放 | 建表加首遍 |
@@ -103,19 +94,10 @@ Wiki 随机源组没有形成可比压力流。单独从均匀池剔除历史 12
 
 事后剔除 Wiki 活跃组及 email 第 2 源组原压力流、重复流这三条大收益流，剩下 16 条触发补查的流中，adaptive 首遍在 12 条上更快，相对 endpoint 的时间比中位数为 1.063，含建表后仅为 1.002。原序回放时，endpoint 已将全体递归扫描降至 9,846 次，adaptive 进一步降至 3,910 次。子问题复用主要缓解部分补查的路径重叠，尚不足以替代完整区间索引
 
-##### 首达实验复核
 
-[实验清单](../../../output/failure-reachability/refinement/arrival-manifest.json)记录输入清单、编译依赖、二进制及表格的 SHA-256。只复算统计时运行第一条命令。重新测量时先按前文恢复输入，再运行后续命令。重新测量结果写入单独目录
+##### 首遍查询收回建表成本的条件
 
-~~~sh
-python3 src/failure_reachability/arrival_replay.py verify
-base=cache/failure-reachability
-python3 src/failure_reachability/arrival_replay.py run --cpus 0 1 2 3 4 5 \
-  --curves "$base/curves-recheck" --cross "$base/cross-recheck" --paired "$base/effective-recheck" \
-  --work "$base/arrival-recheck" --out "$base/arrival-recheck/results"
-~~~
-
-##### 计入建表后，首遍何时回本
+设 $B$ 为建表时间，$t_i$ 为处理第 $i$ 条请求所用的时间。把第一次访问时的请求数从 100 增到 500，新增的是原流中接下来的 400 条。另一种实验会将同样的请求从头回放，两者利用重复答案的机会不同，见[整批重复到达](payback.md)
 
 在相同 34 条流上单独测量首次访问的累计总成本 $T(Q)=B+\sum_{i=1}^{Q}t_i$。每轮五法交错，各自重新建表，计时包括源行定位。沿原始顺序连续处理一次，读出 100、500、1,000、2,000、5,000、10,000、20,000、50,000 以及实际末档。超过流长的档位省略，重复流保留原序的重复请求。最终逐位置核对全部答案。共 156 个有效档位、3,900 条[逐轮计时](../../../output/failure-reachability/refinement/arrival-prefix-rounds.tsv)，同一路径各档共用一次建表
 
@@ -130,7 +112,9 @@ python3 src/failure_reachability/arrival_replay.py run --cpus 0 1 2 3 4 5 \
 
 与 dag-bi 或 adaptive 比较，有确认结果的 33 条流均由建表较快的一方从 100 条起持续领先。LiveJournal 压力流仅有 96 条，无法得到下一档确认。十对方法中未观察到已确认后再被反向确认的情形
 
-email 第 2 源组体现了补查策略如何改变回本区间。在半数翻转流中，Direct-Rank 比 endpoint 多付 0.839 ms 建表费，100 条时累计仍慢 0.721 ms，500 条时已快 1.894 ms，686 条时确认。重复流也在 $(100,500]$ 之间观察到领先方向切换，1,000 条时确认。对 reverse 也得到相同的两段结果。改用 adaptive 或 dag-bi 后，Direct-Rank 在这两条流分别到 686、1,280 条仍未收回建表差额。档位仅定位观测区间，无法据此推断更长流的交点
+email 第 2 源组体现了补查策略如何改变回本区间。在半数翻转流中，Direct-Rank 比 endpoint 多付 0.839 ms 建表费，100 条时累计仍慢 0.721 ms，500 条时已快 1.894 ms，686 条时确认。重复流也在 $(100,500]$ 之间观察到领先方向切换，1,000 条时确认
+
+对 reverse 也得到相同的两段结果。改用 adaptive 或 dag-bi 后，Direct-Rank 在这两条流分别到 686、1,280 条仍未收回建表差额。档位仅定位观测区间，无法据此推断更长流的交点
 
 [测量协议](../../../output/failure-reachability/refinement/arrival-prefix-manifest.json)与[复算程序](../../../src/failure_reachability/arrival_prefix.py)独立于前文整流计时。离线核验运行第一条命令，重测沿用前文恢复的输入
 
@@ -140,4 +124,42 @@ base=cache/failure-reachability
 python3 src/failure_reachability/arrival_prefix.py run --cpus 0 1 2 3 4 5 6 7 8 9 10 11 12 \
   --curves "$base/curves-recheck" --cross "$base/cross-recheck" --paired "$base/effective-recheck" \
   --work "$base/arrival-prefix-recheck" --out "$base/arrival-prefix-recheck/results"
+~~~
+
+
+##### 复算与输入恢复
+
+仅复核归档数字时，在仓库根目录运行以下命令，无需图文件、编译器或原始运行缓存。程序核验[清单](../../../output/failure-reachability/refinement/native-manifest.json)指纹、冷热配对、全部 208 行汇总、104 个前沿点及 34 条流的分类总数。清单记录历史协议中的代码和二进制指纹，提取时逐项核对缓存中的源码快照和测量程序。历史 Git 提交号仅供定位，不能独立证明工作树与提交完全相同
+
+~~~sh
+python3 src/failure_reachability/native_archive.py verify
+~~~
+
+若需从输入逐条重算分类，在[长流、留出图和匹配流复跑](failure-reachability.md#长查询流留出图和匹配故障负载)生成的三个目录上执行以下命令。将 CPU 编号替换为可用核。最后一步重新构建按源布局、统计访问路径，前沿部分继续读取归档的逐轮表，复跑产物留在独立缓存内
+
+~~~sh
+src=src/failure_reachability
+base=cache/failure-reachability
+python3 "$src/native_archive.py" restore-wiki --cpu 0 --cross "$base/cross-recheck"
+python3 "$src/native_archive.py" verify-inputs --curves "$base/curves-recheck" \
+  --cross "$base/cross-recheck" --paired "$base/effective-recheck"
+python3 "$src/space_diagnostics.py" --cpu 0 --curves "$base/curves-recheck" \
+  --cross "$base/cross-recheck" --work "$base/space-recheck" --output "$base/space-recheck/results"
+~~~
+
+Wiki 随机源组没有形成可比压力流。单独从均匀池剔除历史 12 源，按探针中 $0<d\le6$ 的次数选出两个有支持的源 45938、784915，分别命中 188、190 次。零命中源中排除随机组四源，按 ID 升序后用种子 71403 抽出 514108、1005600。该组仅解释活跃源上的敏感性，保留原随机组的压力缺测
+
+生成器用种子 81104、上限 6 和每源参数 80 产生候选。按顺序保留压力请求及对应控制请求均未重复的配对，得到 192 条压力请求。从独立自然流依次取与压力集不重合的 64 条不同请求预热。恢复时核对源、压力流、控制流及预热文件指纹，输出至 `cross-recheck/wiki-active-support/wiki-Talk/group-1`，只恢复输入
+
+
+##### 首达实验复核
+
+[实验清单](../../../output/failure-reachability/refinement/arrival-manifest.json)记录输入清单、编译依赖、二进制及表格的 SHA-256。只复算统计时运行第一条命令。重新测量时先按前文恢复输入，再运行后续命令。重新测量结果写入单独目录
+
+~~~sh
+python3 src/failure_reachability/arrival_replay.py verify
+base=cache/failure-reachability
+python3 src/failure_reachability/arrival_replay.py run --cpus 0 1 2 3 4 5 \
+  --curves "$base/curves-recheck" --cross "$base/cross-recheck" --paired "$base/effective-recheck" \
+  --work "$base/arrival-recheck" --out "$base/arrival-recheck/results"
 ~~~
