@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+% KDD 2027 中文写作模板  https://kdd2027.kdd.org/research-track-call-for-papers/
+% ACM acmart 2.22  https://ctan.org/pkg/acmart
+\documentclass[sigconf,anonymous,review]{acmart}
+
+\usepackage{xeCJK}
+\setCJKmainfont[Script=Default,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[Script=Default,BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont[Script=Default]{FandolFang-Regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\keywordsname}{关键词}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\acksname}{致谢}
+
+\acmConference[KDD '27]{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}
+  {August 1--5, 2027}{San Jose, CA, USA}
+\acmYear{2027}
+\setcopyright{none}
+\acmDOI{}
+\acmISBN{}
+\settopmatter{printacmref=false}
+\renewcommand{\footnotetextcopyrightpermission}[1]{}
+
+\usepackage{tikz}
+\begin{document}
+
+\title{《荷塘月色》中的句长与节奏}
+\author{Anonymous}
+
+\begin{abstract}
+朱自清写荷塘，先让读者看见整片叶子，再把视线移向花。选段里最短和最长的两句话恰好相邻，前一句勾出叶子的轮廓，后一句让人停下来细看白花。
+\end{abstract}
+\keywords{朱自清，荷塘月色，句长，叠词}
+
+\maketitle
+
+\section{荷塘一景}
+朱自清《荷塘月色》节选~\cite{zhu}。
+
+\noindent 曲曲折折的荷塘上面，弥望的是田田的叶子。叶子出水很高，像亭亭的舞女的裙。层层的叶子中间，零星地点缀着些白花，有袅娜地开着的，有羞涩地打着朵儿的；正如一粒粒的明珠，又如碧天里的星星，又如刚出浴的美人。微风过处，送来缕缕清香，仿佛远处高楼上渺茫的歌声似的。这时候叶子与花也有一丝的颤动，像闪电般，霎时传过荷塘的那边去了。叶子本是肩并肩密密地挨着，这便宛然有了一道凝碧的波痕。叶子底下是脉脉的流水，遮住了，不能见一些颜色；而叶子却更见风致了。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{pond.jpg}
+  \caption{深圳洪湖公园的荷塘。摄影：Huangdan2060（CC0）~\cite{pond}。}
+  \Description{荷叶从岸边向水面铺开，两旁的树木倒映在水中。}
+  \label{fig:pond}
+\end{figure}
+
+\section{写叶的短句，写花的长句}
+图~\ref{fig:pond} 里，成片的荷叶连成一条横带。读到第二句，视线却转了一个方向。“出水很高”把目光往上引，“舞女的裙”再让人顺着裙摆看向四周。
+
+\section{七句话的长短}
+按句号分句，只计汉字，不计标点。用 $n_i$ 表示第 $i$ 句的字数，七句话的平均长度为
+\begin{equation}
+  \bar n = \frac{1}{7}\sum_{i=1}^{7}n_i
+         = \frac{195}{7} \approx 27.9 .
+  \label{eq:mean}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.97cm,y=0.047cm,font=\small]
+  \def\lengths{1/18,2/14,3/56,4/24,5/29,6/25,7/29}
+  \foreach \tick in {0,20,40,60}{
+    \draw[black!19] (0.45,\tick) -- (7.55,\tick);
+    \node[left,text=black!72] at (0.45,\tick) {\tick};
+  }
+  \foreach \i/\n in \lengths{
+    \fill[teal!52!black!81] (\i-0.29,0) rectangle (\i+0.29,\n);
+    \node[below] at (\i,0) {\i};
+  }
+  \fill[teal!54!black] (2.71,0) rectangle (3.29,56);
+  \draw[densely dashed,black!55] (0.45,27.86) -- (7.55,27.86);
+  \foreach \i/\n in \lengths{
+    \node[below,text=white,inner sep=3.5pt,font=\small\bfseries] at (\i,\n) {\n};
+  }
+  \node[above right,inner sep=1.5pt] at (0.45,60) {字数};
+  \node at (4,-15) {句序};
+\end{tikzpicture}
+\caption{各句的汉字数。虚线为式~\eqref{eq:mean} 中的平均值。}
+\Description{七个柱形依次对应十八、十四、五十六、二十四、二十九、二十五和二十九个汉字。}
+\label{fig:length}
+\end{figure}
+
+图~\ref{fig:length} 中，第二句只有 14 个字，紧接着的第三句有 56 个字。第三句的分号是一个转折点。分号前写两种花态，分号后连用三个比喻，明珠、星星和美人依次出现。
+
+\section{从叶子出发，回到叶子}
+表~\ref{tab:word} 按原文中的连续字串计数，同一句里出现两次就计两次。单独的“花”不计入“白花”。
+
+\begin{table}[htbp]
+\caption{选段中五个词的出现位置}
+\label{tab:word}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+词语 & 次数 & 出现的句序 \\
+\midrule
+叶子 & 7 & 1、2、3、5、6、7 \\
+荷塘 & 2 & 1、5 \\
+白花 & 1 & 3 \\
+清香 & 1 & 4 \\
+流水 & 1 & 7 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{“叶子”只在第四句缺席。}这一句写风里送来的清香，末尾却落在远处的歌声上。到了第五句，风又有了可见的形状，荷叶的颤动从近处传向远处。
+
+最后一句两次写到叶子，中间隔着看不见的流水。开篇是\textit{田田的叶子}，收尾是\textit{叶子却更见风致了}，目光又回到水面。
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\clearpage
+\end{document}

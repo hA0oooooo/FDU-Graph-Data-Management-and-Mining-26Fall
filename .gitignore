@@ -4,4 +4,5 @@
 /dataset/raw/
 /dataset/prepared/
 /cache/
+/report/Direct-Rank
 __pycache__/
